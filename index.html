@@ -125,6 +125,20 @@ h1 span:last-child{color:var(--mint)}
 #try{background:var(--paper);color:var(--blk)}
 .demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
 .note{font-size:14px;color:#6b7673;margin-top:20px}
+#pricing{scroll-margin-top:76px}
+#pricing .lede,#pricing .note,#pricing .detail,#pricing .unit{color:var(--mute)}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:clamp(40px,6vw,72px)}
+.plan{background:var(--card);border:1px solid #23292c;border-radius:28px;padding:clamp(24px,2.8vw,40px);display:flex;flex-direction:column;align-items:flex-start}
+.plan.rec{border-color:var(--mint);box-shadow:inset 0 0 0 1px var(--mint),0 36px 70px -36px rgba(79,227,193,.55)}
+.plan-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.plan h3{font:700 clamp(22px,2vw,30px)/1.15 var(--f)}
+.plan .badge{margin:0;vertical-align:0}
+.plan .price{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.35em;row-gap:4px;margin-top:22px;font:900 clamp(42px,4.8vw,72px)/.92 var(--f);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.plan .unit{font-weight:500;font-size:.42em;line-height:1.2;letter-spacing:0}
+.plan .detail{font-size:17px;margin-top:12px}
+#pricing .note{max-width:44em;margin-top:clamp(28px,4vw,40px);font-size:16px;line-height:1.55}
+#pricing .st.cta{display:inline-flex;width:fit-content;max-width:100%;margin-top:28px;justify-content:center;padding-inline:22px}
+#pricing .st.cta b{white-space:normal;text-wrap:balance;text-align:center}
 #watch{border-top:1px solid rgba(242,245,244,.08)}
 .vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
 #watch .lede{color:var(--mute)}
@@ -200,7 +214,9 @@ html.rm .static{display:block}
   .cap h2{font-size:min(16.5vw,102px);margin-bottom:10px}
   .cap p{font-size:15px;margin:0 auto;max-width:22em}
   .main{height:min(100%,600px,155vw);align-self:center}
-  .feat,.demo,#coach .grid,.srow,.xgrid{grid-template-columns:minmax(0,1fr)}
+  .feat,.demo,#coach .grid,.srow,.xgrid,.plans{grid-template-columns:minmax(0,1fr)}
+  #pricing .st.cta{display:flex;width:100%}
+  #pricing .st.cta b{max-width:100%}
   .fanrow{height:118vw}
   .fanrow .ph{width:44vw;--sp:62%}
   .dots{bottom:16px}
@@ -285,6 +301,32 @@ html.rm .static{display:block}
     </div>
   </section>
 
+  <section class="band" id="pricing">
+    <div class="wrap">
+      <h2 data-t="priceH">7 ימי ניסיון חינם.</h2>
+      <p class="lede" data-t="priceL">בלי כרטיס אשראי ובלי התחייבות.</p>
+      <div class="plans">
+        <div class="plan rec">
+          <div class="plan-top">
+            <h3 data-t="planY">שנתי</h3>
+            <span class="badge" data-t="planYb">מומלץ · חיסכון 50%</span>
+          </div>
+          <p class="price"><span class="amt" dir="ltr">₪179</span><span class="unit" data-t="planYu">לשנה</span></p>
+          <p class="detail" data-t="planYd">כ־₪14.92 לחודש · חיסכון של 50%.</p>
+        </div>
+        <div class="plan">
+          <div class="plan-top">
+            <h3 data-t="planM">חודשי</h3>
+          </div>
+          <p class="price"><span class="amt" dir="ltr">₪29.90</span><span class="unit" data-t="planMu">לחודש</span></p>
+          <p class="detail" data-t="planMd">ביטול בכל עת.</p>
+        </div>
+      </div>
+      <p class="note" data-t="priceN">כל הפיצ'רים פתוחים ב-7 ימי הניסיון; אפשר להתחיל מיד בלי להירשם (ובתקופת הבטא האפליקציה חינמית ללא חיוב).</p>
+      <a class="st cta" href="https://thorvo.expo.app"><b data-t="priceCta">להתחיל 7 ימי ניסיון חינם</b></a>
+    </div>
+  </section>
+
   <section class="band" id="coach">
     <div class="wrap grid">
       <div>
@@ -326,6 +368,11 @@ const T = {
     feat:[['תוכנית שבועית','האימונים של השבוע מסודרים, עם התקדמות שרואים בכל שבוע.'],['יומן אוכל','קלוריות, חלבון, פחמימות ושומן, וחלופות מאותה קבוצת מזון.'],['עוזר בעברית','כותבים או מדברים, והוא רושם ומשנה. כל שינוי אפשר לבטל.']],
     tryH:'פשוט לדבר איתו.', tryP:'כותבים או לוחצים על המיקרופון ומדברים. העוזר רושם אוכל, מים, משקל ושינה, ומשנה תוכנית או תפריט כשמבקשים.', vidH:'Thorvo ב־30 שניות.', vidP:'סרטון קצר שמראה איך זה עובד: אימון, תפריט, צעדים ושאלות לעוזר.', vidL:'סרטון Thorvo',
     tryN:'הדגמה. באפליקציה התשובה נבנית מהנתונים שלכם.',
+    priceH:'7 ימי ניסיון חינם.', priceL:'בלי כרטיס אשראי ובלי התחייבות.',
+    planY:'שנתי', planYb:'מומלץ · חיסכון 50%', planYu:'לשנה', planYd:'כ־₪14.92 לחודש · חיסכון של 50%.',
+    planM:'חודשי', planMu:'לחודש', planMd:'ביטול בכל עת.',
+    priceN:'כל הפיצ\'רים פתוחים ב-7 ימי הניסיון; אפשר להתחיל מיד בלי להירשם (ובתקופת הבטא האפליקציה חינמית ללא חיוב).',
+    priceCta:'להתחיל 7 ימי ניסיון חינם',
     coachH:'מאמנים? יש מצב מאמן.', coachP:'חשבון רגיל הופך לחשבון מאמן, ואיתו מגיעים הכלים לעבוד עם מתאמנים.',
     tools:['בונים תוכניות אימון ותפריטים','ספריות של תרגילים ומזונות','מעקב אחרי כל מתאמן'],
     endH:'בקרוב בחנויות.', real:'כל המסכים באתר צולמו מהאפליקציה.',
@@ -344,6 +391,11 @@ const T = {
     feat:[['A weekly plan','This week\u2019s workouts in order, with progress you can see every week.'],['A food log','Calories, protein, carbs and fat, plus swaps from the same food group.'],['An assistant in Hebrew','Type or speak, and it logs and changes things. Every change can be undone.']],
     tryH:'Just talk to it.', tryP:'Type, or tap the mic and speak. The assistant logs food, water, weight and sleep, and changes your plan or menu when you ask.', vidH:'Thorvo in 30 seconds.', vidP:'A short video of how it works: workouts, meals, steps and questions for the assistant.', vidL:'Thorvo video',
     tryN:'A demo. In the app, answers come from your own data.',
+    priceH:'7-day free trial.', priceL:'No credit card, no commitment.',
+    planY:'Annual', planYb:'Best value · Save 50%', planYu:'/ year', planYd:'~₪14.92/mo · Save 50%.',
+    planM:'Monthly', planMu:'/ month', planMd:'Cancel anytime.',
+    priceN:'All features included during your 7-day trial; start right away without signing up (free during beta).',
+    priceCta:'Start 7-day free trial',
     coachH:'Coaching people? There is a coach mode.', coachP:'A regular account turns into a coach account, with the tools to work with trainees.',
     tools:['Build workout plans and meal plans','Libraries of exercises and foods','Follow every trainee'],
     endH:'Coming soon to the stores.', real:'Every screen on this page is from the app.',
