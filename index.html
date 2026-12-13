@@ -8,6 +8,14 @@
 <meta property="og:title" content="Thorvo">
 <meta property="og:description" content="אפליקציית אימונים ותזונה בעברית. בקרוב.">
 <meta name="theme-color" content="#0b0d0e">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://danielsharon1.github.io/thorvo/">
+<meta property="og:image" content="https://danielsharon1.github.io/thorvo/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Thorvo: אימון. תזונה. מאמן.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://danielsharon1.github.io/thorvo/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;700;900&display=swap" rel="stylesheet">
@@ -31,6 +39,12 @@ header.lite .lang{background:rgba(238,241,239,.7);border-color:#c9d0cd;color:var
 
 .stores{display:flex;flex-wrap:wrap;gap:10px}
 .st{display:flex;flex-direction:column;justify-content:center;min-height:54px;padding:6px 20px;border-radius:14px;background:var(--card);line-height:1.15;cursor:default}
+.st.cta{background:var(--mint);color:var(--blk);text-decoration:none;cursor:pointer}
+.st.cta small{color:rgba(11,13,14,.72)}
+.st.cta b{direction:inherit}
+.st.cta:hover{filter:brightness(1.08)}
+.st.cta:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (max-width:960px){.stores .st{align-items:center;text-align:center}.stores .st.cta{flex:1 1 100%;grid-column:1/-1}.stores .st:not(.cta){flex:1 1 0}}
 .st small{font-size:12px;font-weight:400;color:var(--mute)}
 .st b{white-space:nowrap;font-size:18px;font-weight:500;direction:ltr}
 
@@ -139,6 +153,9 @@ h1 span:last-child{color:var(--mint)}
 #end .stores{justify-content:center;margin-top:32px}
 .big{font:900 min(24vw,400px)/.78 var(--f);letter-spacing:-.04em;color:var(--mint);margin-top:clamp(60px,9vw,120px);direction:ltr;transform:translateY(12%)}
 footer{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;padding:22px clamp(16px,5vw,72px) 36px;color:var(--mute);font-size:14px;background:var(--blk);position:relative}
+.legal{display:flex;flex-wrap:wrap;gap:8px 20px;flex-basis:100%}
+.legal a{color:var(--ink);text-decoration:underline;text-decoration-color:rgba(242,245,244,.35);text-underline-offset:3px}
+.legal a:hover,.legal a:focus-visible{color:var(--mint)}
 
 /* reduced motion: no pinning */
 html.rm #film{height:auto}
@@ -269,11 +286,13 @@ html.rm .static{display:block}
 <footer>
   <span>© 2026 <span data-brand>Thorvo</span></span>
   <span data-t="real">כל המסכים באתר צולמו מהאפליקציה.</span>
+  <nav class="legal" id="legal"></nav>
 </footer>
 
 <script>
 {
 const BRAND = 'Thorvo';
+const MAIL = 'coach.app.ai.support@gmail.com', LEGAL = 'https://coach-daniel.expo.app/legal/';
 const root = document.documentElement;
 const rm = matchMedia('(prefers-reduced-motion: reduce), (max-height: 539px)');
 const T = {
@@ -289,6 +308,8 @@ const T = {
     coachH:'מאמנים? יש מצב מאמן.', coachP:'חשבון רגיל הופך לחשבון מאמן, ואיתו מגיעים הכלים לעבוד עם מתאמנים.',
     tools:['בונים תוכניות אימון ותפריטים','ספריות של תרגילים ומזונות','מעקב אחרי כל מתאמן'],
     endH:'בקרוב בחנויות.', real:'כל המסכים באתר צולמו מהאפליקציה.',
+    cta:'להצטרפות לבטא', ctaS:'רוצים להיות מהראשונים?', ctaSub:'הצטרפות לבטא של Thorvo',
+    legal:[['privacy','פרטיות'],['terms','תנאי שימוש'],['accessibility','נגישות']], contact:'צרו קשר',
     ch:[['היום','בבוקר רואים הכול: התוכנית של השבוע, האימון הבא והתזונה של היום.'],['תוכנית','שבוע אחרי שבוע, עם התקדמות. רואים מה כבר עשיתם ומה הבא.'],['סט','מסמנים סט בנגיעה. המשקל והחזרות של הסט הבא כבר מוכנים.'],['אוכל','מסמנים מה אכלתם, והקלוריות והחלבון מתעדכנים מיד.'],['התקדמות','משקל, היקפים ותמונות במקום אחד, עם המגמה של כל שבוע.']],
     demo:[['שתיתי 350 מ״ל מים','רשמתי 350 מ״ל מים. היום שתית 850 מתוך 3,000.',0],['אכלתי 2 ביצים ופרוסת לחם','רשמתי ארוחה: 2 ביצים ופרוסת לחם, בערך 220 קק״ל ו-15 ג׳ חלבון.',1],['תשנה לי את התפריט ל-1,800 קלוריות','עדכנתי את היעד ל-1,800 קלוריות והתאמתי את הכמויות בתפריט.',1],['אני רוצה 3 אימונים בשבוע','שיניתי את התוכנית ל-3 אימונים בשבוע: עליון, תחתון וגוף מלא.',1]]
   },
@@ -304,6 +325,8 @@ const T = {
     coachH:'Coaching people? There is a coach mode.', coachP:'A regular account turns into a coach account, with the tools to work with trainees.',
     tools:['Build workout plans and meal plans','Libraries of exercises and foods','Follow every trainee'],
     endH:'Coming soon to the stores.', real:'Every screen on this page is from the app.',
+    cta:'Join the beta', ctaS:'Want early access?', ctaSub:'Joining the Thorvo beta',
+    legal:[['privacy','Privacy'],['terms','Terms'],['accessibility','Accessibility']], contact:'Contact',
     ch:[['Today','In the morning you see it all: this week\u2019s plan, the next workout and today\u2019s food.'],['Plan','Week after week, with progress. See what you have done and what comes next.'],['Set','Tick a set with one tap. The weight and reps for the next set are ready.'],['Food','Tick off what you ate, and calories and protein update at once.'],['Progress','Weight, measurements and photos in one place, with each week\u2019s trend.']],
     demo:[['I drank 350 ml of water','Logged 350 ml of water. Today: 850 of 3,000.',0],['I ate 2 eggs and a slice of bread','Logged a meal: 2 eggs and a slice of bread, about 220 kcal and 15 g protein.',1],['Change my menu to 1,800 calories','Set your target to 1,800 calories and adjusted the amounts in your menu.',1],['I want 3 workouts a week','Changed your plan to 3 workouts a week: upper, lower and full body.',1]]
   }
@@ -354,7 +377,8 @@ function render() {
   document.title = lang === 'he' ? 'Thorvo | אימונים ותזונה בעברית' : 'Thorvo | Workouts and nutrition';
   root.lang = lang; root.dir = lang === 'he' ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-t]').forEach(el=>{ if (t[el.dataset.t]) el.textContent = t[el.dataset.t]; });
-  const stores = ['App Store','Google Play'].map(s=>`<span class="st" aria-disabled="true"><small>${esc(t.soon)}</small><b>${s}</b></span>`).join('');
+  const stores = `<a class="st cta" href="mailto:${MAIL}?subject=${encodeURIComponent(t.ctaSub)}"><small>${esc(t.ctaS)}</small><b>${esc(t.cta)}</b></a>` + ['App Store','Google Play'].map(s=>`<span class="st" aria-disabled="true"><small>${esc(t.soon)}</small><b>${s}</b></span>`).join('');
+  $('#legal').innerHTML = t.legal.map(([k,v])=>`<a href="${LEGAL}${lang==='en'?'en/':''}${k}" target="_blank" rel="noopener">${esc(v)}</a>`).join('') + `<a href="mailto:${MAIL}" aria-label="${esc(t.contact)}: ${MAIL}">${MAIL}</a>`;
   document.querySelectorAll('[data-stores]').forEach(el=>el.innerHTML = stores);
   $('#caps').innerHTML = t.ch.map(c=>`<div class="cap"><h2>${esc(c[0])}<i>.</i></h2><p>${esc(c[1])}</p></div>`).join('');
   $('#static').innerHTML = t.ch.map((c,i)=>`<div class="srow"><div><h2>${esc(c[0])}<i>.</i></h2><p>${esc(c[1])}</p></div><div class="ph"><div class="scr"><img src="${shot(CH[i].img)}" alt="" width="500" height="900" loading="lazy"></div></div></div>`).join('');
