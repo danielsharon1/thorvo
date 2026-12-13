@@ -128,9 +128,17 @@ h1 span:last-child{color:var(--mint)}
 #pricing{scroll-margin-top:76px}
 #pricing .lede,#pricing .note,#pricing .detail,#pricing .unit{color:var(--mute)}
 .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:clamp(40px,6vw,72px)}
-.plan{background:var(--card);border:1px solid #23292c;border-radius:28px;padding:clamp(24px,2.8vw,40px);display:flex;flex-direction:column;align-items:flex-start}
-.plan.rec{border-color:var(--mint);box-shadow:inset 0 0 0 1px var(--mint),0 36px 70px -36px rgba(79,227,193,.55)}
-.plan-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.plan{appearance:none;width:100%;height:100%;margin:0;text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;background-color:var(--card);background-image:linear-gradient(180deg,rgba(79,227,193,0),rgba(79,227,193,0) 48%,rgba(79,227,193,0));border:1px solid #23292c;border-radius:28px;padding:clamp(24px,2.8vw,40px);display:flex;flex-direction:column;align-items:flex-start;box-shadow:inset 0 0 0 1px transparent,0 36px 70px -36px rgba(79,227,193,0);transition:border-color .3s ease,box-shadow .3s ease,background .3s ease,transform .12s ease}
+.plan:active{transform:scale(.99)}
+.plan[aria-checked="true"]{border-color:var(--mint);background-image:linear-gradient(180deg,rgba(79,227,193,.14),rgba(79,227,193,.045) 48%,rgba(79,227,193,0));box-shadow:inset 0 0 0 1px var(--mint),0 36px 70px -36px rgba(79,227,193,.55)}
+.plan:focus-visible{border-radius:28px;outline:2px solid var(--ink);outline-offset:3px}
+@media (hover:hover){.plan:not([aria-checked="true"]):hover{border-color:#3a4548}}
+.plan-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;width:100%}
+.plan-name{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-width:0}
+.pick{flex:none;width:22px;height:22px;margin-top:3px;border-radius:50%;border:1.5px solid var(--mute);display:grid;place-items:center;transition:border-color .3s ease,background-color .3s ease,box-shadow .3s ease}
+.pick svg{width:13px;height:13px;opacity:0;transform:scale(.6);transition:opacity .2s ease,transform .2s ease}
+.plan[aria-checked="true"] .pick{background:var(--mint);border-color:var(--mint);box-shadow:0 0 0 4px rgba(79,227,193,.18)}
+.plan[aria-checked="true"] .pick svg{opacity:1;transform:none}
 .plan h3{font:700 clamp(22px,2vw,30px)/1.15 var(--f)}
 .plan .badge{margin:0;vertical-align:0}
 .plan .price{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.35em;row-gap:4px;margin-top:22px;font:900 clamp(42px,4.8vw,72px)/.92 var(--f);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
@@ -222,7 +230,7 @@ html.rm .static{display:block}
   .dots{bottom:16px}
 }
 @media (max-width:820px) and (max-height:700px){.cap p{display:none}.caps{min-height:calc(17vw*.9 + 58px)}}
-@media (prefers-reduced-motion:reduce){.typing i{animation:none}.fanrow .ph{transition:none;opacity:1}.fanrow .ph:nth-child(1){transform:translateX(-50%) translateX(calc(var(--sp)*-1)) translateY(9%) rotate(-9deg)}.fanrow .ph:nth-child(3){transform:translateX(-50%) translateX(var(--sp)) translateY(9%) rotate(9deg)}}
+@media (prefers-reduced-motion:reduce){.typing i{animation:none}.fanrow .ph{transition:none;opacity:1}.fanrow .ph:nth-child(1){transform:translateX(-50%) translateX(calc(var(--sp)*-1)) translateY(9%) rotate(-9deg)}.fanrow .ph:nth-child(3){transform:translateX(-50%) translateX(var(--sp)) translateY(9%) rotate(9deg)}.plan,.pick,.pick svg{transition:none}.plan:active{transform:none}}
 </style>
 </head>
 <body>
@@ -303,27 +311,32 @@ html.rm .static{display:block}
 
   <section class="band" id="pricing">
     <div class="wrap">
-      <h2 data-t="priceH">7 ימי ניסיון חינם.</h2>
+      <h2 id="priceH" data-t="priceH">7 ימי ניסיון חינם.</h2>
       <p class="lede" data-t="priceL">בלי כרטיס אשראי ובלי התחייבות.</p>
-      <div class="plans">
-        <div class="plan rec">
+      <div class="plans" id="plans" role="radiogroup" aria-labelledby="priceH">
+        <button class="plan" type="button" role="radio" data-plan="yearly" aria-checked="true" tabindex="0">
           <div class="plan-top">
-            <h3 data-t="planY">שנתי</h3>
-            <span class="badge" data-t="planYb">מומלץ · חיסכון 50%</span>
+            <div class="plan-name">
+              <h3 data-t="planY">שנתי</h3>
+              <span class="badge" data-t="planYb">מומלץ · חיסכון 50%</span>
+            </div>
+            <span class="pick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#06201a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
           </div>
           <p class="price"><span class="amt" dir="ltr">₪179</span><span class="unit" data-t="planYu">לשנה</span></p>
-          <p class="detail" data-t="planYd">כ־₪14.92 לחודש · חיסכון של 50%.</p>
-        </div>
-        <div class="plan">
+          <p class="detail" data-t="planYd">כ־₪14.92 לחודש</p>
+        </button>
+        <button class="plan" type="button" role="radio" data-plan="monthly" aria-checked="false" tabindex="-1">
           <div class="plan-top">
-            <h3 data-t="planM">חודשי</h3>
+            <div class="plan-name">
+              <h3 data-t="planM">חודשי</h3>
+            </div>
+            <span class="pick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#06201a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
           </div>
           <p class="price"><span class="amt" dir="ltr">₪29.90</span><span class="unit" data-t="planMu">לחודש</span></p>
-          <p class="detail" data-t="planMd">ביטול בכל עת.</p>
-        </div>
+        </button>
       </div>
       <p class="note" data-t="priceN">כל הפיצ'רים פתוחים ב-7 ימי הניסיון; אפשר להתחיל מיד בלי להירשם (ובתקופת הבטא האפליקציה חינמית ללא חיוב).</p>
-      <a class="st cta" href="https://thorvo.expo.app"><b data-t="priceCta">להתחיל 7 ימי ניסיון חינם</b></a>
+      <a class="st cta" id="priceCta" href="https://thorvo.expo.app/?plan=yearly"><b>להתחיל 7 ימי ניסיון — שנתי</b></a>
     </div>
   </section>
 
@@ -369,10 +382,10 @@ const T = {
     tryH:'פשוט לדבר איתו.', tryP:'כותבים או לוחצים על המיקרופון ומדברים. העוזר רושם אוכל, מים, משקל ושינה, ומשנה תוכנית או תפריט כשמבקשים.', vidH:'Thorvo ב־30 שניות.', vidP:'סרטון קצר שמראה איך זה עובד: אימון, תפריט, צעדים ושאלות לעוזר.', vidL:'סרטון Thorvo',
     tryN:'הדגמה. באפליקציה התשובה נבנית מהנתונים שלכם.',
     priceH:'7 ימי ניסיון חינם.', priceL:'בלי כרטיס אשראי ובלי התחייבות.',
-    planY:'שנתי', planYb:'מומלץ · חיסכון 50%', planYu:'לשנה', planYd:'כ־₪14.92 לחודש · חיסכון של 50%.',
-    planM:'חודשי', planMu:'לחודש', planMd:'ביטול בכל עת.',
+    planY:'שנתי', planYb:'מומלץ · חיסכון 50%', planYu:'לשנה', planYd:'כ־₪14.92 לחודש',
+    planM:'חודשי', planMu:'לחודש',
     priceN:'כל הפיצ\'רים פתוחים ב-7 ימי הניסיון; אפשר להתחיל מיד בלי להירשם (ובתקופת הבטא האפליקציה חינמית ללא חיוב).',
-    priceCta:'להתחיל 7 ימי ניסיון חינם',
+    priceCtaY:'להתחיל 7 ימי ניסיון — שנתי', priceCtaM:'להתחיל 7 ימי ניסיון — חודשי',
     coachH:'מאמנים? יש מצב מאמן.', coachP:'חשבון רגיל הופך לחשבון מאמן, ואיתו מגיעים הכלים לעבוד עם מתאמנים.',
     tools:['בונים תוכניות אימון ותפריטים','ספריות של תרגילים ומזונות','מעקב אחרי כל מתאמן'],
     endH:'בקרוב בחנויות.', real:'כל המסכים באתר צולמו מהאפליקציה.',
@@ -392,10 +405,10 @@ const T = {
     tryH:'Just talk to it.', tryP:'Type, or tap the mic and speak. The assistant logs food, water, weight and sleep, and changes your plan or menu when you ask.', vidH:'Thorvo in 30 seconds.', vidP:'A short video of how it works: workouts, meals, steps and questions for the assistant.', vidL:'Thorvo video',
     tryN:'A demo. In the app, answers come from your own data.',
     priceH:'7-day free trial.', priceL:'No credit card, no commitment.',
-    planY:'Annual', planYb:'Best value · Save 50%', planYu:'/ year', planYd:'~₪14.92/mo · Save 50%.',
-    planM:'Monthly', planMu:'/ month', planMd:'Cancel anytime.',
+    planY:'Annual', planYb:'Best value · Save 50%', planYu:'/ year', planYd:'About ₪14.92/month',
+    planM:'Monthly', planMu:'/ month',
     priceN:'All features included during your 7-day trial; start right away without signing up (free during beta).',
-    priceCta:'Start 7-day free trial',
+    priceCtaY:'Start 7-day free trial — Annual', priceCtaM:'Start 7-day free trial — Monthly',
     coachH:'Coaching people? There is a coach mode.', coachP:'A regular account turns into a coach account, with the tools to work with trainees.',
     tools:['Build workout plans and meal plans','Libraries of exercises and foods','Follow every trainee'],
     endH:'Coming soon to the stores.', real:'Every screen on this page is from the app.',
@@ -429,6 +442,7 @@ const check = '<svg viewBox="0 0 24 24" fill="none" stroke="#06201a" stroke-widt
 let lang = 'he';
 try { lang = localStorage.getItem('thorvo-lang') || 'he'; } catch (e) {}
 if (!T[lang]) lang = 'he';
+let plan = 'yearly';
 
 // Phone layers.
 const scr = $('#scr');
@@ -467,7 +481,24 @@ function render() {
   buildPhone();
   document.querySelectorAll('[data-brand]').forEach(el=>el.textContent = BRAND);
   caps = [...document.querySelectorAll('#caps .cap')];
-  chips(); measure(); draw();
+  chips(); measure(); draw(); applyPlan();
+}
+
+function applyPlan() {
+  const t = T[lang], yearly = plan === 'yearly';
+  const cta = $('#priceCta');
+  cta.href = 'https://thorvo.expo.app/?plan=' + (yearly ? 'yearly' : 'monthly');
+  cta.querySelector('b').textContent = yearly ? t.priceCtaY : t.priceCtaM;
+  document.querySelectorAll('#plans .plan').forEach(el=>{
+    const on = el.dataset.plan === plan;
+    el.setAttribute('aria-checked', on ? 'true' : 'false');
+    el.tabIndex = on ? 0 : -1;
+  });
+}
+function choosePlan(next) {
+  if (next !== 'yearly' && next !== 'monthly') return;
+  plan = next;
+  applyPlan();
 }
 
 // The main phone's hero pose: tilted at the bottom corner. Its story pose: its own place in the grid.
@@ -628,6 +659,25 @@ $('#log').addEventListener('click', e=>{
   b.remove(); $('#log').appendChild(p);
   const selected = document.querySelector('.chip[aria-pressed=true]');
   if (selected) { selected.setAttribute('aria-pressed', 'false'); selected.focus({preventScroll:true}); }
+});
+$('#plans').addEventListener('click', e=>{
+  const b = e.target.closest('.plan'); if (!b) return;
+  choosePlan(b.dataset.plan);
+});
+$('#plans').addEventListener('keydown', e=>{
+  const radios = [...document.querySelectorAll('#plans .plan')];
+  const i = radios.indexOf(document.activeElement);
+  if (i < 0) return;
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choosePlan(radios[i].dataset.plan); return; }
+  const rtl = root.dir === 'rtl';
+  let dir = 0;
+  if (e.key === 'ArrowDown' || e.key === (rtl ? 'ArrowLeft' : 'ArrowRight')) dir = 1;
+  else if (e.key === 'ArrowUp' || e.key === (rtl ? 'ArrowRight' : 'ArrowLeft')) dir = -1;
+  else return;
+  e.preventDefault();
+  const n = radios[(i + dir + radios.length) % radios.length];
+  choosePlan(n.dataset.plan);
+  n.focus();
 });
 $('#lang').addEventListener('click', ()=>{
   lang = lang === 'he' ? 'en' : 'he';
