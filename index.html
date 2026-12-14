@@ -231,6 +231,57 @@ html.rm .static{display:block}
 }
 @media (max-width:820px) and (max-height:700px){.cap p{display:none}.caps{min-height:calc(17vw*.9 + 58px)}}
 @media (prefers-reduced-motion:reduce){.typing i{animation:none}.fanrow .ph{transition:none;opacity:1}.fanrow .ph:nth-child(1){transform:translateX(-50%) translateX(calc(var(--sp)*-1)) translateY(9%) rotate(-9deg)}.fanrow .ph:nth-child(3){transform:translateX(-50%) translateX(var(--sp)) translateY(9%) rotate(9deg)}.plan,.pick,.pick svg{transition:none}.plan:active{transform:none}}
+/* Kinetic field behind the product */
+#field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.main,.back{translate:var(--dx,0) var(--dy,0);transition:translate .65s cubic-bezier(.17,.8,.2,1)}
+.back{translate:calc(-.65 * var(--dx,0px)) calc(-.65 * var(--dy,0px))}
+.ph{outline:1px solid #acddd83d;outline-offset:1px}
+@media(prefers-reduced-motion:no-preference){
+  h1 span{animation:rise .82s cubic-bezier(.18,.8,.2,1) both}
+  h1 span:nth-child(2){animation-delay:.08s}
+  h1 span:nth-child(3){animation-delay:.16s}
+  @keyframes rise{from{opacity:0;transform:translateY(.48em);clip-path:inset(0 0 95%)}to{opacity:1;transform:none;clip-path:inset(-15%)}}
+  .cta{position:relative;isolation:isolate;overflow:hidden}
+  .cta:before{content:"";position:absolute;inset:0;z-index:-1;background:#baffef;clip-path:circle(0% at var(--spot,50%) 100%);transition:clip-path .5s}
+  .cta:is(:hover,:focus-visible):before{clip-path:circle(130% at var(--spot,50%) 100%)}
+}
+.rm #field{display:none}
+.switcher{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin:32px auto 0}
+.switcher button,.mass button{border:0;border-radius:40px;background:transparent;cursor:pointer;min-height:46px;font-size:16px;font-weight:500;padding:0 clamp(14px,2vw,24px)}
+.switcher button:hover{background:#d9e4df}
+.switcher button[aria-pressed=true]{background:var(--blk);color:var(--mint)}
+#fanrow{direction:ltr;margin-top:36px;height:clamp(355px,45vw,610px);touch-action:pan-y pinch-zoom}
+#fanrow .ph{cursor:pointer;transition:transform .68s cubic-bezier(.18,.84,.22,1),opacity .45s,filter .5s;user-select:none}
+#fanrow .ph img{pointer-events:none}
+#fanrow.open .ph{z-index:1;transform:translateX(-50%) translateX(calc(var(--sp) * var(--slot))) translateY(12%) rotate(calc(var(--slot) * 9deg)) scale(.88);filter:brightness(.72)}
+#fanrow.open .ph[data-center]{z-index:2;transform:translateX(-50%);filter:none}
+#fanrow.open .ph:hover{filter:none}
+.loadout{display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:2vw;margin-top:52px;padding:clamp(24px,4vw,60px);border-radius:32px;background:radial-gradient(ellipse at 28% 50%,#1b3634,transparent 62%),#121819;border:1px solid #2a3434}
+[dir=ltr] .loadout{background-position:center;background-image:radial-gradient(ellipse at 72% 50%,#1b3634,transparent 62%)}
+.loadout h3{font-size:clamp(29px,3.4vw,58px);line-height:1.1;letter-spacing:-.03em}
+.loadout p{color:#bdcbc9;margin:16px 0 24px;font-size:17px}
+.loadout svg{width:100%;display:block;direction:ltr;overflow:visible}
+.mass{display:flex;gap:6px;direction:ltr;max-width:300px;background:#090f10;border-radius:40px;padding:4px}
+.mass button{flex:1;padding:0}
+.mass button[aria-pressed=true]{background:var(--mint);color:#091313}
+.rig{text-align:center}
+.rig output{display:block;font-size:16px;font-weight:400;color:#dfeae6}
+#split{background:none;border:0;color:var(--mint);cursor:pointer;min-height:46px;font-weight:500;font-size:16px}
+#split:hover{text-decoration:underline}
+#wheels>g{transition:transform .8s cubic-bezier(.18,.8,.17,1)}
+#wheels .number{transition:opacity .3s .22s}
+#rack:not(.apart) #wheels>g{transform:translateX(var(--in))}
+#rack:not(.apart) .number{opacity:0;transition-delay:0s}
+@media(max-width:820px){
+  #fanrow{height:98vw}
+  #fanrow .ph{width:51vw;--sp:68%}
+  .loadout{grid-template-columns:1fr;gap:10px;padding:26px 18px 12px}
+  .loadout p{margin:12px 0 18px}
+  .mass{max-width:none}
+}
+.rm #fanrow .ph,.rm #wheels>g,.rm .number,.rm h1 span{transition:none;animation:none}
+#fanrow{scroll-margin-top:168px}
+@media(min-width:821px){#fanrow{height:clamp(355px,42vw,570px)}}
 </style>
 </head>
 <body>
@@ -241,7 +292,7 @@ html.rm .static{display:block}
 
 <main id="top">
   <section id="film">
-    <div class="stage">
+    <div class="stage"><canvas aria-hidden="true" id="field"></canvas>
       <div class="hero" id="hero">
         <h1 id="h1"><span data-t="h1a">אימון.</span><span data-t="h1b">תזונה.</span><span data-t="h1c">מאמן.</span></h1>
         <div class="sub" id="sub">
@@ -263,6 +314,7 @@ html.rm .static{display:block}
     <div class="wrap">
       <h2 data-t="fanH">כל היום שלכם, בשלושה מסכים.</h2>
       <p class="lede" data-t="fanP">מסך הבית מראה מה מחכה היום. האימון אומר מה לעשות עכשיו. התזונה סופרת בשבילכם.</p>
+      <div class="switcher"></div>
       <div class="fanrow" id="fanrow" aria-hidden="true">
         <div class="ph"><div class="scr"><img data-shot="nutrition" alt="" width="500" height="900" loading="lazy"></div></div>
         <div class="ph"><div class="scr"><img data-shot="workout" alt="" width="500" height="900" loading="lazy"></div></div>
@@ -289,6 +341,45 @@ html.rm .static{display:block}
       <div class="head">
         <h2 data-t="smH">הפרטים הקטנים.</h2>
         <p class="lede" data-t="smP">דברים קטנים שחוסכים זמן בכל אימון ובכל ארוחה.</p>
+      </div>
+            <div class="loadout" id="rack">
+        <div>
+          <h3 data-t="barH"></h3>
+          <p data-t="barP"></p>
+          <div class="mass" role="group" aria-label="kg">
+            <button>60</button><button>80</button><button aria-pressed="true">100</button><button>120</button>
+          </div>
+        </div>
+        <div class="rig">
+          <svg viewBox="0 0 640 286" aria-hidden="true">
+            <defs>
+              <linearGradient id="steel" x2="0" y2="1">
+                <stop stop-color="#657674"/><stop offset=".24" stop-color="#f9ffff"/><stop offset=".43" stop-color="#97a4a6"/><stop offset=".7" stop-color="#384848"/><stop offset="1" stop-color="#98aaa8"/>
+              </linearGradient>
+              <linearGradient id="rim" x2="0" y2="1">
+                <stop stop-color="white" stop-opacity=".26"/><stop offset=".32" stop-opacity=".1"/><stop offset=".8" stop-opacity=".66"/><stop offset="1" stop-opacity=".28"/>
+              </linearGradient>
+              <pattern id="grip" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0L4 4M4 0L0 4" stroke="#172226" stroke-width=".6"/></pattern>
+              <radialGradient id="shadow"><stop stop-opacity=".8"/><stop offset="1" stop-opacity="0"/></radialGradient>
+            </defs>
+            <ellipse cx="320" cy="260" rx="300" ry="18" fill="url(#shadow)"/>
+            <g fill="url(#steel)">
+              <rect x="14" y="143" width="612" height="14" rx="6"/>
+              <rect x="230" y="143" width="180" height="14" fill="url(#grip)"/>
+              <path d="M8 138h201v24H8zM431 138h201v24H431z"/>
+              <rect x="203" y="126" width="12" height="48" rx="3"/><rect x="425" y="126" width="12" height="48" rx="3"/>
+            </g>
+            <g id="wheels"></g>
+            <g stroke="#c6cfcd" fill="#384846">
+              <ellipse cx="8" cy="150" rx="4" ry="12"/>
+              <ellipse cx="632" cy="150" rx="4" ry="12"/>
+            </g>
+            <text x="320" y="106" fill="#f6fffd" font-weight="900" font-size="52" text-anchor="middle" id="total"></text>
+            <text x="320" y="193" fill="#90aaa6" font-size="20" text-anchor="middle" font-weight="500">20 KG</text>
+          </svg>
+          <output id="formula"></output>
+          <button id="split"></button>
+        </div>
       </div>
       <div class="xgrid" id="xgrid"></div>
     </div>
@@ -372,6 +463,7 @@ const root = document.documentElement;
 const rm = matchMedia('(prefers-reduced-motion: reduce), (max-height: 539px)');
 const T = {
   he: {
+    barH:'מה שמים על המוט?', barP:'בחרו משקל כולל בק״ג ותראו איך לחלק אותו בין הצדדים. המוט עצמו שוקל 20 ק״ג.',
     h1a:'אימון.', h1b:'תזונה.', h1c:'מאמן.', sub:'תוכנית אימונים, יומן אוכל ועוזר שמבין עברית. הכול באפליקציה אחת.',
     soon:'בקרוב ב', assist:'העוזר', empty:'בחרו משפט.', undo:'ביטול', undone:'ביטלתי את השינוי.', lang:'English',
     smH:'הפרטים הקטנים.', smP:'דברים קטנים שחוסכים זמן בכל אימון ובכל ארוחה.',
@@ -395,6 +487,7 @@ const T = {
     demo:[['שתיתי 350 מ״ל מים','רשמתי 350 מ״ל מים. היום שתית 850 מתוך 3,000.',0],['אכלתי 2 ביצים ופרוסת לחם','רשמתי ארוחה: 2 ביצים ופרוסת לחם, בערך 220 קק״ל ו-15 ג׳ חלבון.',1],['תשנה לי את התפריט ל-1,800 קלוריות','עדכנתי את היעד ל-1,800 קלוריות והתאמתי את הכמויות בתפריט.',1],['אני רוצה 3 אימונים בשבוע','שיניתי את התוכנית ל-3 אימונים בשבוע: עליון, תחתון וגוף מלא.',1]]
   },
   en: {
+    barH:'What goes on the bar?', barP:'Pick a total weight in kg to see the plates on each side. The bar weighs 20 kg.',
     h1a:'Train.', h1b:'Eat.', h1c:'Coached.', sub:'A workout plan, a food log and an assistant that understands Hebrew. All in one app.',
     soon:'Coming soon on', assist:'Assistant', empty:'Pick a sentence.', undo:'Undo', undone:'Change undone.', lang:'עברית',
     smH:'The small things.', smP:'Little things that save time at every workout and every meal.',
@@ -481,7 +574,7 @@ function render() {
   buildPhone();
   document.querySelectorAll('[data-brand]').forEach(el=>el.textContent = BRAND);
   caps = [...document.querySelectorAll('#caps .cap')];
-  chips(); measure(); draw(); applyPlan();
+  renderMotion(); chips(); measure(); draw(); applyPlan();
 }
 
 function applyPlan() {
@@ -619,14 +712,14 @@ function draw(now) {
 // Fan of phones opens once, as it comes into view; the header follows the section colours.
 function drawFan() {
   const r = $('#fanrow').getBoundingClientRect();
-  if (r.top < innerHeight * .78) $('#fanrow').classList.add('open');
+  if (rm.matches || r.top < innerHeight * .87) $('#fanrow').classList.add('open');
   const lite = $('#fan').getBoundingClientRect(), end = $('#small').getBoundingClientRect();
   const demo = $('#try').getBoundingClientRect();
   $('#hdr').classList.toggle('lite', (lite.top < 40 && end.top > 40) || (demo.top < 40 && demo.bottom > 40));
   $('#hdr').classList.toggle('solid', lite.top < 40 || (rm.matches && scrollY > 10));
 }
 
-function kick() { readTarget(); drawFan(); if (!raf && !root.classList.contains('rm')) raf = requestAnimationFrame(step); }
+function kick() { readTarget(); scheduleField(); drawFan(); if (!raf && !root.classList.contains('rm')) raf = requestAnimationFrame(step); }
 addEventListener('scroll', kick, {passive:true});
 function reflow() { measure(); draw(); kick(); }
 addEventListener('resize', reflow);
@@ -690,9 +783,140 @@ function mode() {
   [h1, sub, back, main].forEach(el=>{ el.style.transform = ''; el.style.opacity = ''; });
 }
 if (rm.addEventListener) rm.addEventListener('change', ()=>{ mode(); render(); kick(); });
+// One sleeve on each side of a standard 20 kg bar.
+const loads = {60:[20],80:[20,10],100:[25,15],120:[25,25]};
+const colors = {10:'#43ce9c',15:'#ffbd47',20:'#559aff',25:'#fa555e'};
+let mass=100, focused=1;
+const rack=$('#rack'), gallery=$('#fanrow');
+function splitLabel(){
+  const open=rack.classList.contains('apart');
+  $('#split').textContent=lang==='he'?(open?'הרכבת המוט':'פירוק לפלטות'):(open?'Load the bar':'Separate plates');
+}
+function loadBar(){
+  const weights=loads[mass];
+  document.querySelectorAll('.mass button').forEach(b=>b.setAttribute('aria-pressed',Number(b.textContent)===mass));
+  $('#formula').textContent=lang==='he'?'בכל צד '+weights.join(' + ')+' ק״ג':'Each side · '+weights.join(' + ')+' kg';
+  $('#total').textContent=mass+' kg';
+  $('#wheels').innerHTML=[-1,1].map(side=>weights.map((w,i)=>{
+    const offset=weights.length===1?213:165+95*i;
+    const x=320+side*offset;
+    const shift=side*(136+i*39-offset);
+    return `<g style="--in:${shift}px">
+      <g transform="translate(${x} 150) scale(${side} 1)">
+        <g fill="${colors[w]}">
+          <rect x="-18" y="-101" width="36" height="202" rx="7"/>
+          <rect x="-18" y="-101" width="36" height="202" rx="7" fill="url(#rim)"/>
+          <ellipse cx="17" rx="18" ry="101" stroke="#ffffff4d"/>
+          <ellipse cx="17" rx="15" ry="90" fill="#0003" stroke="#0004"/>
+          <ellipse cx="17" rx="12" ry="78" fill="none" stroke="#ffffff55" stroke-width="2"/>
+          <ellipse cx="17" rx="6" ry="27" fill="url(#steel)"/>
+          <rect x="17" y="-12" width="${Math.min(46,312-offset-17)}" height="24" fill="url(#steel)"/>
+
+        </g>
+      </g>
+      <text class="number" x="${x}" y="32" text-anchor="middle" fill="${colors[w]}" font-weight="700" font-size="28">${w}</text>
+    </g>`;
+  }).join('')).join('');
+  splitLabel();
+}
+$('.mass').onclick=e=>{
+  if(!e.target.matches('button'))return;
+  mass=Number(e.target.textContent);
+  rack.classList.add('apart');loadBar();
+  if(!rm.matches)$('#wheels').animate([{opacity:.4},{opacity:1}],{duration:300});
+};
+$('#split').onclick=()=>{rack.classList.toggle('apart');splitLabel()};
+const reveal=new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting){rack.classList.add('apart');splitLabel();reveal.disconnect()}
+},{threshold:.25});
+reveal.observe(rack);
+
+function present(i){
+  focused=(i+3)%3;
+  [...gallery.children].forEach((el,j)=>{
+    el.style.setProperty('--slot',((j-focused+4)%3)-1);
+    el.toggleAttribute('data-center',j===focused);
+  });
+  document.querySelectorAll('.switcher button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.screen)===focused));
+}
+function renderMotion(){
+  const labels=lang==='he'?['תזונה','אימון','היום']:['Nutrition','Workout','Today'];
+  $('.switcher').innerHTML=[2,1,0].map(i=>`<button data-screen="${i}">${labels[i]}</button>`).join('');
+  present(focused);loadBar();
+}
+$('.switcher').onclick=e=>{if(e.target.matches('button'))present(+e.target.dataset.screen)};
+let startX=null, lastSwipe=-1000;
+gallery.onpointerdown=e=>{if(e.isPrimary)startX=e.clientX};
+gallery.onpointercancel=()=>startX=null;
+gallery.onpointerup=e=>{
+  if(startX!==null && Math.abs(e.clientX-startX)>36){
+    present(focused+Math.sign(startX-e.clientX));lastSwipe=performance.now();
+  }
+  startX=null;
+};
+gallery.onclick=e=>{
+  const phone=e.target.closest('.ph');
+  if(phone && performance.now()-lastSwipe>400)present([...gallery.children].indexOf(phone));
+};
+
+// A dotted, twisting orbit. Redraw on input only, with a short entry impulse.
+const field=$('#field'), ctx=field.getContext('2d');
+const stage=$('.stage');
+let fx=0, fy=0, entry=0, frame=0;
+function orbit(now){
+  frame=0;
+  if(!ctx||rm.matches||fp>.16)return;
+  const w=stage.clientWidth,h=stage.clientHeight, small=w<=820;
+  const scale=Math.min(devicePixelRatio,1.5);
+  if(field.width!==Math.round(w*scale)||field.height!==Math.round(h*scale)){
+    field.width=Math.round(w*scale);field.height=Math.round(h*scale);
+  }
+  const t=cl((now-entry)/1350), p=1-(1-t)**4, burst=cl(fp/.085);
+  ctx.setTransform(scale,0,0,scale,0,0);
+  ctx.clearRect(0,0,w,h);
+  const radius=small?w*.54:Math.min(w*.285,h*.45);
+  const side=root.dir==='rtl'?1:-1;
+  ctx.translate(w*(small?.5:.5-side*.257)+fx*15,small?sub.offsetTop+sub.offsetHeight+radius*.98:h*.54+fy*13);
+  ctx.rotate(-.54*side+.06*fx);
+  const glow=ctx.createRadialGradient(0,0,0,0,0,radius*1.49);
+  glow.addColorStop(0,'#136d60');glow.addColorStop(.68,'#0d3936');glow.addColorStop(1,'#0b0d0e00');
+  ctx.fillStyle=glow;ctx.globalAlpha=.85*(1-burst);
+  ctx.fillRect(-radius*1.5,-radius*1.5,3*radius,3*radius);
+  for(let j=0;j<16;j++){
+    ctx.fillStyle=j%5===0?'#d3fff6':'#55fbd5';
+    ctx.globalAlpha=(1-burst)*(.16+.54*Math.sin(j*.195))*p;
+    const count=small?134:220;
+    for(let i=0;i<count;i++){
+      const angle=i/count*Math.PI*2+.6*p+burst*.72;
+      const wave=Math.sin(angle*3+j*.12+fx+fy*.5);
+      const r=radius*(.78+.019*j+.15*wave+.68*(1-p)+burst*(.25+j*.043));
+      const x=Math.cos(angle)*r*1.14,y=Math.sin(angle)*r*.84;
+      const size=(.72+.58*(wave+1))*(small?.8:1);
+      ctx.fillRect(x,y,size+burst*4,size);
+    }
+  }
+  if(t<1)scheduleField();
+}
+function scheduleField(){
+  if(!frame&&!rm.matches&&fp<=.16)frame=requestAnimationFrame(orbit);
+  field.style.visibility=fp>.16?'hidden':'';
+}
+stage.onpointermove=e=>{
+  if(e.pointerType!=='mouse'||fp>.045||rm.matches)return;
+  fx=e.clientX/innerWidth*2-1;fy=e.clientY/innerHeight*2-1;
+  stage.style.setProperty('--dx',fx*10+'px');stage.style.setProperty('--dy',fy*8+'px');
+  scheduleField();
+};
+stage.onpointerleave=()=>{fx=fy=0;stage.style.removeProperty('--dx');stage.style.removeProperty('--dy');scheduleField()};
+document.addEventListener('pointerover',e=>{
+  const a=e.target.closest('.cta');
+  if(a)a.style.setProperty('--spot',(e.clientX-a.getBoundingClientRect().left)+'px');
+});
+entry=performance.now();
+
 mode();
 render();
-readTarget();
+readTarget();scheduleField();
 if (want >= 1) { ia = 1; at = want - 1; arrived = -1e4; }
 draw(); drawFan();
 }
