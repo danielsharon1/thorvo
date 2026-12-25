@@ -318,6 +318,9 @@ html.rm .static{display:block}
 @media(max-width:700px){.kpi{grid-template-columns:1fr 1fr;padding:16px}.kring{grid-column:1/-1;justify-self:center}}
 .pcard{width:fit-content;max-width:100%;box-sizing:border-box}
 .prow{flex-wrap:nowrap!important}
+.fx{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.9,.25,1)}
+.rm .fx{opacity:1;transform:none;transition:none}
+
 .xcard .pic:has(.spoons){touch-action:pan-y}
 .xcard .pic .spoons{overflow:hidden;position:relative;justify-content:center;padding:18px 0!important}
 .sp{box-sizing:border-box;padding:0 20px}
@@ -737,6 +740,10 @@ let rvObs=null;
 function watchReveal(){
   if(!rvObs) rvObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvObs.unobserve(e.target)}}),{threshold:.2});
   document.querySelectorAll('.rv:not(.in)').forEach(el=>rvObs.observe(el));
+  // The rest of the page rises in the same way, a few at a time (2026-12-25, Daniel: more life on the page).
+  document.querySelectorAll('#xgrid>*, .roles h3, #mgr li, #tools li, #plansH, #end .wrap>*').forEach(el=>{
+    if(el.classList.contains('in')) return; el.classList.add('fx');
+    const i=[...el.parentElement.children].indexOf(el); el.style.transitionDelay=Math.min(i,6)*70+'ms'; rvObs.observe(el);});
 }
 function mode() {
   root.classList.toggle('rm', rm.matches);
