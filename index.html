@@ -318,6 +318,17 @@ html.rm .static{display:block}
 @media(max-width:700px){.kpi{grid-template-columns:1fr 1fr;padding:16px}.kring{grid-column:1/-1;justify-self:center}}
 .pcard{width:fit-content;max-width:100%;box-sizing:border-box}
 .prow{flex-wrap:nowrap!important}
+.xcard .pic:has(.spoons){touch-action:pan-y}
+.xcard .pic .spoons{overflow:hidden;position:relative;justify-content:center;padding:18px 0!important}
+.sp{box-sizing:border-box;padding:0 20px}
+.sptrack{display:flex;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.sp{flex:0 0 100%;display:flex;flex-direction:column;gap:4px}
+.spdots{display:flex;gap:6px;justify-content:center;margin-top:12px}
+.spdots button{width:6px;height:6px;padding:0;border:0;border-radius:3px;background:#3a4543;cursor:pointer;transition:width .3s,background .3s}
+.spdots button[aria-current]{width:18px;background:var(--mint)}
+.kring circle{transition:none}
+.rm .sptrack{transition:none}
+
 /* Scan, snap and shop: three icons that take turns, slowly (2026-12-25). Still under reduced motion. */
 .trio{display:flex;gap:clamp(14px,2.4vw,26px);align-items:center;justify-content:center;height:100%}
 .ti{width:clamp(56px,5.6vw,74px);height:auto;fill:none;stroke:#5b6b68;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:tiOn 7.5s cubic-bezier(.4,0,.2,1) infinite}
@@ -566,7 +577,7 @@ function render() {
 <svg class="ti t2" viewBox="0 0 64 64"><path d="M10 22a5 5 0 0 1 5-5h7l4-5h12l4 5h7a5 5 0 0 1 5 5v22a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5z"/><circle cx="32" cy="33" r="9"/><circle class="flash" cx="32" cy="33" r="3"/></svg>
 <svg class="ti t3" viewBox="0 0 64 64"><rect x="14" y="10" width="36" height="44" rx="6"/><path class="tick k1" d="M21 24l3 3 5-6"/><path class="tick k2" d="M21 36l3 3 5-6"/><path d="M34 24h9M34 36h9M22 47h21" opacity=".55"/></svg>
 </div>`:c[0]==='spoons'?spoonsCard():`<img src="img/${lang}/${c[0]}.webp" alt="${esc(c[1])}" width="736" height="${c[0]==='plates'?384:374}" loading="lazy" decoding="async">`}</div><div><h3>${esc(c[1])}${c[0]==='soon'?`<span class="badge">${esc(t.soonB)}</span>`:''}</h3><p>${esc(c[2])}</p></div></div>`).join('');
-  if(rk) $('#xgrid').prepend(rk); loadBar && setTimeout(fitPlates,0);
+  if(rk) $('#xgrid').prepend(rk); spoonsRun(); loadBar && setTimeout(fitPlates,0);
   $('#plans').innerHTML = t.plans.map(p=>`<div class="plan rv"><h3>${esc(p[0])}${p[2]?`<span class="badge">${esc(p[2])}</span>`:''}</h3><p>${esc(p[1])}</p></div>`).join('');
   watchReveal();
   const li = x=>`<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${esc(x)}</li>`;
@@ -761,7 +772,16 @@ addEventListener('resize',()=>fitPlates());
 
 // The household-measures card, drawn as the app draws it, in the page's language (2026-12-25).
 function spoonsCard(){const he=lang==='he';
-  return `<div class="spoons" dir="${he?'rtl':'ltr'}"><strong>${he?'מידות ביתיות':'Household measures'}</strong><span>${he?'לכמות בתוכנית: 30 ג׳':'For the planned amount: 30 g'}</span><b>${he?'כ־1½ כפות':'≈ 1½ tablespoons'}</b><span>${he?'כף: 15 מ״ל':'Tablespoon: 15 ml'}</span><small>${he?'כף וכוס מדידה מלאות ושטוחות, בלי ערימה':'Level measuring spoon and cup, not heaped'}</small></div>`;}
+  const X=he?[['שיבולת שועל','30 ג׳','כ־1/2 כוס','כוס: 240 מ״ל'],['אורז מבושל','150 ג׳','כ־1 כוס','כוס: 240 מ״ל'],['חמאת בוטנים','16 ג׳','כ־1 כף','כף: 15 מ״ל'],['שמן זית','10 ג׳','כ־2 כפיות','כפית: 5 מ״ל'],['גרנולה','60 ג׳','כ־1/2 כוס','כוס: 240 מ״ל']]
+              :[['Oats','30 g','≈ ½ cup','Cup: 240 ml'],['Cooked rice','150 g','≈ 1 cup','Cup: 240 ml'],['Peanut butter','16 g','≈ 1 tablespoon','Tablespoon: 15 ml'],['Olive oil','10 g','≈ 2 teaspoons','Teaspoon: 5 ml'],['Granola','60 g','≈ ½ cup','Cup: 240 ml']];
+  const slides=X.map((x,i)=>`<div class="sp" aria-hidden="${i?'true':'false'}"><strong>${x[0]}</strong><span>${he?'לכמות בתוכנית: ':'For the planned amount: '}${x[1]}</span><b>${he?x[2].replace('1/2','½'):x[2]}</b><span>${x[3]}</span></div>`).join('');
+  return `<div class="spoons" dir="${he?'rtl':'ltr'}"><div class="sptrack">${slides}</div><div class="spdots">${X.map((_,i)=>`<button aria-label="${i+1}"${i?'':' aria-current="true"'}></button>`).join('')}</div></div>`;}
+// Rotates the measures card every 3.2 s; swipe or tap a dot to move it; stops under reduced motion.
+function spoonsRun(){const box=document.querySelector('.spoons'); if(!box) return; const tr=box.querySelector('.sptrack'), dots=[...box.querySelectorAll('.spdots button')], n=dots.length; let k=0, held=0;
+  const go=i=>{k=(i+n)%n; tr.style.transform=`translateX(${(box.dir==='rtl'?1:-1)*k*100}%)`; dots.forEach((d,j)=>d.toggleAttribute('aria-current',j===k)); [...tr.children].forEach((c,j)=>c.setAttribute('aria-hidden',j!==k));};
+  dots.forEach((d,i)=>d.onclick=()=>{held=Date.now();go(i)});
+  let x0=null; box.addEventListener('pointerdown',e=>{x0=e.clientX}); box.addEventListener('pointerup',e=>{if(x0==null)return; const dx=e.clientX-x0; x0=null; if(Math.abs(dx)<30)return; held=Date.now(); const fwd=(dx<0)!==(box.dir==='rtl'); go(k+(fwd?1:-1));});
+  clearInterval(window._spT); window._spT=setInterval(()=>{if(rm.matches||document.hidden||Date.now()-held<8000)return; go(k+1)},3200);}
 function loadBar(){
   const weights=sideOf(mass);
   const he=lang==='he';
@@ -786,10 +806,26 @@ function loadBar(){
 }
 $('.mass').onclick=e=>{
   if(!e.target.matches('button'))return;
+  if(e.isTrusted) massHeld=Date.now();
   mass=Number(e.target.textContent);
   rack.classList.add('apart');loadBar();
   if(!rm.matches)$('#wheels').animate([{opacity:.4},{opacity:1}],{duration:300});
 };
+
+// The weights step on their own while the card is on screen; a tap holds them for 10 s (2026-12-25).
+let massHeld=0, massSeen=false;
+new IntersectionObserver(es=>{massSeen=es[0].isIntersecting}).observe(rack);
+setInterval(()=>{if(!massSeen||rm.matches||document.hidden||Date.now()-massHeld<10000)return;
+  const bs=[...document.querySelectorAll('.mass button')]; const i=bs.findIndex(b=>Number(b.textContent)===mass); bs[(i+1)%bs.length].click();},3400);
+// The dashboard fills like the real admin when it comes into view: the ring draws, the numbers count up.
+(function(){const k=document.querySelector('[data-kpi]'); if(!k) return; const ring=k.querySelector('.kring circle'); const C=2*Math.PI*42;
+  ring.style.strokeDasharray=C; ring.setAttribute('transform','rotate(-90 50 50)');
+  const nums=[...k.querySelectorAll('.kcell b'), k.querySelector('.kring b')];
+  const finals=nums.map(b=>b.textContent);
+  const set=t=>{ring.style.strokeDashoffset=C*(1-t); nums.forEach((b,i)=>{const f=finals[i]; const v=parseInt(f,10); b.textContent=Math.round(v*t)+(f.endsWith('%')?'%':'');});};
+  if(rm.matches){set(1);return;} set(0);
+  new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return; o.disconnect(); const t0=performance.now();
+    const step=n=>{const t=Math.min(1,(n-t0)/1400), e=1-Math.pow(1-t,3); set(e); if(t<1) requestAnimationFrame(step);}; requestAnimationFrame(step);},{threshold:.5}).observe(k);})();
 $('#split').onclick=()=>{rack.classList.toggle('apart');splitLabel()};
 const reveal=new IntersectionObserver(entries=>{
   if(entries[0].isIntersecting){rack.classList.add('apart');splitLabel();reveal.disconnect()}
