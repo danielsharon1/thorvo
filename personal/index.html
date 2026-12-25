@@ -406,6 +406,40 @@ html.rm .static{display:block}
 .st.cta b{white-space:nowrap}
 
 @media(min-width:821px){.xgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.xgrid .pl-card{grid-column:auto}}
+/* carousel: room under the arrows */
+#fan.band{padding-bottom:clamp(48px,7vw,96px)}
+/* the assistant, playing by itself */
+.chatwrap{display:flex;justify-content:center;margin:clamp(36px,5vw,64px) 0 0}
+.chatph{width:min(78vw,330px);flex:none}
+.chat{--cb:#0f1213;--ci:#f2f5f4;--cm:#93a09c;--cu:#16302a;--cub:#2f6b58;--cc:#141819;--ccb:#2a4a40;--cl:#25302d;--ca:#4fe3c1;--cin:#1a1f20;
+  position:absolute;inset:0;background:var(--cb);color:var(--ci);display:flex;flex-direction:column;padding:13% 6% 5%;font-size:clamp(10px,3.1vw,13px);line-height:1.4;text-align:start}
+[data-theme=light] .chat{--cb:#f4f5f6;--ci:#111;--cm:#5c6764;--cu:#dfe8e5;--cub:#9cc5b5;--cc:#fff;--ccb:#b9dccd;--cl:#e3e7e6;--ca:#0b6b4f;--cin:#fff}
+.chat-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:9%}
+.chat-h b{font:800 1.45em/1 var(--f)}
+.chat-h i{width:2.3em;height:2.3em;border-radius:50%;background:var(--cl);display:grid;place-items:center;font-style:normal;color:var(--cm)}
+.chat-log{flex:1;overflow:hidden;display:flex;flex-direction:column;gap:.9em}
+.cu{align-self:stretch;background:var(--cu);border:1px solid var(--cub);border-radius:1.4em;padding:.8em 1.1em}
+.ca{display:flex;gap:.6em;align-items:flex-start}
+.ca svg{width:1.6em;height:1.6em;flex:none;color:var(--ca)}
+.ccard{background:var(--cc);border:1px solid var(--ccb);border-radius:1.3em;padding:.6em 1.1em}
+.ccard h4{font:800 1.05em/1.3 var(--f);margin:.3em 0 .5em;padding-bottom:.5em;border-bottom:1px solid var(--cl)}
+.ccard div{padding:.45em 0;border-bottom:1px solid var(--cl)}.ccard div:last-child{border:0}
+.ccard b{display:block;font-weight:700}.ccard small{color:var(--cm);font-size:.9em}
+.dotsx{display:inline-flex;gap:.3em;padding:.4em 0}.dotsx span{width:.45em;height:.45em;border-radius:50%;background:var(--cm);animation:dx 1s infinite}
+.dotsx span:nth-child(2){animation-delay:.15s}.dotsx span:nth-child(3){animation-delay:.3s}
+@keyframes dx{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.chat .in{opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}.chat .in.on{opacity:1;transform:none}
+.chat-f{margin-top:4%}
+.chat-box{display:flex;align-items:center;gap:.6em;background:var(--cin);border:1px solid var(--cl);border-radius:2em;padding:.35em .4em .35em .35em;padding-inline-start:1.1em;min-height:3.2em}
+.chat-box span{flex:1;color:var(--cm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chat-box span.typed{color:var(--ci)}
+.chat-send{position:relative;width:2.5em;height:2.5em;border-radius:50%;background:var(--ca);color:var(--cb);display:grid;place-items:center;flex:none;transition:transform .15s}
+.chat-send.press{transform:scale(.84)}
+.chat-send svg{width:1.1em;height:1.1em}[dir=rtl] .chat-send svg{transform:scaleX(-1)}
+.chat-send::after{content:"";position:absolute;inset:-.5em;border-radius:50%;border:2px solid var(--ca);opacity:0}
+.chat-send.press::after{animation:ring .5s ease-out}
+@keyframes ring{from{opacity:.8;transform:scale(.7)}to{opacity:0;transform:scale(1.5)}}
+.chat-n{color:var(--cm);font-size:.82em;margin-top:.7em}
+
 .legal a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
 .mark{min-height:44px}
 /* Light: the same page on paper (2026-12-25). Phones keep their dark glass. */
@@ -516,6 +550,11 @@ html.rm .static{display:block}
         <div><h3 data-t="mgrH">רושם בשבילך</h3><ul class="tools" id="mgr"></ul></div>
         <div><h3 data-t="crH">עונה ומסביר</h3><ul class="tools" id="tools"></ul></div>
       </div>
+      <div class="chatwrap"><div class="ph chatph"><div class="scr" style="position:relative"><div class="chat" id="chat" role="img">
+        <div class="chat-h"><b data-c="title"></b><i aria-hidden="true">&#x2715;</i></div>
+        <div class="chat-log" id="chatLog" aria-hidden="true"></div>
+        <div class="chat-f" aria-hidden="true"><div class="chat-box"><span id="chatIn"></span><div class="chat-send" id="chatSend"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5V3.5L22 12z"/></svg></div></div><p class="chat-n" data-c="note"></p></div>
+      </div></div></div></div>
       <p class="duo-c" data-t="duoC">העוזר נותן מידע כללי, לא ייעוץ רפואי.</p>
       <h2 id="plansH" data-t="plansH">בלי חמש אפליקציות שונות.</h2>
       <div class="plans" id="plans"></div>
@@ -807,7 +846,7 @@ $('#lang').addEventListener('click', ()=>{
   lang = lang === 'he' ? 'en' : 'he';
   try { localStorage.setItem('thorvo-lang', lang); } catch (e) {}
   try { const u=new URL(location.href); if(lang==='en') u.searchParams.set('lang','en'); else u.searchParams.delete('lang'); history.replaceState(null,'',u); } catch (e) {}
-  render(); drawFan(); kick();
+  render(); drawFan(); kick(); chatStart();
 });
 $('#theme').addEventListener('click', ()=>{
   root.dataset.theme = theme() === 'dark' ? 'light' : 'dark';
@@ -960,6 +999,54 @@ gallery.onclick=e=>{
   const phone=e.target.closest('.ph');
   if(phone && performance.now()-lastSwipe>400){rest();present([...gallery.children].indexOf(phone))}
 };
+
+// The assistant plays by itself: a question is typed, send is tapped, the real answer comes. Then the next one.
+const SPARK = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9zM18 2l.9 2.1L21 5l-2.1.9L18 8l-.9-2.1L15 5l2.1-.9zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg>';
+const CHAT = {
+  he: { title:'העוזר', ph:'מה עשית, או במה לעזור?', note:'אפשר לתקן לפני השמירה • מידע כללי, לא ייעוץ רפואי',
+    label:'הדגמה מהאפליקציה: שואלים את העוזר כמה חלבון צריך ביום והוא עונה עם היעד האישי; כותבים לו מה אכלת והוא רושם ביומן ביצה שלמה, לחם מלא וסלט ירקות.',
+    ex:[ {q:'כמה חלבון צריך ביום?', a:'היעד שלך: 199 ג׳ חלבון ביום<br>באופן כללי, למתאמנים מומלץ 1.4 עד 2.0 גרם חלבון לכל ק״ג משקל גוף ביום'},
+         {q:'אכלתי 2 ביצים, פרוסת לחם מלא וסלט ירקות', a:'זה מה שהבנתי, אפשר לתקן ולשמור', card:['נשמר ביומן',[['ביצה שלמה','110 ג׳ • 157 קק״ל • ח 14 ג׳ • פ 1 ג׳ • ש 10 ג׳'],['לחם מלא','30 ג׳ • 76 קק״ל • ח 4 ג׳ • פ 13 ג׳ • ש 1 ג׳'],['סלט ירקות קצוץ (ללא שמן)','100 ג׳ • 20 קק״ל • ח 1 ג׳ • פ 4 ג׳ • ש 0 ג׳']]]} ] },
+  en: { title:'Assistant', ph:'What did you do, or how can I help?', note:'You can correct it before saving • General information, not medical advice',
+    label:'A demo from the app: ask the assistant how much protein you need a day and it answers with your target; tell it what you ate and it logs a whole egg, whole-wheat bread and a vegetable salad.',
+    ex:[ {q:'How much protein do I need a day?', a:'Your target: 199 g of protein a day<br>In general, 1.4 to 2.0 grams of protein per kg of body weight a day are advised for people who train'},
+         {q:'I ate 2 eggs, a slice of whole wheat bread and a vegetable salad', a:'Here is what I understood, you can correct it and save', card:['Saved to your log',[['Whole egg','110 g • 157 kcal • P 14 g • C 1 g • F 10 g'],['Whole-wheat bread','30 g • 76 kcal • P 4 g • C 13 g • F 1 g'],['Chopped vegetable salad (no oil)','100 g • 20 kcal • P 1 g • C 4 g • F 0 g']]]} ] }
+};
+const chatLog = $('#chatLog'), chatIn = $('#chatIn'), chatSend = $('#chatSend');
+let chatRun = 0, chatVisible = false;
+const wait = (ms, run) => new Promise((ok, no) => setTimeout(() => run === chatRun ? ok() : no('stop'), ms));
+function chatChrome(){ const c = CHAT[lang]; document.querySelectorAll('#chat [data-c]').forEach(e => e.textContent = c[e.dataset.c]); $('#chat').setAttribute('aria-label', c.label); }
+function bubble(html, cls){ const d = document.createElement('div'); d.className = cls + ' in'; d.innerHTML = html; chatLog.appendChild(d); void d.offsetWidth; d.classList.add('on'); return d; }
+function answer(e){ return `<div class="ca">${SPARK}<div>${e.a}</div></div>`; }
+function cardHtml(e){ return `<div class="ccard"><h4>${esc(e.card[0])}</h4>${e.card[1].map(([n, m]) => `<div><b>${esc(n)}</b><small>${esc(m)}</small></div>`).join('')}</div>`; }
+function chatStill(){ chatRun++; chatChrome(); const e = CHAT[lang].ex[1]; chatLog.innerHTML = ''; chatIn.textContent = CHAT[lang].ph; chatIn.className = '';
+  bubble(esc(e.q), 'cu'); bubble(answer(e), 'ca-w'); bubble(cardHtml(e), 'cc-w'); }
+async function chatPlay(){
+  const run = ++chatRun; chatChrome(); let k = 0;
+  try { for (;;) {
+    const c = CHAT[lang], e = c.ex[k % c.ex.length]; k++;
+    chatLog.innerHTML = ''; chatIn.textContent = c.ph; chatIn.className = '';
+    await wait(900, run);
+    chatIn.className = 'typed'; chatIn.textContent = '';
+    for (const ch of e.q) { chatIn.textContent += ch; await wait(42, run); }
+    await wait(450, run);
+    chatSend.classList.remove('press'); void chatSend.offsetWidth; chatSend.classList.add('press');
+    await wait(260, run); chatSend.classList.remove('press');
+    chatIn.className = ''; chatIn.textContent = c.ph;
+    bubble(esc(e.q), 'cu');
+    await wait(500, run);
+    const th = bubble('<div class="ca">' + SPARK + '<span class="dotsx"><span></span><span></span><span></span></span></div>', 'ca-w');
+    await wait(1100, run); th.remove();
+    bubble(answer(e), 'ca-w');
+    if (e.card) { await wait(600, run); const cd = bubble(`<div class="ccard"><h4>${esc(e.card[0])}</h4></div>`, 'cc-w');
+      for (const [n, m] of e.card[1]) { await wait(380, run); const r = document.createElement('div'); r.className = 'in'; r.innerHTML = `<b>${esc(n)}</b><small>${esc(m)}</small>`; cd.querySelector('.ccard').appendChild(r); void r.offsetWidth; r.classList.add('on'); } }
+    await wait(e.card ? 4200 : 3600, run);
+    while (!chatVisible || document.hidden) await wait(400, run);
+  } } catch (x) { /* stopped: a newer run took over */ }
+}
+function chatStart(){ if (rm.matches) chatStill(); else if (chatVisible) chatPlay(); else chatStill(); }
+new IntersectionObserver(es => es.forEach(en => { const was = chatVisible; chatVisible = en.isIntersecting; if (chatVisible && !was && !rm.matches) chatPlay(); }), { threshold: .3 }).observe($('#chat'));
+chatStart();
 
 // A dotted, twisting orbit. Redraw on input only, with a short entry impulse.
 const field=$('#field'), ctx=field.getContext('2d');
