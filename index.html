@@ -494,8 +494,8 @@ html.rm .static{display:block}
         <div><h3 data-t="crH">למאמן</h3><ul class="tools" id="tools"></ul></div>
       </div>
       <figure class="shot rv" style="margin-inline:0"><div class="kpi" aria-label="" role="img" data-kpi>
-<div class="kring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#0e7a5a" stroke-width="12"/></svg><div><b>100%</b><small data-t="k0">התאמנו השבוע</small></div></div>
-<div class="kcell"><b class="g">4</b><strong data-t="k1">התאמנו השבוע</strong><span data-t="k1s">מתוך 4 רשומים · 1 יותר מהשבוע שעבר</span></div>
+<div class="kring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#0e7a5a" stroke-width="12"/></svg><div><b>75%</b><small data-t="k0">התאמנו השבוע</small></div></div>
+<div class="kcell"><b class="g">3</b><strong data-t="k1">התאמנו השבוע</strong><span data-t="k1s">מתוך 4 רשומים · 1 יותר מהשבוע שעבר</span></div>
 <div class="kcell"><b class="w">1</b><strong data-t="k2">בסכנת נטישה</strong><span data-t="k2s">שבועיים ויותר בלי לפתוח את האפליקציה</span></div>
 <div class="kcell"><b class="g">0</b><strong data-t="k3">חזרו לפעילות</strong><span data-t="k3s">חזרו ב־30 הימים האחרונים</span></div>
 </div><figcaption data-t="shotC">מסך הניהול: מי התאמן השבוע, מי בסכנת נטישה ומי חזר.</figcaption></figure>
@@ -895,11 +895,11 @@ new IntersectionObserver(es=>{massSeen=es[0].isIntersecting}).observe(rack);
 setInterval(()=>{if(!massSeen||rm.matches||document.hidden||!inTurn(rack)||Date.now()-massHeld<10000)return;
   const bs=[...document.querySelectorAll('.mass button')]; const i=bs.findIndex(b=>Number(b.textContent)===mass); bs[(i+1)%bs.length].click();},3400);
 // The dashboard fills like the real admin when it comes into view: the ring draws, the numbers count up.
-(function(){const k=document.querySelector('[data-kpi]'); if(!k) return; const ring=k.querySelector('.kring circle'); const C=2*Math.PI*42;
+(function(){const k=document.querySelector('[data-kpi]'); if(!k) return; const ring=k.querySelector('.kring circle'); const C=2*Math.PI*42; const share=parseInt(k.querySelector('.kring b').textContent,10)/100;
   ring.style.strokeDasharray=C; ring.setAttribute('transform','rotate(-90 50 50)');
   const nums=[...k.querySelectorAll('.kcell b'), k.querySelector('.kring b')];
   const finals=nums.map(b=>b.textContent);
-  const set=t=>{ring.style.strokeDashoffset=C*(1-t); nums.forEach((b,i)=>{const f=finals[i]; const v=parseInt(f,10); b.textContent=Math.round(v*t)+(f.endsWith('%')?'%':'');});};
+  const set=t=>{ring.style.strokeDashoffset=C*(1-share*t); nums.forEach((b,i)=>{const f=finals[i]; const v=parseInt(f,10); b.textContent=Math.round(v*t)+(f.endsWith('%')?'%':'');});};
   if(rm.matches){set(1);return;} set(0);
   new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return; o.disconnect(); const t0=performance.now();
     const step=n=>{const t=Math.min(1,(n-t0)/1400), e=1-Math.pow(1-t,3); set(e); if(t<1) requestAnimationFrame(step);}; requestAnimationFrame(step);},{threshold:.5}).observe(k);})();
