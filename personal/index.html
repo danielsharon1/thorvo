@@ -550,7 +550,7 @@ html.rm .static{display:block}
         <div><h3 data-t="mgrH">רושם בשבילך</h3><ul class="tools" id="mgr"></ul></div>
         <div><h3 data-t="crH">עונה ומסביר</h3><ul class="tools" id="tools"></ul></div>
       </div>
-      <div class="chatwrap"><div class="ph chatph"><div class="scr" style="position:relative"><div class="chat" id="chat" role="img">
+      <div class="chatwrap"><div class="ph chatph"><div class="scr"><div class="chat" id="chat" role="img">
         <div class="chat-h"><b data-c="title"></b><i aria-hidden="true">&#x2715;</i></div>
         <div class="chat-log" id="chatLog" aria-hidden="true"></div>
         <div class="chat-f" aria-hidden="true"><div class="chat-box"><span id="chatIn"></span><div class="chat-send" id="chatSend"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5V3.5L22 12z"/></svg></div></div><p class="chat-n" data-c="note"></p></div>
@@ -826,9 +826,9 @@ function drawFan() {
   const r = $('#fanrow').getBoundingClientRect();
   if (rm.matches || r.top < innerHeight * .87) $('#fanrow').classList.add('open');
   const lite = $('#fan').getBoundingClientRect(), end = $('#small').getBoundingClientRect();
-  if (!rm.matches) $('.stage').style.opacity = lite.top <= 0 ? '0' : '';   // once the sheet covers it, the pinned phone must not show below a short sheet
+  if (!root.classList.contains('rm')) $('.stage').style.opacity = lite.top <= 0 ? '0' : '';   // once the sheet covers it, the pinned phone must not show below a short sheet
   $('#hdr').classList.toggle('lite', lite.top < 40 && end.top > 40);
-  $('#hdr').classList.toggle('solid', lite.top < 40 || (rm.matches && scrollY > 10));
+  $('#hdr').classList.add('solid');
 }
 
 function sweep(){ if(rm.matches)return; document.querySelectorAll('[data-sweep]').forEach(s=>{const top=s.getBoundingClientRect().top; s.style.setProperty('--p',cl((innerHeight-top)/(innerHeight*.75)).toFixed(3));}); }
@@ -864,11 +864,13 @@ function watchReveal(){
     if(el.classList.contains('in')) return; el.classList.add('fx');
     const i=[...el.parentElement.children].indexOf(el); el.style.transitionDelay=Math.min(i,6)*70+'ms'; rvObs.observe(el);});
 }
+// On a phone the story is not pinned: real iPhone Safari (its toolbar changes the screen height while you scroll) broke the pinned film twice (Daniel, 2026-12-25).
+const flat = matchMedia('(pointer: coarse) and (max-width: 820px)');
 function mode() {
-  root.classList.toggle('rm', rm.matches);
+  root.classList.toggle('rm', rm.matches || flat.matches);
   [h1, sub, back, main].forEach(el=>{ el.style.transform = ''; el.style.opacity = ''; });
 }
-if (rm.addEventListener) rm.addEventListener('change', ()=>{ mode(); render(); kick(); });
+if (rm.addEventListener) { rm.addEventListener('change', ()=>{ mode(); render(); kick(); }); flat.addEventListener('change', ()=>{ mode(); render(); kick(); }); }
 // The app's own calculator (packages/core workout/plates.ts): 20 kg bar, plates 25/20/15/10/5/2.5/1.25, heaviest first.
 const PLATES=[25,20,15,10,5,2.5,1.25];
 const sideOf=t=>{let s=Math.round((t-20)*1000/2);const out=[];for(const p of PLATES){const g=Math.round(p*1000);while(s>=g){out.push(p);s-=g;}}return out;};
