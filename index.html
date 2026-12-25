@@ -318,6 +318,21 @@ html.rm .static{display:block}
 @media(max-width:700px){.kpi{grid-template-columns:1fr 1fr;padding:16px}.kring{grid-column:1/-1;justify-self:center}}
 .pcard{width:fit-content;max-width:100%;box-sizing:border-box}
 .prow{flex-wrap:nowrap!important}
+/* Scan, snap and shop: three icons that take turns, slowly (2026-12-25). Still under reduced motion. */
+.trio{display:flex;gap:clamp(14px,2.4vw,26px);align-items:center;justify-content:center;height:100%}
+.ti{width:clamp(56px,5.6vw,74px);height:auto;fill:none;stroke:#5b6b68;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:tiOn 7.5s cubic-bezier(.4,0,.2,1) infinite}
+.t2{animation-delay:2.5s}.t3{animation-delay:5s}
+@keyframes tiOn{0%,36%,100%{stroke:#5b6b68;transform:none}6%,30%{stroke:var(--mint);transform:translateY(-4px) scale(1.06)}}
+.ti .scan{stroke:var(--mint);opacity:0;animation:scan 7.5s ease-in-out infinite}
+@keyframes scan{0%{opacity:0;transform:translateY(-12px)}5%{opacity:1}17%{opacity:1;transform:translateY(12px)}28%{opacity:1;transform:translateY(-12px)}33%,100%{opacity:0;transform:translateY(-12px)}}
+.ti .flash{fill:var(--mint);stroke:none;opacity:0;transform-origin:32px 33px;animation:flash 7.5s ease-out 2.5s infinite}
+@keyframes flash{0%,8%{opacity:0;transform:scale(.4)}12%{opacity:.9;transform:scale(2.6)}22%,100%{opacity:0;transform:scale(3)}}
+.ti .tick{stroke-dasharray:14;stroke-dashoffset:14;animation:tick 7.5s ease-out 5s infinite}.ti .k2{animation-delay:5.5s}
+@keyframes tick{0%,4%{stroke-dashoffset:14}14%,30%{stroke-dashoffset:0}38%,100%{stroke-dashoffset:14}}
+.ti *{transform-box:view-box}
+.rm .ti,.rm .ti *{animation:none!important}.rm .ti{stroke:var(--mint)}.rm .ti .tick{stroke-dashoffset:0}
+@media(prefers-reduced-motion:reduce){.ti,.ti *{animation:none!important}.ti{stroke:var(--mint)}.ti .tick{stroke-dashoffset:0}}
+
 /* Plates and measures as cards in the same grid (2026-12-25, Daniel: smaller, classier, no empty space). */
 .xgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .loadout.pl-card{display:flex;flex-direction:column;gap:14px;margin:0;padding:clamp(18px,2vw,26px);border-radius:28px;background:var(--card);border:1px solid #23292c}
@@ -546,7 +561,11 @@ function render() {
   $('#static').innerHTML = t.ch.map((c,i)=>`<div class="srow"><div><h2>${esc(c[0])}<i>.</i></h2><p>${esc(c[1])}</p></div><div class="ph"><div class="scr"><img src="${shot(CH[i].img)}" alt="" width="500" height="900" loading="lazy"></div></div></div>`).join('');
   const cart='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.5a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/><path d="M10 11h7"/></svg>';
   const rk=document.getElementById('rack'); if(rk) rk.remove();
-  $('#xgrid').innerHTML = t.sm.map(c=>`<div class="xcard"><div class="pic">${c[0]==='soon'?`<div class="soon">${cart}</div>`:c[0]==='spoons'?spoonsCard():`<img src="img/${lang}/${c[0]}.webp" alt="${esc(c[1])}" width="736" height="${c[0]==='plates'?384:374}" loading="lazy" decoding="async">`}</div><div><h3>${esc(c[1])}${c[0]==='soon'?`<span class="badge">${esc(t.soonB)}</span>`:''}</h3><p>${esc(c[2])}</p></div></div>`).join('');
+  $('#xgrid').innerHTML = t.sm.map(c=>`<div class="xcard"><div class="pic">${c[0]==='soon'?`<div class="trio" aria-hidden="true">
+<svg class="ti t1" viewBox="0 0 64 64"><rect x="10" y="14" width="44" height="36" rx="6"/><path d="M18 22v20M23 22v20M27 22v20M33 22v20M37 22v20M42 22v20M46 22v20"/><path class="scan" d="M8 32h48"/></svg>
+<svg class="ti t2" viewBox="0 0 64 64"><path d="M10 22a5 5 0 0 1 5-5h7l4-5h12l4 5h7a5 5 0 0 1 5 5v22a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5z"/><circle cx="32" cy="33" r="9"/><circle class="flash" cx="32" cy="33" r="3"/></svg>
+<svg class="ti t3" viewBox="0 0 64 64"><rect x="14" y="10" width="36" height="44" rx="6"/><path class="tick k1" d="M21 24l3 3 5-6"/><path class="tick k2" d="M21 36l3 3 5-6"/><path d="M34 24h9M34 36h9M22 47h21" opacity=".55"/></svg>
+</div>`:c[0]==='spoons'?spoonsCard():`<img src="img/${lang}/${c[0]}.webp" alt="${esc(c[1])}" width="736" height="${c[0]==='plates'?384:374}" loading="lazy" decoding="async">`}</div><div><h3>${esc(c[1])}${c[0]==='soon'?`<span class="badge">${esc(t.soonB)}</span>`:''}</h3><p>${esc(c[2])}</p></div></div>`).join('');
   if(rk) $('#xgrid').prepend(rk); loadBar && setTimeout(fitPlates,0);
   $('#plans').innerHTML = t.plans.map(p=>`<div class="plan rv"><h3>${esc(p[0])}${p[2]?`<span class="badge">${esc(p[2])}</span>`:''}</h3><p>${esc(p[1])}</p></div>`).join('');
   watchReveal();
