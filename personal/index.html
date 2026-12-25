@@ -393,7 +393,7 @@ html.rm .static{display:block}
 #fanrow .ph{visibility:visible}
 .switcher{max-width:760px}
 .switcher button{color:inherit}
-.fanarrows{display:flex;justify-content:center;gap:12px;margin-top:18px}
+.fanarrows{display:flex;justify-content:center;gap:12px;margin-top:28px;position:relative;z-index:5}
 .fanarrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid #c9d0cd;background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center}
 .fanarrows button:hover{border-color:var(--blk)}
 .fanarrows svg{width:22px;height:22px}
@@ -402,7 +402,7 @@ html.rm .static{display:block}
 .duo{display:flex;justify-content:center;gap:clamp(14px,3vw,40px);margin:clamp(36px,5vw,60px) 0 0}
 .duo .ph{width:min(42vw,280px);flex:none}
 .duo .ph:nth-child(2){margin-top:48px}
-.duo-c{color:var(--mute);font-size:14px;text-align:center;margin-top:16px}
+.duo-c{color:var(--mute);font-size:14px;margin-top:24px}
 .st.cta b{white-space:nowrap}
 
 @media(min-width:821px){.xgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.xgrid .pl-card{grid-column:auto}}
@@ -516,11 +516,7 @@ html.rm .static{display:block}
         <div><h3 data-t="mgrH">רושם בשבילך</h3><ul class="tools" id="mgr"></ul></div>
         <div><h3 data-t="crH">עונה ומסביר</h3><ul class="tools" id="tools"></ul></div>
       </div>
-      <div class="duo rv" aria-hidden="false">
-        <div class="ph"><div class="scr"><img data-pic="food" alt="העוזר: נכתב לו 'אכלתי 2 ביצים, פרוסת לחם מלא וסלט ירקות', והוא שמר ביומן ביצה, לחם מלא וסלט עם הקלוריות והחלבון" width="500" height="900" loading="lazy"></div></div>
-        <div class="ph"><div class="scr"><img data-pic="answer" alt="העוזר עונה לשאלה 'כמה חלבון צריך ביום?' עם היעד האישי וההמלצה הכללית לפי משקל הגוף" width="500" height="900" loading="lazy"></div></div>
-      </div>
-      <p class="duo-c" data-t="duoC">מהאפליקציה: העוזר רושם ארוחה ועונה על שאלה. מידע כללי, לא ייעוץ רפואי.</p>
+      <p class="duo-c" data-t="duoC">העוזר נותן מידע כללי, לא ייעוץ רפואי.</p>
       <h2 id="plansH" data-t="plansH">בלי חמש אפליקציות שונות.</h2>
       <div class="plans" id="plans"></div>
     </div>
@@ -547,6 +543,7 @@ const BRAND = 'Thorvo';
 const LEGAL = 'https://thorvo.expo.app/legal/';
 // WhatsApp contact: Daniel's number, digits only with country code.
 const root = document.documentElement;
+try { if (!location.hash && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') { history.scrollRestoration = 'manual'; scrollTo(0, 0); } } catch (e) {}
 const rm = matchMedia('(prefers-reduced-motion: reduce), (max-height: 539px)');
 const T = {
   he: {
@@ -561,7 +558,7 @@ const T = {
     coachH:'עוזר אישי, בלי לחכות למאמן.', coachP:'הכפתור עם הניצוצות נמצא בכל מסך. כותבים לו בעברית רגילה, או מדברים דרך המיקרופון שבמקלדת, והוא מבין.', mgrH:'רושם בשבילך', crH:'עונה ומסביר',
     mgr:['אוכל, מים, משקל, צעדים ושינה, ממשפט אחד','מראה מה הבין, ואפשר לתקן לפני השמירה','ביטול בלחיצה אם משהו לא נכון'],
     tools:['שאלות על תזונה, אימונים ואורח חיים, לפי היעדים שלך','פותח את המסך הנכון ומסביר איך עושים דברים באפליקציה','פרטי: מה שכותבים לו מובן בטלפון עצמו ולא נשלח לשירות בינה מלאכותית'],
-    duoC:'מהאפליקציה: העוזר רושם ארוחה ועונה על שאלה. מידע כללי, לא ייעוץ רפואי.',
+    duoC:'העוזר נותן מידע כללי, לא ייעוץ רפואי.',
     endH:'מתחילים היום?', endP:'עובד בדפדפן באייפון ובאנדרואיד, ואפשר להוסיף למסך הבית. יוצרים חשבון, עונים על שאלון קצר, ומתחילים. לגילאי 18 ומעלה.', real:'כל המסכים באתר צולמו מהאפליקציה.',
     cta:'להתחיל עכשיו', ctaS:'באייפון ובאנדרואיד',
     legal:[['privacy','פרטיות'],['terms','תנאי שימוש'],['accessibility','נגישות']],
@@ -579,7 +576,7 @@ const T = {
     coachH:'A personal assistant, no waiting for a coach.', coachP:'The sparkle button is on every screen. Write to it in plain words, or speak with your keyboard\u2019s microphone, and it understands.', mgrH:'Logs for you', crH:'Answers and explains',
     mgr:['Food, water, weight, steps and sleep, from one sentence','Shows what it understood, so you can correct it before saving','Undo with one tap if something is wrong'],
     tools:['Questions about food, training and a healthy life, based on your targets','Opens the right screen and explains how things work in the app','Private: what you write is understood on the phone itself and is not sent to an AI service'],
-    duoC:'From the app: the assistant logs a meal and answers a question. General information, not medical advice.',
+    duoC:'The assistant gives general information, not medical advice.',
     endH:'Start today?', endP:'Works in the browser on iPhone and Android, and you can add it to your home screen. Create an account, answer a short quiz, and start. Ages 18 and over.', real:'Every screen on this page is from the app.',
     cta:'Start now', ctaS:'On iPhone and Android',
     legal:[['privacy','Privacy'],['terms','Terms'],['accessibility','Accessibility']],
@@ -640,7 +637,6 @@ function render() {
   const t = T[lang];
   document.title = lang === 'he' ? 'Thorvo: אימון. תזונה. התקדמות. | אפליקציה לאורח חיים בריא' : 'Thorvo: Train. Eat. Progress. | An app for a healthy life';
   const A = t.a11y; $('#cue').setAttribute('aria-label', A.cue); $('.mark').setAttribute('aria-label', A.mark); $('#fanrow').setAttribute('aria-label', A.screens); $('#fanNext').setAttribute('aria-label', A.next); $('#fanPrev').setAttribute('aria-label', A.prev); playLabel();
-  document.querySelectorAll('.duo img').forEach((im,i)=>im.alt = A.duo[i]);
   $('#lang').textContent = t.lang; $('#lang').lang = lang === 'he' ? 'en' : 'he';
   root.lang = lang; root.dir = lang === 'he' ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-t]').forEach(el=>{ if (t[el.dataset.t]) el.textContent = t[el.dataset.t]; });
@@ -748,7 +744,7 @@ function draw(now) {
   if (root.classList.contains('rm')) return;
   now = now || performance.now();
   const a = cl(ia), ac = a, sgn = root.dir === 'rtl' ? 1 : -1;
-  h1.style.transform = `translateY(${-a*22}vh)`; h1.style.opacity = 1 - cl(a*1.6);
+  h1.style.transform = `translateY(${-a*10}vh)`; h1.style.opacity = 1 - cl(a*2.2);
   sub.style.opacity = 1 - cl(a*2.2); sub.style.transform = `translateY(${-a*8}vh)`;
   back.style.transform = `translate(${-sgn*a*30}vw, ${a*30}vh) rotate(${sgn*-5 + sgn*-10*a}deg)`; back.style.opacity = .85*(1-ac);
   hero.style.visibility = ac >= 1 ? 'hidden' : 'visible';
@@ -791,6 +787,7 @@ function drawFan() {
   const r = $('#fanrow').getBoundingClientRect();
   if (rm.matches || r.top < innerHeight * .87) $('#fanrow').classList.add('open');
   const lite = $('#fan').getBoundingClientRect(), end = $('#small').getBoundingClientRect();
+  if (!rm.matches) $('.stage').style.opacity = lite.top <= 0 ? '0' : '';   // once the sheet covers it, the pinned phone must not show below a short sheet
   $('#hdr').classList.toggle('lite', lite.top < 40 && end.top > 40);
   $('#hdr').classList.toggle('solid', lite.top < 40 || (rm.matches && scrollY > 10));
 }
