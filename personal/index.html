@@ -65,7 +65,7 @@ header.lite .lang{background:rgba(238,241,239,.7);border-color:#c9d0cd;color:var
 .scr img{display:block;width:100%;height:100%;object-fit:contain}
 
 /* film */
-#film{position:relative;height:400vh}
+#film{position:relative;height:500vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .hero{position:absolute;inset:0;padding:96px clamp(16px,5vw,72px) 0;z-index:2;pointer-events:none}
 .hero>*{pointer-events:auto}
@@ -204,6 +204,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;p
 
 /* reduced motion: no pinning */
 html.rm #film{height:auto}
+html:not(.rm) #fan{margin-top:-100svh;position:relative;z-index:6;border-radius:28px 28px 0 0;box-shadow:0 -18px 40px rgba(0,0,0,.28)}
 html.rm .stage{position:relative;height:auto;overflow:hidden}
 html.rm .hero{position:relative;padding-bottom:42px;min-height:0;visibility:visible!important}
 html.rm .back{display:none}
@@ -396,6 +397,7 @@ html.rm .static{display:block}
 .fanarrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid #c9d0cd;background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center}
 .fanarrows button:hover{border-color:var(--blk)}
 .fanarrows svg{width:22px;height:22px}
+#fanPlay .pl{display:none}#fanPlay[aria-pressed=true] .pl{display:block}#fanPlay[aria-pressed=true] .pa{display:none}
 /* The assistant's two screens side by side */
 .duo{display:flex;justify-content:center;gap:clamp(14px,3vw,40px);margin:clamp(36px,5vw,60px) 0 0}
 .duo .ph{width:min(42vw,280px);flex:none}
@@ -466,10 +468,9 @@ html.rm .static{display:block}
   <section class="band lite" id="fan" data-sweep>
     <div class="wrap">
       <h2 data-t="fanH">מה יש באפליקציה.</h2>
-      <p class="lede" data-t="fanP">כל המסכים, כמו שהם באפליקציה. בוחרים מסך, לוחצים על הטלפון שבצד או מחליקים.</p>
-      <div class="switcher" role="group" aria-label="מסכי האפליקציה"></div>
-      <div class="fanrow" id="fanrow" aria-hidden="true"></div>
-      <div class="fanarrows"><button type="button" id="fanNext" aria-label="המסך הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button><button type="button" id="fanPrev" aria-label="המסך הקודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button></div>
+      <p class="lede" data-t="fanP">כל המסכים, כמו שהם באפליקציה. מתחלפים לבד, ואפשר גם להחליק.</p>
+      <div class="fanrow" id="fanrow" role="group" aria-roledescription="carousel" aria-label="מסכי האפליקציה"></div>
+      <div class="fanarrows"><button type="button" id="fanNext" aria-label="המסך הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button><button type="button" id="fanPrev" aria-label="המסך הקודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button><button type="button" id="fanPlay" aria-pressed="false" aria-label="לעצור את ההחלפה"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect class="pa" x="7" y="6" width="3.4" height="12" rx="1"/><rect class="pa" x="13.6" y="6" width="3.4" height="12" rx="1"/><path class="pl" d="M8 5.5v13l10.5-6.5z"/></svg></button></div>
     </div>
   </section>
 
@@ -556,7 +557,7 @@ const T = {
     a11y:{cue:'לגלול למטה', mark:'Thorvo, לראש העמוד', screens:'מסכי האפליקציה', next:'המסך הבא', prev:'המסך הקודם', card:"העוזר באפליקציה: 'אכלתי 2 ביצים, פרוסת לחם מלא וסלט ירקות', ומתחת מה שנשמר ביומן", duo:["העוזר: נכתב לו 'אכלתי 2 ביצים, פרוסת לחם מלא וסלט ירקות', והוא שמר ביומן ביצה, לחם מלא וסלט עם הקלוריות והחלבון","העוזר עונה לשאלה 'כמה חלבון צריך ביום?' עם היעד האישי וההמלצה הכללית לפי משקל הגוף"]},
     plansH:'בלי חמש אפליקציות שונות.',
     plans:[['יעדים ותוכנית לפי השאלון','עונים על כמה שאלות, ומקבלים יעד קלוריות וחלבון ותוכנית אימונים לפי המטרה, הניסיון וכמה ימים בשבוע נוח לך להתאמן.'],['הכול במקום אחד','אימונים, תזונה, מים, משקל, היקפים, תמונות התקדמות, צעדים ושינה. באייפון אפשר לחבר את אפליקציית "בריאות".']],
-    fanH:'מה יש באפליקציה.', fanP:'כל המסכים, כמו שהם באפליקציה. בוחרים מסך, לוחצים על הטלפון שבצד או מחליקים.',
+    fanH:'מה יש באפליקציה.', fanP:'כל המסכים, כמו שהם באפליקציה. מתחלפים לבד, ואפשר גם להחליק.',
     coachH:'עוזר אישי, בלי לחכות למאמן.', coachP:'הכפתור עם הניצוצות נמצא בכל מסך. כותבים לו בעברית רגילה, או מדברים דרך המיקרופון שבמקלדת, והוא מבין.', mgrH:'רושם בשבילך', crH:'עונה ומסביר',
     mgr:['אוכל, מים, משקל, צעדים ושינה, ממשפט אחד','מראה מה הבין, ואפשר לתקן לפני השמירה','ביטול בלחיצה אם משהו לא נכון'],
     tools:['שאלות על תזונה, אימונים ואורח חיים, לפי היעדים שלך','פותח את המסך הנכון ומסביר איך עושים דברים באפליקציה','פרטי: מה שכותבים לו מובן בטלפון עצמו ולא נשלח לשירות בינה מלאכותית'],
@@ -574,7 +575,7 @@ const T = {
     sm:[['spoons','In spoons, not grams','Amounts in your meal plan turn into tablespoons and measuring cups, so you don\u2019t have to weigh everything.'],['foodcard','Write it, it\u2019s logged','Tell the assistant what you ate, how much you drank or what you weighed, and it goes into your log. You can correct it before saving.'],['soon','Scan, snap and shop','Scan a barcode and the product comes up. Photograph a meal for its calories, protein and fat. The shopping list builds from the meal plan.']], soonB:'Soon', lang:'עברית',
     plansH:'Not five different apps.',
     plans:[['Targets and a plan from a short quiz','Answer a few questions and get calorie and protein targets and a workout plan built on your goal, your experience and how many days a week suit you.'],['Everything in one place','Workouts, food, water, weight, measurements, progress photos, steps and sleep. On iPhone you can connect Apple Health.']],
-    fanH:'What\u2019s in the app.', fanP:'Every screen, as it is in the app. Pick a screen, tap the phone at the side or swipe.',
+    fanH:'What\u2019s in the app.', fanP:'Every screen, as it is in the app. They change by themselves, and you can swipe too.',
     coachH:'A personal assistant, no waiting for a coach.', coachP:'The sparkle button is on every screen. Write to it in plain words, or speak with your keyboard\u2019s microphone, and it understands.', mgrH:'Logs for you', crH:'Answers and explains',
     mgr:['Food, water, weight, steps and sleep, from one sentence','Shows what it understood, so you can correct it before saving','Undo with one tap if something is wrong'],
     tools:['Questions about food, training and a healthy life, based on your targets','Opens the right screen and explains how things work in the app','Private: what you write is understood on the phone itself and is not sent to an AI service'],
@@ -638,7 +639,7 @@ let caps = [];
 function render() {
   const t = T[lang];
   document.title = lang === 'he' ? 'Thorvo: אימון. תזונה. התקדמות. | אפליקציה לאורח חיים בריא' : 'Thorvo: Train. Eat. Progress. | An app for a healthy life';
-  const A = t.a11y; $('#cue').setAttribute('aria-label', A.cue); $('.mark').setAttribute('aria-label', A.mark); $('.switcher').setAttribute('aria-label', A.screens); $('#fanNext').setAttribute('aria-label', A.next); $('#fanPrev').setAttribute('aria-label', A.prev);
+  const A = t.a11y; $('#cue').setAttribute('aria-label', A.cue); $('.mark').setAttribute('aria-label', A.mark); $('#fanrow').setAttribute('aria-label', A.screens); $('#fanNext').setAttribute('aria-label', A.next); $('#fanPrev').setAttribute('aria-label', A.prev); playLabel();
   document.querySelectorAll('.duo img').forEach((im,i)=>im.alt = A.duo[i]);
   $('#lang').textContent = t.lang; $('#lang').lang = lang === 'he' ? 'en' : 'he';
   root.lang = lang; root.dir = lang === 'he' ? 'rtl' : 'ltr';
@@ -698,7 +699,7 @@ const spring = (x, v, t, k, c, dt) => { const a = -k*(x - t) - c*v; v += a*dt; r
 
 function readTarget() {
   const r = film.getBoundingClientRect();
-  const span = film.offsetHeight - innerHeight;
+  const span = $('#fan').offsetTop - film.offsetTop - innerHeight;   // the story ends as the next section starts to cover it
   const p = span > 0 ? cl(-r.top / span) : 0;
   fp = p;
   want = p < ZONE0 ? 0 : 1 + Math.min(CH.length - 1, Math.floor((p - ZONE0) / ZW));
@@ -934,17 +935,23 @@ function present(i){
     el.toggleAttribute('data-center',d===0);
     el.toggleAttribute('data-far',Math.abs(d)>1);
   });
-  document.querySelectorAll('.switcher button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.screen)===focused));
+  [...gallery.children].forEach((el,j)=>{ const im=el.querySelector('img'); const c=j===focused; el.setAttribute('aria-hidden', c?'false':'true'); im.alt = c ? T[lang].shots[j][1] : ''; });
 }
 function renderMotion(){
-  $('.switcher').innerHTML=T[lang].shots.map(([,l],i)=>`<button type="button" data-screen="${i}">${esc(l)}</button>`).join('');
   present(focused);loadBar();
 }
-$('.switcher').onclick=e=>{const b=e.target.closest('button'); if(b)present(+b.dataset.screen)};
-$('#fanNext').onclick=()=>present(focused+1);
-$('#fanPrev').onclick=()=>present(focused-1);
+// it moves by itself every few seconds while in view; a touch, swipe or arrow rests it a while; pause stops it
+var paused=false, restUntil=0, inView=false;   // var: the first render reads them before this line
+const rest=()=>{restUntil=performance.now()+9000};
+function playLabel(){const b=$('#fanPlay'); if(!b)return; b.setAttribute('aria-pressed',paused); b.setAttribute('aria-label', lang==='he' ? (paused?'להפעיל את ההחלפה':'לעצור את ההחלפה') : (paused?'Play the screens':'Pause the screens'));}
+setInterval(()=>{ if(!paused && inView && !rm.matches && !document.hidden && performance.now()>restUntil && $('#fanrow').classList.contains('open')) present(focused+1); }, 3200);
+new IntersectionObserver(es=>es.forEach(e=>inView=e.isIntersecting),{threshold:.35}).observe(gallery);
+$('#fanNext').onclick=()=>{rest();present(focused+1)};
+$('#fanPrev').onclick=()=>{rest();present(focused-1)};
+$('#fanPlay').onclick=()=>{paused=!paused;playLabel()};
+gallery.addEventListener('focusin',()=>rest());
 let startX=null, lastSwipe=-1000;
-gallery.onpointerdown=e=>{if(e.isPrimary)startX=e.clientX};
+gallery.onpointerdown=e=>{if(e.isPrimary){startX=e.clientX;rest()}};
 gallery.onpointercancel=()=>startX=null;
 gallery.onpointerup=e=>{
   if(startX!==null && Math.abs(e.clientX-startX)>36){
@@ -954,7 +961,7 @@ gallery.onpointerup=e=>{
 };
 gallery.onclick=e=>{
   const phone=e.target.closest('.ph');
-  if(phone && performance.now()-lastSwipe>400)present([...gallery.children].indexOf(phone));
+  if(phone && performance.now()-lastSwipe>400){rest();present([...gallery.children].indexOf(phone))}
 };
 
 // A dotted, twisting orbit. Redraw on input only, with a short entry impulse.
