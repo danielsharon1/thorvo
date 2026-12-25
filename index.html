@@ -352,6 +352,14 @@ html.rm .static{display:block}
     </div>
   </section>
 
+  <!-- Coming soon: stated as future, not as something the app does today. -->
+  <section class="band" id="next">
+    <div class="wrap">
+      <h2 data-t="nextH">בקרוב באפליקציה.</h2>
+      <div class="xgrid" id="nextgrid"></div>
+    </div>
+  </section>
+
   <section class="band" id="coach">
     <div class="wrap">
       <h2 data-t="coachH">מתאמן שנשאר הוא הכנסה שנשארת.</h2>
@@ -395,7 +403,8 @@ const T = {
     soon:'בקרוב ב', assist:'העוזר', empty:'בחרו משפט.', undo:'ביטול', undone:'ביטלתי את השינוי.', lang:'English',
     smH:'הפרטים הקטנים.', smP:'דברים קטנים שחוסכים זמן בכל אימון ובכל ארוחה.',
     sm:[['spoons','בכפות, בלי משקל','הכמות בתפריט מתורגמת לכפות ולכוסות מדידה, כך שלא צריך לשקול כל דבר.'],['soon','רשימת קניות','רשימה שנבנית מהתפריט שלכם ונכנסת ליומן עם תזכורת, כדי שלא תשכחו לקנות. האפליקציה ממשיכה לגדול.']],
-    soonB:'בקרוב',
+    soonB:'בקרוב', nextH:'בקרוב באפליקציה.',
+    next:[['barcode','סריקת ברקוד','סורקים את הברקוד על האריזה, והמוצר עולה עם הערכים התזונתיים שלו. בלי לחפש ובלי להקליד.'],['meal','צילום ארוחה','מצלמים את הצלחת, והאפליקציה מעריכה כמה קלוריות, חלבון, פחמימות ושומן יש בארוחה.']],
     fanH:'מה המתאמנים שלכם מקבלים.', fanP:'מסך הבית מראה מה מחכה היום. האימון אומר מה לעשות עכשיו. התזונה סופרת בשבילם.',
     feat:[['תוכנית שבועית','האימונים של השבוע מסודרים, עם התקדמות שרואים בכל שבוע.'],['יומן אוכל','קלוריות, חלבון, פחמימות ושומן, וחלופות מאותה קבוצת מזון.'],['בעברית מההתחלה','כל האפליקציה בעברית, מימין לשמאל, בלי תרגום מאולתר.']],
     coachH:'מתאמן שנשאר הוא הכנסה שנשארת.', coachP:'רוב המנויים לא עוזבים ביום אחד. הם מפסיקים להגיע, ואף אחד לא שם לב בזמן. Thorvo מראה לכם את זה מוקדם.', mgrH:'למנהל המכון', crH:'למאמן', mgr:['מי בסכנת נטישה: שבועיים בלי לפתוח את האפליקציה','השבוע מול שבוע שעבר: כמה התאמנו, כמה אימונים ומי חזר','שעות העומס במכון, לפי אימונים אמיתיים'],
@@ -411,7 +420,8 @@ const T = {
     soon:'Coming soon on', assist:'Assistant', empty:'Pick a sentence.', undo:'Undo', undone:'Change undone.', lang:'עברית',
     smH:'The small things.', smP:'Little things that save time at every workout and every meal.',
     sm:[['spoons','In spoons, not grams','Amounts in your meal plan turn into tablespoons and measuring cups, so you don\u2019t have to weigh everything.'],['soon','Shopping list','A list built from your meal plan, added to your calendar with a reminder so you don\u2019t forget to shop. The app keeps growing.']],
-    soonB:'Soon',
+    soonB:'Soon', nextH:'Coming soon to the app.',
+    next:[['barcode','Barcode scan','Scan the barcode on the package and the product comes up with its nutrition values. No searching, no typing.'],['meal','Meal photo','Take a photo of your plate and the app estimates the calories, protein, carbs and fat in the meal.']],
     fanH:'What your members get.', fanP:'Home shows what is waiting today. The workout tells them what to do now. Nutrition does the counting.',
     feat:[['A weekly plan','This week\u2019s workouts in order, with progress you can see every week.'],['A food log','Calories, protein, carbs and fat, plus swaps from the same food group.'],['Hebrew first','The whole app is in Hebrew, right to left, not a patched translation.']],
     coachH:'A member who stays is revenue that stays.', coachP:'Most members don\u2019t quit in a day. They stop showing up, and nobody notices in time. Thorvo shows you early.', mgrH:'For the gym manager', crH:'For the coach', mgr:['Who is at risk of leaving: two weeks without opening the app','This week against last: who trained, how many workouts, who came back','Peak hours at the gym, from real workouts'],
@@ -475,6 +485,9 @@ function render() {
   $('#static').innerHTML = t.ch.map((c,i)=>`<div class="srow"><div><h2>${esc(c[0])}<i>.</i></h2><p>${esc(c[1])}</p></div><div class="ph"><div class="scr"><img src="${shot(CH[i].img)}" alt="" width="500" height="900" loading="lazy"></div></div></div>`).join('');
   const cart='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.5a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/><path d="M10 11h7"/></svg>';
   $('#xgrid').innerHTML = t.sm.map(c=>`<div class="xcard"><div class="pic">${c[0]==='soon'?`<div class="soon">${cart}</div>`:`<img src="img/${lang}/${c[0]}.webp" alt="${esc(c[1])}" width="736" height="${c[0]==='plates'?384:374}" loading="lazy" decoding="async">`}</div><div><h3>${esc(c[1])}${c[0]==='soon'?`<span class="badge">${esc(t.soonB)}</span>`:''}</h3><p>${esc(c[2])}</p></div></div>`).join('');
+  const icon=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const nextIcons={barcode:icon('M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7.5 8v8M10.5 8v8M13.5 8v8M16.5 8v8'),meal:icon('M4 7h3l1.6-2.5h6.8L17 7h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 7zM15.5 12.8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z')};
+  $('#nextgrid').innerHTML = t.next.map(c=>`<div class="xcard"><div class="pic"><div class="soon">${nextIcons[c[0]]}</div></div><div><h3>${esc(c[1])}<span class="badge">${esc(t.soonB)}</span></h3><p>${esc(c[2])}</p></div></div>`).join('');
   $('#feat').innerHTML = t.feat.map(f=>`<div><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p></div>`).join('');
   const li = x=>`<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${esc(x)}</li>`;
   $('#tools').innerHTML = t.tools.map(li).join('');
