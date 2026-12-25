@@ -305,6 +305,18 @@ html.rm .static{display:block}
 .loadout .rig>svg[hidden],.rig output[hidden],.rig button[hidden]{display:none!important}
 .loadout .prow svg{width:auto;max-width:none;display:block}
 @media(min-width:821px){#fanrow{height:clamp(355px,42vw,570px)}}
+/* The manager's dashboard, drawn as live text so it reads in both languages and on phones. */
+.kpi{display:grid;grid-template-columns:auto repeat(3,1fr);gap:18px;align-items:center;background:#fff;color:#15191c;border:1px solid #cfe3dc;border-radius:18px;padding:20px 22px}
+.kring{position:relative;width:110px;height:110px}.kring svg{width:100%;height:100%}
+.kring>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 22px}
+.kring b{font-size:24px;font-weight:800;line-height:1}.kring small{font-size:11px;color:#55605f;line-height:1.2;margin-top:3px}
+.kcell{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px}
+.kcell b{font-size:30px;font-weight:800;line-height:1}.kcell b.g{color:#0e7a5a}.kcell b.w{color:#8a6100}
+.kcell strong{font-size:16px}.kcell span{font-size:13px;color:#55605f}
+@media(max-width:700px){.kpi{grid-template-columns:1fr 1fr;padding:16px}.kring{grid-column:1/-1;justify-self:center}}
+.pcard{width:fit-content;max-width:100%;box-sizing:border-box}
+.prow{flex-wrap:nowrap!important}
+
 </style>
 </head>
 <body>
@@ -390,7 +402,12 @@ html.rm .static{display:block}
         <div><h3 data-t="mgrH">למנהל המכון</h3><ul class="tools" id="mgr"></ul></div>
         <div><h3 data-t="crH">למאמן</h3><ul class="tools" id="tools"></ul></div>
       </div>
-      <figure class="shot rv" style="margin-inline:0"><img src="img/admin-kpi.webp" alt="" width="1094" height="226" loading="lazy"><figcaption data-t="shotC">מסך הניהול: מי התאמן השבוע, מי בסכנת נטישה ומי חזר.</figcaption></figure>
+      <figure class="shot rv" style="margin-inline:0"><div class="kpi" aria-label="" role="img" data-kpi>
+<div class="kring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#0e7a5a" stroke-width="12"/></svg><div><b>100%</b><small data-t="k0">התאמנו השבוע</small></div></div>
+<div class="kcell"><b class="g">4</b><strong data-t="k1">התאמנו השבוע</strong><span data-t="k1s">מתוך 4 רשומים · 1 יותר מהשבוע שעבר</span></div>
+<div class="kcell"><b class="w">1</b><strong data-t="k2">בסכנת נטישה</strong><span data-t="k2s">שבועיים ויותר בלי לפתוח את האפליקציה</span></div>
+<div class="kcell"><b class="g">0</b><strong data-t="k3">חזרו לפעילות</strong><span data-t="k3s">חזרו ב־30 הימים האחרונים</span></div>
+</div><figcaption data-t="shotC">מסך הניהול: מי התאמן השבוע, מי בסכנת נטישה ומי חזר.</figcaption></figure>
       <h2 id="plansH" data-t="plansH">שני מסלולים, פלטפורמה אחת.</h2>
       <div class="plans" id="plans"></div>
     </div>
@@ -428,6 +445,7 @@ const T = {
     soon:'בקרוב ב', assist:'העוזר', empty:'בחרו משפט.', undo:'ביטול', undone:'ביטלתי את השינוי.', lang:'English',
     smH:'הפרטים הקטנים.', smP:'דברים קטנים שחוסכים זמן בכל אימון ובכל ארוחה.',
     sm:[['spoons','בכפות, בלי משקל','הכמות בתפריט מתורגמת לכפות ולכוסות מדידה, כך שלא צריך לשקול כל דבר.'],['soon','סריקה, צילום ורשימת קניות','סורקים ברקוד והמוצר עולה. מצלמים ארוחה ומקבלים קלוריות, חלבון ושומן. רשימת הקניות נבנית מהתפריט.']],
+    k0:'התאמנו השבוע', k1:'התאמנו השבוע', k1s:'מתוך 4 רשומים · 1 יותר מהשבוע שעבר', k2:'בסכנת נטישה', k2s:'שבועיים ויותר בלי לפתוח את האפליקציה', k3:'חזרו לפעילות', k3s:'חזרו ב־30 הימים האחרונים',
     shotC:'מסך הניהול: מי התאמן השבוע, מי בסכנת נטישה ומי חזר.', plansH:'שני מסלולים, פלטפורמה אחת.',
     plans:[['מאמן אישי באפליקציה','במקום PDF, אקסל או הודעות בוואטסאפ: התוכנית והתפריט של המאמן במקום אחד, מסודר ונוח, מחובר לצעדים ולשינה מהטלפון.'],['עוזר שעובד לבד','העוזר משנה את התפריט ואת התרגילים מתוך המאגר, בלי עבודת מאמן. הכול נרשם אצלכם, ומי שבסכנת נטישה עדיין מופיע אצל המאמן.','פרימיום']],
     soonB:'בקרוב',
@@ -445,6 +463,7 @@ const T = {
     soon:'Coming soon on', assist:'Assistant', empty:'Pick a sentence.', undo:'Undo', undone:'Change undone.', lang:'עברית',
     smH:'The small things.', smP:'Little things that save time at every workout and every meal.',
     sm:[['spoons','In spoons, not grams','Amounts in your meal plan turn into tablespoons and measuring cups, so you don\u2019t have to weigh everything.'],['soon','Scan, snap and shop','Scan a barcode and the product comes up. Photograph a meal for its calories, protein and fat. The shopping list builds from the meal plan.']],
+    k0:'Trained', k1:'Trained this week', k1s:'Of 4 registered · 1 more than last week', k2:'At risk', k2s:'Two weeks or more without opening the app', k3:'Back to training', k3s:'Came back in the last 30 days',
     shotC:'The admin: who trained this week, who is at risk and who came back.', plansH:'Two tracks, one platform.',
     plans:[['A personal coach in the app','Instead of a PDF, a spreadsheet or WhatsApp messages: the coach\u2019s plan and menu in one tidy place, linked to steps and sleep from the phone.'],['An assistant that works alone','The assistant changes the menu and the exercises from the library, with no coach time. Everything is logged with you, and members at risk still show up for the coach.','Premium']],
     soonB:'Soon',
@@ -690,12 +709,24 @@ function splitLabel(){
   const open=rack.classList.contains('apart');
   $('#split').textContent=lang==='he'?(open?'הרכבת המוט':'פירוק לפלטות'):(open?'Load the bar':'Separate plates');
 }
+
+// Every plate on one line, whatever the weight (2026-12-25, Daniel): the row shrinks to fit, never wraps.
+function fitPlates(){
+  const row=$('#prow'); if(!row) return; const card=row.closest('.pcard'), rig=card&&card.parentElement;
+  const svgs=[...row.querySelectorAll('svg')]; if(!svgs.length||!rig) return;
+  const cs=getComputedStyle(card); const pad=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+2;
+  const gap=10*(svgs.length-1); const nat=svgs.reduce((t,v)=>t+Number(v.getAttribute('width')),0);
+  const k=Math.min(1,(rig.clientWidth-pad-gap)/nat);
+  svgs.forEach(v=>{const d=Number(v.getAttribute('width'))*k; v.style.width=d+'px'; v.style.height=d+'px';});
+}
+addEventListener('resize',()=>fitPlates());
 function loadBar(){
   const weights=sideOf(mass);
   const he=lang==='he';
   $('#ptitle').textContent=he?`פלטות ל־${mass} ק״ג`:`Plates for ${mass} kg`;
   $('#plead').textContent=he?'מוט של 20 ק״ג, ועל כל צד:':'A 20 kg bar, and on each side:';
   $('#prow').innerHTML=weights.map(plateSvg).join('');
+  fitPlates();
   document.querySelectorAll('.mass button').forEach(b=>b.setAttribute('aria-pressed',Number(b.textContent)===mass));
   $('#formula').textContent=lang==='he'?'בכל צד '+weights.join(' + ')+' ק״ג':'Each side · '+weights.join(' + ')+' kg';
   $('#total').textContent=mass+' kg';
