@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Thorvo launch page</title>
+<title>Thorvo: אימון. תזונה. מאמן. | אפליקציה למכוני כושר</title>
+<meta name="description" content="Thorvo: אפליקציה למכון הכושר - תוכנית אימונים, תפריט ומעקב התקדמות למתאמנים, ולוח ניהול שמראה מי בסכנת נטישה. Training, nutrition and a coach in one app for gyms.">
+<link rel="canonical" href="https://danielsharon1.github.io/thorvo/">
+<link rel="alternate" hreflang="he" href="https://danielsharon1.github.io/thorvo/">
+<link rel="alternate" hreflang="en" href="https://danielsharon1.github.io/thorvo/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://danielsharon1.github.io/thorvo/">
+<meta property="og:title" content="Thorvo: אימון. תזונה. מאמן.">
+<meta property="og:description" content="אפליקציה למכון הכושר: תוכנית, תפריט ומעקב למתאמנים, ולוח ניהול למנהל.">
+<meta property="og:locale" content="he_IL">
+<meta property="og:locale:alternate" content="en_US">
 <link rel="icon" type="image/png" href="img/thorvo-icon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="claude:search" content="Launch page for Thorvo aimed at gym owners and managers, Hebrew first with an English toggle. Dark poster headline beside phones with real app screens, a members section, an interactive barbell plate breakdown, a for-the-gym list (invite link, coach libraries, manager dashboard, local support) and one WhatsApp contact button. No prices.">
@@ -332,8 +341,11 @@ html.rm .static{display:block}
 .sptrack{display:flex;transition:transform .6s cubic-bezier(.4,0,.2,1)}
 .sp{flex:0 0 100%;display:flex;flex-direction:column;gap:4px}
 .spdots{display:flex;gap:6px;justify-content:center;margin-top:12px}
-.spdots button{width:6px;height:6px;padding:0;border:0;border-radius:3px;background:#3a4543;cursor:pointer;transition:width .3s,background .3s}
-.spdots button[aria-current]{width:18px;background:var(--mint)}
+.spdots{gap:0!important;align-items:center}
+.spdots button{width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.spdots button::before{content:'';width:6px;height:6px;border-radius:3px;background:#3a4543;transition:width .3s,background .3s}
+.spdots button[aria-current]::before{width:18px;background:var(--mint)}
+.spdots .sppause::before{display:none}.spdots .sppause svg{width:14px;height:14px;fill:var(--mute)}
 .kring circle{transition:none}
 .rm .sptrack{transition:none}
 
@@ -497,7 +509,7 @@ const T = {
     smH:'הפרטים הקטנים.', smP:'דברים קטנים שחוסכים זמן בכל אימון ובכל ארוחה.',
     sm:[['spoons','בכפות, בלי משקל','הכמות בתפריט מתורגמת לכפות ולכוסות מדידה, כך שלא צריך לשקול כל דבר.'],['soon','סריקה, צילום ורשימת קניות','סורקים ברקוד והמוצר עולה. מצלמים ארוחה ומקבלים קלוריות, חלבון ושומן. רשימת הקניות נבנית מהתפריט.']],
     k0:'התאמנו השבוע', k1:'התאמנו השבוע', k1s:'מתוך 4 רשומים · 1 יותר מהשבוע שעבר', k2:'בסכנת נטישה', k2s:'שבועיים ויותר בלי לפתוח את האפליקציה', k3:'חזרו לפעילות', k3s:'חזרו ב־30 הימים האחרונים',
-    shotC:'מסך הניהול: מי התאמן השבוע, מי בסכנת נטישה ומי חזר.', plansH:'שני מסלולים, פלטפורמה אחת.',
+    shotC:'מסך הניהול: מי התאמן השבוע, מי בסכנת נטישה ומי חזר. (נתוני הדגמה)', plansH:'שני מסלולים, פלטפורמה אחת.',
     plans:[['מאמן אישי באפליקציה','במקום PDF, אקסל או הודעות בוואטסאפ: התוכנית והתפריט של המאמן במקום אחד, מסודר ונוח, מחובר לצעדים ולשינה מהטלפון.'],['עוזר שעובד לבד','העוזר משנה את התפריט ואת התרגילים מתוך המאגר, בלי עבודת מאמן. הכול נרשם אצלכם, ומי שבסכנת נטישה עדיין מופיע אצל המאמן.','פרימיום']],
     soonB:'בקרוב',
     fanH:'מה המתאמנים שלכם מקבלים.', fanP:'מסך הבית מראה מה מחכה היום. האימון אומר מה לעשות עכשיו. התזונה סופרת בשבילם.',
@@ -515,7 +527,7 @@ const T = {
     smH:'The small things.', smP:'Little things that save time at every workout and every meal.',
     sm:[['spoons','In spoons, not grams','Amounts in your meal plan turn into tablespoons and measuring cups, so you don\u2019t have to weigh everything.'],['soon','Scan, snap and shop','Scan a barcode and the product comes up. Photograph a meal for its calories, protein and fat. The shopping list builds from the meal plan.']],
     k0:'Trained', k1:'Trained this week', k1s:'Of 4 registered · 1 more than last week', k2:'At risk', k2s:'Two weeks or more without opening the app', k3:'Back to training', k3s:'Came back in the last 30 days',
-    shotC:'The admin: who trained this week, who is at risk and who came back.', plansH:'Two tracks, one platform.',
+    shotC:'The admin: who trained this week, who is at risk and who came back. (Demo data)', plansH:'Two tracks, one platform.',
     plans:[['A personal coach in the app','Instead of a PDF, a spreadsheet or WhatsApp messages: the coach\u2019s plan and menu in one tidy place, linked to steps and sleep from the phone.'],['An assistant that works alone','The assistant changes the menu and the exercises from the library, with no coach time. Everything is logged with you, and members at risk still show up for the coach.','Premium']],
     soonB:'Soon',
     fanH:'What your members get.', fanP:'Home shows what is waiting today. The workout tells them what to do now. Nutrition does the counting.',
@@ -738,6 +750,7 @@ $('#cue').addEventListener('click', ()=>scrollBy({top:innerHeight*.85, behavior:
 $('#lang').addEventListener('click', ()=>{
   lang = lang === 'he' ? 'en' : 'he';
   try { localStorage.setItem('thorvo-lang', lang); } catch (e) {}
+  try { const u=new URL(location.href); if(lang==='en') u.searchParams.set('lang','en'); else u.searchParams.delete('lang'); history.replaceState(null,'',u); } catch (e) {}
   render(); drawFan(); kick();
 });
 
@@ -763,7 +776,7 @@ const plateSvg=(kg,i)=>{const [d,c,ink,g]=LOOK[kg];const n=String(kg);const fs=n
   return `<svg class="pl" style="animation-delay:${i*70}ms" width="${d}" height="${d}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49.2" fill="${c}" stroke="#000" stroke-opacity=".28" stroke-width="1.6"/><circle cx="50" cy="50" r="43" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2"/>${g?`<rect x="33" y="15" width="34" height="12" rx="6" fill="#161a1c" transform="rotate(90 50 50)"/><rect x="33" y="15" width="34" height="12" rx="6" fill="#161a1c" transform="rotate(270 50 50)"/><circle cx="50" cy="50" r="15" fill="#C3C9CE"/><circle cx="50" cy="50" r="7.5" fill="#161a1c"/>`:''}<text x="50" y="${g?84:50}" dominant-baseline="middle" text-anchor="middle" fill="${ink}" font-weight="900" font-size="${fs*100/d*1.25}" font-family="Rubik,sans-serif">${n}</text></svg>`;};
 const loads = {};
 // Plates read by size and tone, all in the app's mint: heavier is taller and fuller.
-const plate = {10:{h:120,w:18,a:.22},15:{h:146,w:20,a:.4},20:{h:170,w:22,a:.62},25:{h:190,w:24,a:.85}};
+const plate = {1.25:{h:70,w:12,a:.12},2.5:{h:82,w:13,a:.14},5:{h:96,w:15,a:.16},10:{h:120,w:18,a:.22},15:{h:146,w:20,a:.4},20:{h:170,w:22,a:.62},25:{h:190,w:24,a:.85}};
 let mass=100, focused=1;
 const rack=$('#rack'), gallery=$('#fanrow');
 function splitLabel(){
@@ -787,13 +800,14 @@ function spoonsCard(){const he=lang==='he';
   const X=he?[['שיבולת שועל','30 ג׳','כ־1/2 כוס','כוס: 240 מ״ל'],['אורז מבושל','150 ג׳','כ־1 כוס','כוס: 240 מ״ל'],['חמאת בוטנים','16 ג׳','כ־1 כף','כף: 15 מ״ל'],['שמן זית','10 ג׳','כ־2 כפיות','כפית: 5 מ״ל'],['גרנולה','60 ג׳','כ־1/2 כוס','כוס: 240 מ״ל']]
               :[['Oats','30 g','≈ ½ cup','Cup: 240 ml'],['Cooked rice','150 g','≈ 1 cup','Cup: 240 ml'],['Peanut butter','16 g','≈ 1 tablespoon','Tablespoon: 15 ml'],['Olive oil','10 g','≈ 2 teaspoons','Teaspoon: 5 ml'],['Granola','60 g','≈ ½ cup','Cup: 240 ml']];
   const slides=X.map((x,i)=>`<div class="sp" aria-hidden="${i?'true':'false'}"><strong>${x[0]}</strong><span>${he?'לכמות בתוכנית: ':'For the planned amount: '}${x[1]}</span><b>${he?x[2].replace('1/2','½'):x[2]}</b><span>${x[3]}</span></div>`).join('');
-  return `<div class="spoons" dir="${he?'rtl':'ltr'}"><div class="sptrack">${slides}</div><div class="spdots">${X.map((_,i)=>`<button aria-label="${i+1}"${i?'':' aria-current="true"'}></button>`).join('')}</div></div>`;}
+  return `<div class="spoons" dir="${he?'rtl':'ltr'}"><div class="sptrack">${slides}</div><div class="spdots">${X.map((_,i)=>`<button class="spdot" aria-label="${i+1}"${i?'':' aria-current="true"'}></button>`).join('')}<button class="sppause" aria-pressed="false" aria-label="${he?'עצירה':'Pause'}"><svg viewBox="0 0 14 14"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg></button></div></div>`;}
 // Rotates the measures card every 3.2 s; swipe or tap a dot to move it; stops under reduced motion.
-function spoonsRun(){const box=document.querySelector('.spoons'); if(!box) return; const tr=box.querySelector('.sptrack'), dots=[...box.querySelectorAll('.spdots button')], n=dots.length; let k=0, held=0;
+function spoonsRun(){const box=document.querySelector('.spoons'); if(!box) return; const tr=box.querySelector('.sptrack'), dots=[...box.querySelectorAll('.spdots .spdot')], n=dots.length; let k=0, held=0, paused=false;
+  const pb=box.querySelector('.sppause'), heP=box.dir==='rtl'; if(pb) pb.onclick=()=>{paused=!paused; pb.setAttribute('aria-pressed',paused); pb.setAttribute('aria-label',paused?(heP?'הפעלה':'Play'):(heP?'עצירה':'Pause')); pb.innerHTML=paused?'<svg viewBox="0 0 14 14"><path d="M3 1l9 6-9 6z"/></svg>':'<svg viewBox="0 0 14 14"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg>';};
   const go=i=>{k=(i+n)%n; tr.style.transform=`translateX(${(box.dir==='rtl'?1:-1)*k*100}%)`; dots.forEach((d,j)=>d.toggleAttribute('aria-current',j===k)); [...tr.children].forEach((c,j)=>c.setAttribute('aria-hidden',j!==k));};
   dots.forEach((d,i)=>d.onclick=()=>{held=Date.now();go(i)});
   let x0=null; box.addEventListener('pointerdown',e=>{x0=e.clientX}); box.addEventListener('pointerup',e=>{if(x0==null)return; const dx=e.clientX-x0; x0=null; if(Math.abs(dx)<30)return; held=Date.now(); const fwd=(dx<0)!==(box.dir==='rtl'); go(k+(fwd?1:-1));});
-  clearInterval(window._spT); window._spT=setInterval(()=>{if(rm.matches||document.hidden||Date.now()-held<8000)return; go(k+1)},3200);}
+  clearInterval(window._spT); window._spT=setInterval(()=>{if(paused||rm.matches||document.hidden||Date.now()-held<8000)return; go(k+1)},3200);}
 function loadBar(){
   const weights=sideOf(mass);
   const he=lang==='he';
