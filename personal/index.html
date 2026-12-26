@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Thorvo: אימון. תזונה. התקדמות. | אפליקציה לאורח חיים בריא</title>
+<title>Thorvo | מתאמנים</title>
 <meta name="description" content="Thorvo היא אפליקציה לאורח חיים בריא: תוכנית אימונים ורישום סטים, יומן תזונה, משקל והיקפי גוף, ועוזר אישי שרושם בשבילך ועונה על שאלות.">
 <link rel="canonical" href="https://danielsharon1.github.io/thorvo/personal/">
 <link rel="alternate" hreflang="he" href="https://danielsharon1.github.io/thorvo/personal/">
@@ -596,6 +596,7 @@ html.rm .static{display:block}
 </footer>
 
 <script>
+if (location.hash === '#main') history.replaceState(null, '', location.pathname + location.search);   // old links; the address stays clean
 {
 const BRAND = 'Thorvo';
 const LEGAL = 'https://thorvo.expo.app/legal/';
@@ -690,7 +691,7 @@ let caps = [];
 
 function render() {
   const t = T[lang];
-  document.title = lang === 'he' ? 'Thorvo: אימון. תזונה. התקדמות. | אפליקציה לאורח חיים בריא' : 'Thorvo: Train. Eat. Progress. | An app for a healthy life';
+  document.title = lang === 'he' ? 'Thorvo | מתאמנים' : 'Thorvo | Trainees';
   const A = t.a11y; $('#cue').setAttribute('aria-label', A.cue); $('.mark').setAttribute('aria-label', A.mark); 
   $('#lang').textContent = t.lang; $('#lang').lang = lang === 'he' ? 'en' : 'he';
   root.lang = lang; root.dir = lang === 'he' ? 'rtl' : 'ltr';
