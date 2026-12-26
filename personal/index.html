@@ -135,8 +135,6 @@ html.rm .cue{display:none}
 .xcard .pic img{width:100%;height:auto;display:block}
 .xcard h3{font:700 clamp(21px,1.8vw,26px)/1.15 var(--f)}
 .xcard p{color:var(--mute);font-size:17px;margin-top:6px}
-.xcard .soon{display:grid;place-items:center;gap:14px;color:var(--mint)}
-.xcard .soon svg{width:76px;height:76px}
 .badge{display:inline-block;font:600 13px/1 var(--f);letter-spacing:.04em;color:#061233;background:var(--mint);border-radius:99px;padding:7px 12px;margin-inline-start:8px;vertical-align:4px}
 .feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px);text-align:start;padding:clamp(48px,7vw,90px) 0 clamp(80px,10vw,130px);border-top:1px solid #ced8ef;margin-top:-1px;position:relative;z-index:2;background:var(--paper)}
 .feat h3{font:700 22px/1.2 var(--f);margin-bottom:8px}
@@ -355,19 +353,7 @@ html.rm .static{display:block}
 .rm .sptrack{transition:none}
 
 /* Scan, snap and shop: three icons that take turns, slowly (2026-12-25). Still under reduced motion. */
-.trio{display:flex;gap:clamp(14px,2.4vw,26px);align-items:center;justify-content:center;height:100%}
-.ti{width:clamp(56px,5.6vw,74px);height:auto;fill:none;stroke:#58678a;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:tiOn 7.5s cubic-bezier(.4,0,.2,1) infinite}
 .t2{animation-delay:2.5s}.t3{animation-delay:5s}
-@keyframes tiOn{0%,36%,100%{stroke:#58678a;transform:none}6%,30%{stroke:var(--mint);transform:translateY(-4px) scale(1.06)}}
-.ti .scan{stroke:var(--mint);opacity:0;animation:scan 7.5s ease-in-out infinite}
-@keyframes scan{0%{opacity:0;transform:translateY(-12px)}5%{opacity:1}17%{opacity:1;transform:translateY(12px)}28%{opacity:1;transform:translateY(-12px)}33%,100%{opacity:0;transform:translateY(-12px)}}
-.ti .flash{fill:var(--mint);stroke:none;opacity:0;transform-origin:32px 33px;animation:flash 7.5s ease-out 2.5s infinite}
-@keyframes flash{0%,8%{opacity:0;transform:scale(.4)}12%{opacity:.9;transform:scale(2.6)}22%,100%{opacity:0;transform:scale(3)}}
-.ti .tick{stroke-dasharray:14;stroke-dashoffset:14;animation:tick 7.5s ease-out 5s infinite}.ti .k2{animation-delay:5.5s}
-@keyframes tick{0%,4%{stroke-dashoffset:14}14%,30%{stroke-dashoffset:0}38%,100%{stroke-dashoffset:14}}
-.ti *{transform-box:view-box}
-.rm .ti,.rm .ti *{animation:none!important}.rm .ti{stroke:var(--mint)}.rm .ti .tick{stroke-dashoffset:0}
-@media(prefers-reduced-motion:reduce){.ti,.ti *{animation:none!important}.ti{stroke:var(--mint)}.ti .tick{stroke-dashoffset:0}}
 
 /* Plates and measures as cards in the same grid (2026-12-25, Daniel: smaller, classier, no empty space). */
 .xgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -396,16 +382,20 @@ html.rm .static{display:block}
 .xgrid.stack .pic,.xgrid.stack .rig{translate:0 calc((1 - var(--in,1))*70px);scale:calc(.9 + var(--in,1)*.1)}
 .xgrid.stack .pic{flex:1;aspect-ratio:auto;min-height:0}
 .xgrid.stack .loadout.pl-card{justify-content:space-between}
+.xcard .pic:has(.graphs){aspect-ratio:auto}
+.graphs{width:100%;height:100%;box-sizing:border-box;padding:16px 20px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-content:center;text-align:start;color:var(--mute);font-size:14px}
+.graphs strong{display:block;color:#f3f6ff;font-size:16px;font-weight:500}.graphs b{display:block;color:#f3f6ff;font-size:21px;font-weight:700;margin:2px 0 10px}
+.graphs svg{display:block;width:100%;height:auto;direction:ltr;overflow:visible}
+.graphs .ax{stroke:var(--mute);stroke-opacity:.3;stroke-width:1}.graphs .ln{fill:none;stroke:#7ea6ff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.graphs circle{fill:var(--mute);opacity:.65}
+.graphs text{fill:var(--mute);font:400 17px var(--f)}
+.xgrid.stack .graphs strong{font-size:19px}.xgrid.stack .graphs b{font-size:26px}
 .xgrid.stack .spoons strong{font-size:26px}.xgrid.stack .spoons b{font-size:28px}.xgrid.stack .spoons{font-size:16px}
-.xgrid.stack .ti{width:72px}
 .xgrid.stack .pl-card .prow{height:104px}
-.xgrid.stack>:not(.on) .ti,.xgrid.stack>:not(.on) .ti *{animation:none}
 @media(min-width:821px){
   .xgrid.stack>*,.xgrid.stack>.loadout.pl-card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:clamp(32px,5vw,72px);padding:clamp(32px,4vw,56px)}
   .xgrid.stack .pic{order:2;height:100%}
   .xgrid.stack h3,.xgrid.stack .loadout.pl-card h3{font-size:clamp(30px,3.2vw,46px)}
   .xgrid.stack p,.xgrid.stack .loadout.pl-card p{font-size:19px;margin-top:12px}
-  .xgrid.stack .ti{width:clamp(84px,8vw,112px)}
   .xgrid.stack .spoons strong{font-size:30px}.xgrid.stack .spoons b{font-size:34px}.xgrid.stack .spoons{font-size:18px}
   .xgrid.stack .pl-card .rig,.xgrid.stack .pl-card .pcard{height:100%}
   .xgrid.stack .pl-card .pcard{display:flex;flex-direction:column;justify-content:center;padding:28px}
@@ -478,6 +468,7 @@ html.rm .static{display:block}
 [data-theme=light] .pcard{background:#fff;border-color:#cfd9ef}
 [data-theme=light] .plead{color:#4b5876}
 [data-theme=light] .mass{background:#dee5f4}
+[data-theme=light] .graphs strong,[data-theme=light] .graphs b{color:#070e22}[data-theme=light] .graphs .ln{stroke:#1b4fd8}
 [data-theme=light] .spoons strong,[data-theme=light] .spoons b{color:#070e22}
 [data-theme=light] .spdots button::before{background:#acbde3}
 [data-theme=light] .spdots button[aria-current]::before{background:var(--accent)}
@@ -616,7 +607,7 @@ const T = {
     barH:'מה שמים על המוט?', barP:'בוחרים משקל כולל בק״ג ורואים איך לחלק אותו בין הצדדים. המוט עצמו שוקל 20 ק״ג.',
     h1a:'אימון.', h1b:'תזונה.', h1c:'התקדמות.', sub:'אפליקציה אחת לכל אורח החיים הבריא, עם עוזר אישי שרושם בשבילך ועונה לך על שאלות. בלי לחכות למאמן.',
     smH:'הפרטים הקטנים.', smP:'דברים קטנים שחוסכים זמן בכל אימון ובכל ארוחה.',
-    sm:[['spoons','בכפות, בלי משקל','הכמות בתפריט מתורגמת לכפות ולכוסות מדידה, כך שלא צריך לשקול כל דבר.'],['soon','סריקה, צילום ורשימת קניות','עוד לא באפליקציה: סריקת ברקוד, הערכת קלוריות מתמונה של ארוחה ורשימת קניות מהתפריט.']], soonB:'בקרוב', lang:'English',
+    sm:[['spoons','בכפות, בלי משקל','הכמות בתפריט מתורגמת לכפות ולכוסות מדידה, כך שלא צריך לשקול כל דבר.'],['graphs','משקל והיקפים בגרף','כל שקילה ומדידה נכנסת לגרף, כך שרואים את המגמה ולא רק את המספר של היום.']], lang:'English',
     a11y:{cue:'לגלול למטה', mark:'Thorvo, לראש העמוד', screens:'מסכי האפליקציה', next:'המסך הבא', prev:'המסך הקודם', card:"העוזר באפליקציה: 'אכלתי 2 ביצים, פרוסת לחם מלא וסלט ירקות', ומתחת מה שנשמר ביומן", duo:["העוזר: נכתב לו 'אכלתי 2 ביצים, פרוסת לחם מלא וסלט ירקות', והוא שמר ביומן ביצה, לחם מלא וסלט עם הקלוריות והחלבון","העוזר עונה לשאלה 'כמה חלבון צריך ביום?' עם היעד האישי וההמלצה הכללית לפי משקל הגוף"]},
     plansH:'בלי חמש אפליקציות שונות.',
     plans:[['יעדים ותוכנית לפי השאלון','עונים על כמה שאלות, ומקבלים יעד קלוריות וחלבון ותוכנית אימונים לפי המטרה, הניסיון וכמה ימים בשבוע נוח לך להתאמן.'],['הכול במקום אחד','אימונים, תזונה, מים, משקל, היקפים, תמונות התקדמות, צעדים ושינה. באייפון אפשר להביא צעדים ומשקל מאפליקציית "בריאות" דרך קיצור דרך.']],
@@ -634,7 +625,7 @@ const T = {
     barH:'What goes on the bar?', barP:'Pick a total weight in kg to see the plates on each side. The bar weighs 20 kg.',
     h1a:'Train.', h1b:'Eat.', h1c:'Progress.', sub:'One app for your whole healthy life, with a personal assistant that logs for you and answers your questions. No waiting for a coach.',
     smH:'The small things.', smP:'Little things that save time at every workout and every meal.',
-    sm:[['spoons','In spoons, not grams','Amounts in your meal plan turn into tablespoons and measuring cups, so you don\u2019t have to weigh everything.'],['soon','Scan, snap and shop','Not in the app yet: barcode scanning, a calorie estimate from a meal photo and a shopping list from the meal plan.']], soonB:'Soon', lang:'עברית',
+    sm:[['spoons','In spoons, not grams','Amounts in your meal plan turn into tablespoons and measuring cups, so you don\u2019t have to weigh everything.'],['graphs','Weight and size, graphed','Every weigh-in and measurement joins a graph, so you see the trend.']], lang:'עברית',
     plansH:'Not five different apps.',
     plans:[['Targets and a plan from a short quiz','Answer a few questions and get calorie and protein targets and a workout plan built on your goal, your experience and how many days a week suit you.'],['Everything in one place','Workouts, food, water, weight, measurements, progress photos, steps and sleep. On iPhone, a Shortcut can bring in steps and weight from Apple Health.']],
     fanH:'What\u2019s in the app.', fanP:'Home shows what is waiting today. The workout tells you what to do now. Nutrition does the counting.',
@@ -710,11 +701,7 @@ function render() {
   $('#static').innerHTML = t.ch.map((c,i)=>`<div class="srow"><div><h2>${esc(c[0])}<i>.</i></h2><p>${esc(c[1])}</p></div><div class="ph"><div class="scr"><img src="${shot(CH[i].img)}" alt="" width="500" height="900" loading="lazy"></div></div></div>`).join('');
   const cart='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.5a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/><path d="M10 11h7"/></svg>';
   const rk=document.getElementById('rack'); if(rk) rk.remove();
-  $('#xgrid').innerHTML = t.sm.map(c=>`<div class="xcard"><div class="pic">${c[0]==='soon'?`<div class="trio" aria-hidden="true">
-<svg class="ti t1" viewBox="0 0 64 64"><rect x="10" y="14" width="44" height="36" rx="6"/><path d="M18 22v20M23 22v20M27 22v20M33 22v20M37 22v20M42 22v20M46 22v20"/><path class="scan" d="M8 32h48"/></svg>
-<svg class="ti t2" viewBox="0 0 64 64"><path d="M10 22a5 5 0 0 1 5-5h7l4-5h12l4 5h7a5 5 0 0 1 5 5v22a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5z"/><circle cx="32" cy="33" r="9"/><circle class="flash" cx="32" cy="33" r="3"/></svg>
-<svg class="ti t3" viewBox="0 0 64 64"><rect x="14" y="10" width="36" height="44" rx="6"/><path class="tick k1" d="M21 24l3 3 5-6"/><path class="tick k2" d="M21 36l3 3 5-6"/><path d="M34 24h9M34 36h9M22 47h21" opacity=".55"/></svg>
-</div>`:c[0]==='spoons'?spoonsCard():`<img data-pic="${c[0]}" src="${pic(c[0])}" alt="${esc(t.a11y.card)}" width="736" height="384" loading="lazy" decoding="async">`}</div><div><h3>${esc(c[1])}${c[0]==='soon'?`<span class="badge">${esc(t.soonB)}</span>`:''}</h3><p>${esc(c[2])}</p></div></div>`).join('');
+  $('#xgrid').innerHTML = t.sm.map(c=>`<div class="xcard"><div class="pic">${c[0]==='graphs'?graphsCard():c[0]==='spoons'?spoonsCard():`<img data-pic="${c[0]}" src="${pic(c[0])}" alt="${esc(t.a11y.card)}" width="736" height="384" loading="lazy" decoding="async">`}</div><div><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p></div></div>`).join('');
   if(rk) $('#xgrid').prepend(rk); spoonsRun(); loadBar && setTimeout(()=>{fitPlates();layStack()},0);
   $('#plans').innerHTML = t.plans.map(p=>`<div class="plan rv"><h3>${esc(p[0])}${p[2]?`<span class="badge">${esc(p[2])}</span>`:''}</h3><p>${esc(p[1])}</p></div>`).join('');
   watchReveal();
@@ -944,6 +931,13 @@ function fitPlates(){
 addEventListener('resize',()=>fitPlates());
 
 // The household-measures card, drawn as the app draws it, in the page's language (2026-12-25).
+// Weight and waist over three months: the same demo numbers the app's own screens show on this page.
+function graphsCard(){const he=lang==='he';
+  const G=[[he?'משקל':'Weight',he?'84.0 ק״ג':'84.0 kg',[82.9,82.8,83.0,83.1,83.3,83.4,83.6,83.8,84.0],[-.3,.3,-.5,.4,-.3,.5,-.4,.5,.3],85,82],
+           [he?'מותניים':'Waist',he?'87.2 ס״מ':'87.2 cm',[89.1,88.9,88.8,88.5,88.3,88.2,87.9,87.5,87.2],[0,0,0,0,0,0,0,0,0],90,87]];
+  const one=([n,v,L,off,hi,lo])=>{const X=i=>26+i*20.5, Y=q=>10+(hi-q)/(hi-lo)*84;
+    return `<div><strong>${n}</strong><b>${v}</b><svg viewBox="0 0 200 122" aria-hidden="true">${[hi,lo].map(q=>`<path class="ax" d="M26 ${Y(q).toFixed(1)}H194"/><text x="0" y="${(Y(q)+6).toFixed(1)}">${q}</text>`).join('')}${L.map((q,i)=>`<circle cx="${X(i)}" cy="${Y(q+off[i]).toFixed(1)}" r="2.6"/>`).join('')}<path class="ln" d="M${L.map((q,i)=>`${X(i)} ${Y(q).toFixed(1)}`).join('L')}"/><text x="26" y="118">25.9</text><text x="190" y="118" text-anchor="end">25.12</text></svg></div>`;};
+  return `<div class="graphs" dir="${he?'rtl':'ltr'}">${G.map(one).join('')}</div>`;}
 function spoonsCard(){const he=lang==='he';
   const X=he?[['שיבולת שועל','30 ג׳','כ־⅓ כוס','כוס: 240 מ״ל'],['אורז מבושל','150 ג׳','כ־1 כוס','כוס: 240 מ״ל'],['חמאת בוטנים','16 ג׳','כ־1 כף','כף: 15 מ״ל'],['שמן זית','9 ג׳','כ־2 כפיות','כפית: 5 מ״ל'],['טחינה גולמית','30 ג׳','כ־2 כפות','כף: 15 מ״ל']]
               :[['Oats','30 g','≈ ⅓ cup','Cup: 240 ml'],['Cooked rice','150 g','≈ 1 cup','Cup: 240 ml'],['Peanut butter','16 g','≈ 1 tablespoon','Tablespoon: 15 ml'],['Olive oil','9 g','≈ 2 teaspoons','Teaspoon: 5 ml'],['Raw tahini','30 g','≈ 2 tablespoons','Tablespoon: 15 ml']];
