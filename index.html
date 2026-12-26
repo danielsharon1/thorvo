@@ -38,9 +38,10 @@ button{font:inherit;color:inherit}
 header{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(16px,5vw,72px);pointer-events:none}
 header>*{pointer-events:auto}
 .mark{font:800 26px/1 var(--f);font-weight:900;color:var(--ink);text-decoration:none;transition:color .3s}
-/* One language button in every Thorvo product (spec: coach-daniel packages/core/src/i18n/language-switch.ts). Always EN | עב, left to right; the page's language is the bold one. */
-.lang{height:44px;padding:0 12px;gap:6px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border-radius:999px;border:1px solid #2c3f70;background:#0f1b3b;color:#b4c1e2;cursor:pointer;font-family:var(--f);font-size:14px;line-height:1;font-weight:400}
+/* One language button in every Thorvo product (spec: coach-daniel packages/core/src/top-bar.ts). Always EN | עב, left to right; the page's language is the bold one. */
+.lang{height:44px;padding:0 12px;gap:4px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border-radius:999px;border:1px solid #2c3f70;background:#0f1b3b;color:#b4c1e2;cursor:pointer;font-family:var(--f);font-size:13px;line-height:1;font-weight:400}
 :root[lang=en] .lang [data-l=en],:root[lang=he] .lang [data-l=he]{font-weight:700;color:#f3f6ff}
+.lang i{display:inline-block;width:1px;height:12px;background:currentColor}
 .lang:hover{border-color:#8ab8ff}
 .lang:focus-visible{outline:2px solid #8ab8ff;outline-offset:2px}
 header{transition:background .3s}
@@ -417,7 +418,7 @@ html.rm .static{display:block}
 <div class="ph-warn" id="phWarn" hidden></div>
 <header id="hdr">
   <a class="mark" href="#top" style="display:inline-flex;align-items:center;gap:10px"><svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="tG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6994f7"/><stop offset="1" stop-color="#1b4fd8"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#tG)"/><g transform="translate(50 50) skewX(-14) translate(-50 -50)" fill="#fff"><rect x="20" y="20" width="60" height="12"/><rect x="40" y="20" width="13" height="62"/><rect x="57" y="36" width="5" height="46"/></g></svg><span data-brand>Thorvo</span></a>
-  <button class="lang" id="lang" type="button" dir="ltr" lang="he" aria-label="החלפת שפה לאנגלית"><span lang="en" data-l="en">EN</span><span aria-hidden="true">|</span><span lang="he" data-l="he">עב</span></button>
+  <button class="lang" id="lang" type="button" dir="ltr" lang="he" aria-label="החלפת שפה לאנגלית"><span lang="en" data-l="en">EN</span><i aria-hidden="true"></i><span lang="he" data-l="he">עב</span></button>
 </header>
 
 <main id="top">
