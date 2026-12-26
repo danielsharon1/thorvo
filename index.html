@@ -110,6 +110,7 @@ h1 span:last-child{color:var(--mint)}
 .cue.gone{opacity:0;visibility:hidden}
 @keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
 html.rm .cue{display:none}
+@media (min-width:480px) and (max-width:820px){.cue{left:auto;inset-inline-end:16px;bottom:auto;top:calc(var(--cta-mid,50%) - 26px);margin-left:0}}  /* beside the button: at the bottom it covered the numbers on the phone picture */
 @media (prefers-reduced-motion:reduce){.cue{animation:none}}
 .dots i{width:6px;height:6px;border-radius:3px;background:#203360;transition:width .3s,background .3s}
 .dots i.on{width:22px;background:var(--mint)}
@@ -651,6 +652,7 @@ function measure() {
   const vw = hero.clientWidth, vh = hero.clientHeight, mob = innerWidth <= 820, rtl = root.dir === 'rtl';
   const end = sub.offsetTop + sub.offsetHeight;
   hero.style.setProperty('--hero-end', end + 'px');
+  const cta = sub.querySelector('.cta'); if (cta) $('#cue').style.setProperty('--cta-mid', sub.offsetTop + cta.offsetTop + cta.offsetHeight/2 + 'px');
   const w = mob ? Math.min(vw*.56,360) : Math.min(vw*.30, vh*.45, 355);
   const cx = mob ? (rtl ? vw*.36 : vw*.64) : (rtl ? vw*.06 + w/2 : vw - vw*.06 - w/2);
   const h = w * r.height/r.width;
