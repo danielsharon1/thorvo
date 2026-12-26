@@ -42,8 +42,9 @@ button{font:inherit;color:inherit}
 header{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(16px,5vw,72px);pointer-events:none}
 header>*{pointer-events:auto}
 .mark{font:800 26px/1 var(--f);font-weight:900;color:var(--ink);text-decoration:none;transition:color .3s}
-/* One language button in every Thorvo product (spec: coach-daniel packages/core/src/top-bar.ts). Always EN | עב, left to right; the page's language is the bold one. */
-.lang{height:44px;padding:0 12px;gap:4px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border-radius:999px;border:1px solid #2c3f70;background:#0f1b3b;color:#b4c1e2;cursor:pointer;font-family:var(--f);font-size:13px;line-height:1;font-weight:400}
+/* One language button in every Thorvo product (spec: coach-daniel packages/core/src/top-bar.ts). Always EN | עב, left to right; the page's language is the bold one. A small pill, 32px, with a finger's 44px around it (2026-12-26, Daniel). */
+.lang{position:relative;height:32px;margin-block:6px;padding:0 8px;gap:4px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border-radius:999px;border:1px solid #2c3f70;background:#0f1b3b;color:#b4c1e2;cursor:pointer;font-family:var(--f);font-size:12px;line-height:1;font-weight:400}
+.lang::after{content:'';position:absolute;inset:-7px 0}
 :root[lang=en] .lang [data-l=en],:root[lang=he] .lang [data-l=he]{font-weight:700;color:#f3f6ff}
 .lang i{display:inline-block;width:1px;height:12px;background:currentColor}
 .lang:hover{border-color:#8ab8ff}
@@ -425,7 +426,7 @@ section[data-sweep].band{--p:1;--out:0;position:relative;z-index:1;isolation:iso
   .xgrid.stack .pl-card .prow{height:140px}
 }
 /* Theme button, in the header's language button place (2026-12-25). */
-.lang.theme{width:44px;padding:0;color:#f3f6ff}
+.lang.theme{width:44px;height:44px;margin-block:0;padding:0;color:#f3f6ff}
 header.lite .lang.theme,[data-theme=light] .lang.theme{color:#0a1533}
 .lang.theme svg{width:20px;height:20px}
 [data-theme=dark] .theme .sun,[data-theme=light] .theme .moon{display:none}
