@@ -84,7 +84,7 @@ h1 span:last-child{color:var(--accent)}
 .cap h2{font:900 min(8.35vw,118px)/.9 var(--f);letter-spacing:-.02em;margin-bottom:22px}
 .cap h2 i{font-style:normal;color:var(--accent)}
 .cap p{color:#aab6b3;max-width:24em;font-size:clamp(17px,1.4vw,21px)}
-.main{justify-self:center;height:min(100%,780px,70vw);z-index:3;will-change:transform}
+.demo-phone{justify-self:center;height:min(100%,780px,70vw);z-index:3;will-change:transform}
 .layer{position:absolute;inset:0;will-change:transform,opacity}
 .dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
 .tap{position:absolute;width:15%;aspect-ratio:1;border-radius:50%;border:2px solid var(--mint);background:rgba(79,227,193,.3);opacity:0;pointer-events:none;z-index:4}
@@ -239,7 +239,7 @@ html.rm .static{display:block}
   .cap{text-align:center}
   .cap h2{font-size:min(16.5vw,102px);margin-bottom:10px}
   .cap p{font-size:15px;margin:0 auto;max-width:22em}
-  .main{height:min(100%,600px,155vw);align-self:center}
+  .demo-phone{height:min(100%,600px,155vw);align-self:center}
   .feat,.demo,#coach .grid,.srow,.xgrid,.plans{grid-template-columns:minmax(0,1fr)}
   .fanrow{height:118vw}
   .fanrow .ph{width:44vw;--sp:62%}
@@ -260,7 +260,7 @@ html.rm .static{display:block}
 @media(min-width:821px){#fanrow .ph{width:clamp(170px,19vw,270px)}}
 /* Kinetic field behind the product */
 #field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.main,.back{translate:var(--dx,0) var(--dy,0);transition:translate .65s cubic-bezier(.17,.8,.2,1)}
+.demo-phone,.back{translate:var(--dx,0) var(--dy,0);transition:translate .65s cubic-bezier(.17,.8,.2,1)}
 .back{translate:calc(-.65 * var(--dx,0px)) calc(-.65 * var(--dy,0px))}
 .ph{outline:1px solid #acddd83d;outline-offset:1px}
 @media(prefers-reduced-motion:no-preference){
@@ -467,6 +467,7 @@ html.rm .static{display:block}
 </header>
 
 <main id="top">
+  <span id="main"></span><!-- old links to #main open at the start of the page (WEB-01) -->
   <section id="film">
     <div class="stage"><canvas aria-hidden="true" id="field"></canvas>
       <div class="hero" id="hero">
@@ -479,7 +480,7 @@ html.rm .static{display:block}
       </div>
       <div class="cols">
         <div class="caps" id="caps"></div>
-        <div class="ph main" id="main" aria-hidden="true"><div class="scr" id="scr"></div></div>
+        <div class="ph demo-phone" id="demoPhone" aria-hidden="true"><div class="scr" id="scr"></div></div>
       </div>
       <div class="dots" id="dots" aria-hidden="true"></div>
       <button class="cue" id="cue" type="button" aria-label="לגלול למטה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
@@ -497,6 +498,24 @@ html.rm .static{display:block}
         <div class="ph"><div class="scr"><img data-shot="workout" alt="" width="500" height="900" loading="lazy"></div></div>
         <div class="ph"><div class="scr"><img data-shot="today" alt="" width="500" height="900" loading="lazy"></div></div>
       </div>
+    </div>
+  </section>
+
+  <section class="band" id="coach" data-sweep>
+    <div class="wrap">
+      <h2 data-t="coachH">עוזר אישי, בלי לחכות למאמן.</h2>
+      <p class="lede" data-t="coachP">הכפתור עם הניצוצות נמצא בכל מסך. כותבים לו בעברית רגילה, או מדברים דרך המיקרופון שבמקלדת, והוא מבין.</p>
+      <div class="roles">
+        <div><h3 data-t="mgrH">רושם בשבילך</h3><ul class="tools" id="mgr"></ul></div>
+        <div><h3 data-t="crH">עונה ומסביר</h3><ul class="tools" id="tools"></ul></div>
+      </div>
+      <div class="chatwrap"><div class="chat" id="chat" role="img">
+        <div class="chat-h"><b data-c="title"></b><i aria-hidden="true">&#x2715;</i></div>
+        <div class="chat-log" id="chatLog" aria-hidden="true"></div>
+        <div class="chat-f" aria-hidden="true"><div class="chat-box"><span id="chatIn"></span><div class="chat-send" id="chatSend"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5V3.5L22 12z"/></svg></div></div><p class="chat-n" data-c="note"></p></div>
+      </div></div>
+      <h2 id="plansH" data-t="plansH">בלי חמש אפליקציות שונות.</h2>
+      <div class="plans" id="plans"></div>
     </div>
   </section>
 
@@ -534,24 +553,6 @@ html.rm .static{display:block}
     </div>
   </section>
 
-  <section class="band" id="coach" data-sweep>
-    <div class="wrap">
-      <h2 data-t="coachH">עוזר אישי, בלי לחכות למאמן.</h2>
-      <p class="lede" data-t="coachP">הכפתור עם הניצוצות נמצא בכל מסך. כותבים לו בעברית רגילה, או מדברים דרך המיקרופון שבמקלדת, והוא מבין.</p>
-      <div class="roles">
-        <div><h3 data-t="mgrH">רושם בשבילך</h3><ul class="tools" id="mgr"></ul></div>
-        <div><h3 data-t="crH">עונה ומסביר</h3><ul class="tools" id="tools"></ul></div>
-      </div>
-      <div class="chatwrap"><div class="chat" id="chat" role="img">
-        <div class="chat-h"><b data-c="title"></b><i aria-hidden="true">&#x2715;</i></div>
-        <div class="chat-log" id="chatLog" aria-hidden="true"></div>
-        <div class="chat-f" aria-hidden="true"><div class="chat-box"><span id="chatIn"></span><div class="chat-send" id="chatSend"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5V3.5L22 12z"/></svg></div></div><p class="chat-n" data-c="note"></p></div>
-      </div></div>
-      <h2 id="plansH" data-t="plansH">בלי חמש אפליקציות שונות.</h2>
-      <div class="plans" id="plans"></div>
-    </div>
-  </section>
-
   <section class="band" id="end">
     <div class="wrap">
       <h2 data-t="endH">מתחילים היום?</h2>
@@ -563,7 +564,7 @@ html.rm .static{display:block}
 </main>
 <footer>
   <span>© 2026 <span data-brand>Thorvo</span></span>
-  <span data-t="real">כל המסכים באתר צולמו מהאפליקציה.</span>
+  <span data-t="real">מסכי הטלפון בדף צולמו מהאפליקציה.</span>
   <nav class="legal" id="legal"></nav>
 </footer>
 
@@ -580,17 +581,17 @@ const T = {
     barH:'מה שמים על המוט?', barP:'בוחרים משקל כולל בק״ג ורואים איך לחלק אותו בין הצדדים. המוט עצמו שוקל 20 ק״ג.',
     h1a:'אימון.', h1b:'תזונה.', h1c:'התקדמות.', sub:'אפליקציה אחת לכל אורח החיים הבריא, עם עוזר אישי שרושם בשבילך ועונה לך על שאלות. בלי לחכות למאמן.',
     smH:'הפרטים הקטנים.', smP:'דברים קטנים שחוסכים זמן בכל אימון ובכל ארוחה.',
-    sm:[['spoons','בכפות, בלי משקל','הכמות בתפריט מתורגמת לכפות ולכוסות מדידה, כך שלא צריך לשקול כל דבר.'],['foodcard','כותבים, והוא רושם','כותבים לעוזר מה אכלת, כמה שתית או כמה שקלת, והוא רושם ביומן. אפשר לתקן לפני השמירה.'],['soon','סריקה, צילום ורשימת קניות','סורקים ברקוד והמוצר עולה. מצלמים ארוחה ומקבלים קלוריות, חלבון ושומן. רשימת הקניות נבנית מהתפריט.']], soonB:'בקרוב', lang:'English',
+    sm:[['spoons','בכפות, בלי משקל','הכמות בתפריט מתורגמת לכפות ולכוסות מדידה, כך שלא צריך לשקול כל דבר.'],['foodcard','כותבים, והוא רושם','כותבים לעוזר מה אכלת, כמה שתית או כמה שקלת, והוא רושם ביומן. אפשר לתקן לפני השמירה.'],['soon','סריקה, צילום ורשימת קניות','עוד לא באפליקציה: סריקת ברקוד, הערכת קלוריות מתמונה של ארוחה ורשימת קניות מהתפריט.']], soonB:'בקרוב', lang:'English',
     a11y:{cue:'לגלול למטה', mark:'Thorvo, לראש העמוד', screens:'מסכי האפליקציה', next:'המסך הבא', prev:'המסך הקודם', card:"העוזר באפליקציה: 'אכלתי 2 ביצים, פרוסת לחם מלא וסלט ירקות', ומתחת מה שנשמר ביומן", duo:["העוזר: נכתב לו 'אכלתי 2 ביצים, פרוסת לחם מלא וסלט ירקות', והוא שמר ביומן ביצה, לחם מלא וסלט עם הקלוריות והחלבון","העוזר עונה לשאלה 'כמה חלבון צריך ביום?' עם היעד האישי וההמלצה הכללית לפי משקל הגוף"]},
     plansH:'בלי חמש אפליקציות שונות.',
-    plans:[['יעדים ותוכנית לפי השאלון','עונים על כמה שאלות, ומקבלים יעד קלוריות וחלבון ותוכנית אימונים לפי המטרה, הניסיון וכמה ימים בשבוע נוח לך להתאמן.'],['הכול במקום אחד','אימונים, תזונה, מים, משקל, היקפים, תמונות התקדמות, צעדים ושינה. באייפון אפשר לחבר את אפליקציית "בריאות".']],
+    plans:[['יעדים ותוכנית לפי השאלון','עונים על כמה שאלות, ומקבלים יעד קלוריות וחלבון ותוכנית אימונים לפי המטרה, הניסיון וכמה ימים בשבוע נוח לך להתאמן.'],['הכול במקום אחד','אימונים, תזונה, מים, משקל, היקפים, תמונות התקדמות, צעדים ושינה. באייפון אפשר להביא צעדים ומשקל מאפליקציית "בריאות" דרך קיצור דרך.']],
     fanH:'מה יש באפליקציה.', fanP:'מסך הבית מראה מה מחכה היום. האימון אומר מה לעשות עכשיו. התזונה סופרת בשבילך.',
     coachH:'עוזר אישי, בלי לחכות למאמן.', coachP:'הכפתור עם הניצוצות נמצא בכל מסך. כותבים לו בעברית רגילה, או מדברים דרך המיקרופון שבמקלדת, והוא מבין.', mgrH:'רושם בשבילך', crH:'עונה ומסביר',
     mgr:['אוכל, מים, משקל, צעדים ושינה, ממשפט אחד','מראה מה הבין, ואפשר לתקן לפני השמירה','ביטול בלחיצה אם משהו לא נכון'],
     tools:['שאלות על תזונה, אימונים ואורח חיים, לפי היעדים שלך','פותח את המסך הנכון ומסביר איך עושים דברים באפליקציה','פרטי: מה שכותבים לו מובן בטלפון עצמו ולא נשלח לשירות בינה מלאכותית'],
     duoC:'העוזר נותן מידע כללי, לא ייעוץ רפואי.',
-    endH:'מתחילים היום?', endP:'עובד בדפדפן באייפון ובאנדרואיד, ואפשר להוסיף למסך הבית. יוצרים חשבון, עונים על שאלון קצר, ומתחילים. לגילאי 18 ומעלה.', real:'כל המסכים באתר צולמו מהאפליקציה.',
-    cta:'להתחיל עכשיו', ctaS:'באייפון ובאנדרואיד',
+    endH:'מתחילים היום?', endP:'עובד בדפדפן באייפון ובאנדרואיד, ואפשר להוסיף למסך הבית. יוצרים חשבון, עונים על שאלון קצר, ומתחילים. לגילאי 18 ומעלה.', real:'מסכי הטלפון בדף צולמו מהאפליקציה.',
+    cta:'להתחיל עכשיו', ctaS:'בדפדפן, באייפון ובאנדרואיד',
     legal:[['privacy','פרטיות'],['terms','תנאי שימוש'],['accessibility','נגישות']],
     ch:[['היום','בבוקר רואים הכול: התוכנית של השבוע, האימון הבא והתזונה של היום.'],['תוכנית','שבוע אחרי שבוע, עם התקדמות. רואים מה כבר עשית ומה הבא.'],['סט','מסמנים סט בנגיעה. המשקל והחזרות של הסט הבא כבר מוכנים.'],['אוכל','מסמנים מה אכלת, והקלוריות והחלבון מתעדכנים מיד.'],['התקדמות','משקל, היקפים ותמונות במקום אחד, עם המגמה של כל שבוע.']],
   },
@@ -598,16 +599,16 @@ const T = {
     barH:'What goes on the bar?', barP:'Pick a total weight in kg to see the plates on each side. The bar weighs 20 kg.',
     h1a:'Train.', h1b:'Eat.', h1c:'Progress.', sub:'One app for your whole healthy life, with a personal assistant that logs for you and answers your questions. No waiting for a coach.',
     smH:'The small things.', smP:'Little things that save time at every workout and every meal.',
-    sm:[['spoons','In spoons, not grams','Amounts in your meal plan turn into tablespoons and measuring cups, so you don\u2019t have to weigh everything.'],['foodcard','Write it, it\u2019s logged','Tell the assistant what you ate, how much you drank or what you weighed, and it goes into your log. You can correct it before saving.'],['soon','Scan, snap and shop','Scan a barcode and the product comes up. Photograph a meal for its calories, protein and fat. The shopping list builds from the meal plan.']], soonB:'Soon', lang:'עברית',
+    sm:[['spoons','In spoons, not grams','Amounts in your meal plan turn into tablespoons and measuring cups, so you don\u2019t have to weigh everything.'],['foodcard','Write it, it\u2019s logged','Tell the assistant what you ate, how much you drank or what you weighed, and it goes into your log. You can correct it before saving.'],['soon','Scan, snap and shop','Not in the app yet: barcode scanning, a calorie estimate from a meal photo and a shopping list from the meal plan.']], soonB:'Soon', lang:'עברית',
     plansH:'Not five different apps.',
-    plans:[['Targets and a plan from a short quiz','Answer a few questions and get calorie and protein targets and a workout plan built on your goal, your experience and how many days a week suit you.'],['Everything in one place','Workouts, food, water, weight, measurements, progress photos, steps and sleep. On iPhone you can connect Apple Health.']],
+    plans:[['Targets and a plan from a short quiz','Answer a few questions and get calorie and protein targets and a workout plan built on your goal, your experience and how many days a week suit you.'],['Everything in one place','Workouts, food, water, weight, measurements, progress photos, steps and sleep. On iPhone, a Shortcut can bring in steps and weight from Apple Health.']],
     fanH:'What\u2019s in the app.', fanP:'Home shows what is waiting today. The workout tells you what to do now. Nutrition does the counting.',
     coachH:'A personal assistant, no waiting for a coach.', coachP:'The sparkle button is on every screen. Write to it in plain words, or speak with your keyboard\u2019s microphone, and it understands.', mgrH:'Logs for you', crH:'Answers and explains',
     mgr:['Food, water, weight, steps and sleep, from one sentence','Shows what it understood, so you can correct it before saving','Undo with one tap if something is wrong'],
     tools:['Questions about food, training and a healthy life, based on your targets','Opens the right screen and explains how things work in the app','Private: what you write is understood on the phone itself and is not sent to an AI service'],
     duoC:'The assistant gives general information, not medical advice.',
-    endH:'Start today?', endP:'Works in the browser on iPhone and Android, and you can add it to your home screen. Create an account, answer a short quiz, and start. Ages 18 and over.', real:'Every screen on this page is from the app.',
-    cta:'Start now', ctaS:'On iPhone and Android',
+    endH:'Start today?', endP:'Works in the browser on iPhone and Android, and you can add it to your home screen. Create an account, answer a short quiz, and start. Ages 18 and over.', real:'The phone screens on this page are from the app.',
+    cta:'Start now', ctaS:'In the browser, on iPhone and Android',
     legal:[['privacy','Privacy'],['terms','Terms'],['accessibility','Accessibility']],
     ch:[['Today','In the morning you see it all: this week\u2019s plan, the next workout and today\u2019s food.'],['Plan','Week after week, with progress. See what you have done and what comes next.'],['Set','Tick a set with one tap. The weight and reps for the next set are ready.'],['Food','Tick off what you ate, and calories and protein update at once.'],['Progress','Weight, measurements and photos in one place, with each week\u2019s trend.']],
     a11y:{cue:'Scroll down', mark:'Thorvo, back to top', screens:'App screens', next:'Next screen', prev:'Previous screen', card:'The assistant in the app: "I ate 2 eggs, a slice of whole wheat bread and a vegetable salad", and below it what was saved to the log', duo:['The assistant: told "I ate 2 eggs, a slice of whole wheat bread and a vegetable salad", it saved egg, bread and salad to the log with their calories and protein','The assistant answers "How much protein do I need a day?" with the personal target and the general advice per kg of body weight']},
@@ -667,7 +668,7 @@ function render() {
   $('#lang').textContent = t.lang; $('#lang').lang = lang === 'he' ? 'en' : 'he';
   root.lang = lang; root.dir = lang === 'he' ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-t]').forEach(el=>{ if (t[el.dataset.t]) el.textContent = t[el.dataset.t]; });
-  const wa = `<a class="st cta" href="https://thorvo.expo.app/"><small>${esc(t.ctaS)}</small><b>${esc(t.cta)}</b></a>`;
+  const wa = `<a class="st cta" href="https://thorvo.expo.app/?lang=${lang}&amp;start=trial"><small>${esc(t.ctaS)}</small><b>${esc(t.cta)}</b></a>`;
   $('#legal').innerHTML = t.legal.map(([k,v])=>`<a href="${LEGAL}${lang==='en'?'en/':''}${k}?from=personal">${esc(v)}</a>`).join('');
   document.querySelectorAll('[data-wa]').forEach(el=>el.innerHTML = wa);
   $('#caps').innerHTML = t.ch.map(c=>`<div class="cap"><h2>${esc(c[0])}<i>.</i></h2><p>${esc(c[1])}</p></div>`).join('');
@@ -694,7 +695,7 @@ function render() {
 
 
 // The main phone's hero pose: tilted at the bottom corner. Its story pose: its own place in the grid.
-const main = $('#main'), film = $('#film'), hero = $('#hero'), h1 = $('#h1'), sub = $('#sub'), back = $('#back');
+const main = $('#demoPhone'), film = $('#film'), hero = $('#hero'), h1 = $('#h1'), sub = $('#sub'), back = $('#back');
 let pose = {x:0,y:0,s:1,r:0};
 function measure() {
   main.style.transform = 'none';
@@ -813,7 +814,7 @@ function draw(now) {
 function drawFan() {
   const r = $('#fanrow').getBoundingClientRect();
   if (rm.matches || r.top < innerHeight * .87) $('#fanrow').classList.add('open');
-  const lite = $('#fan').getBoundingClientRect(), end = $('#small').getBoundingClientRect();
+  const lite = $('#fan').getBoundingClientRect(), end = $('#fan').nextElementSibling.getBoundingClientRect();
   $('#hdr').classList.toggle('lite', lite.top < 40 && end.top > 40);
   // on a phone the bar is always solid, so nothing shows under the logo (Daniel, 2026-12-25); wider, as on the gym page
   $('#hdr').classList.toggle('solid', innerWidth <= 820 || lite.top < 40 || (rm.matches && scrollY > 10));
@@ -980,12 +981,12 @@ const SPARK = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><
 const CHAT = {
   he: { title:'העוזר', ph:'מה עשית, או במה לעזור?', note:'אפשר לתקן לפני השמירה • מידע כללי, לא ייעוץ רפואי',
     label:'הדגמה מהאפליקציה: שואלים את העוזר כמה חלבון צריך ביום והוא עונה עם היעד האישי; כותבים לו מה אכלת והוא רושם ביומן ביצה שלמה, לחם מלא וסלט ירקות.',
-    ex:[ {q:'כמה חלבון צריך ביום?', a:'היעד שלך: 199 ג׳ חלבון ביום<br>באופן כללי, למתאמנים מומלץ 1.4 עד 2.0 גרם חלבון לכל ק״ג משקל גוף ביום'},
-         {q:'אכלתי 2 ביצים, פרוסת לחם מלא וסלט ירקות', a:'זה מה שהבנתי, אפשר לתקן ולשמור', card:['נשמר ביומן',[['ביצה שלמה','110 ג׳ • 157 קק״ל • ח 14 ג׳ • פ 1 ג׳ • ש 10 ג׳'],['לחם מלא','30 ג׳ • 76 קק״ל • ח 4 ג׳ • פ 13 ג׳ • ש 1 ג׳'],['סלט ירקות קצוץ (ללא שמן)','100 ג׳ • 20 קק״ל • ח 1 ג׳ • פ 4 ג׳ • ש 0 ג׳']]]} ] },
+    ex:[ {q:'אכלתי 2 ביצים, פרוסת לחם מלא וסלט ירקות', a:'זה מה שהבנתי, אפשר לתקן ולשמור', card:['נשמר ביומן',[['ביצה שלמה','110 ג׳ • 157 קק״ל • ח 14 ג׳ • פ 1 ג׳ • ש 10 ג׳'],['לחם מלא','30 ג׳ • 76 קק״ל • ח 4 ג׳ • פ 13 ג׳ • ש 1 ג׳'],['סלט ירקות קצוץ (ללא שמן)','100 ג׳ • 20 קק״ל • ח 1 ג׳ • פ 4 ג׳ • ש 0 ג׳']]]},
+         {q:'כמה חלבון צריך ביום?', a:'היעד שלך: 199 ג׳ חלבון ביום<br>באופן כללי, למתאמנים מומלץ 1.4 עד 2.0 גרם חלבון לכל ק״ג משקל גוף ביום'} ] },
   en: { title:'Assistant', ph:'What did you do, or how can I help?', note:'You can correct it before saving • General information, not medical advice',
     label:'A demo from the app: ask the assistant how much protein you need a day and it answers with your target; tell it what you ate and it logs a whole egg, whole-wheat bread and a vegetable salad.',
-    ex:[ {q:'How much protein do I need a day?', a:'Your target: 199 g of protein a day<br>In general, 1.4 to 2.0 grams of protein per kg of body weight a day are advised for people who train'},
-         {q:'I ate 2 eggs, a slice of whole wheat bread and a vegetable salad', a:'Here is what I understood, you can correct it and save', card:['Saved to your log',[['Whole egg','110 g • 157 kcal • P 14 g • C 1 g • F 10 g'],['Whole-wheat bread','30 g • 76 kcal • P 4 g • C 13 g • F 1 g'],['Chopped vegetable salad (no oil)','100 g • 20 kcal • P 1 g • C 4 g • F 0 g']]]} ] }
+    ex:[ {q:'I ate 2 eggs, a slice of whole wheat bread and a vegetable salad', a:'Here is what I understood, you can correct it and save', card:['Saved to your log',[['Whole egg','110 g • 157 kcal • P 14 g • C 1 g • F 10 g'],['Whole-wheat bread','30 g • 76 kcal • P 4 g • C 13 g • F 1 g'],['Chopped vegetable salad (no oil)','100 g • 20 kcal • P 1 g • C 4 g • F 0 g']]]},
+         {q:'How much protein do I need a day?', a:'Your target: 199 g of protein a day<br>In general, 1.4 to 2.0 grams of protein per kg of body weight a day are advised for people who train'} ] }
 };
 const chatLog = $('#chatLog'), chatIn = $('#chatIn'), chatSend = $('#chatSend');
 let chatRun = 0, chatVisible = false;
@@ -994,7 +995,7 @@ function chatChrome(){ const c = CHAT[lang]; document.querySelectorAll('#chat [d
 function bubble(html, cls){ const d = document.createElement('div'); d.className = cls + ' in'; d.innerHTML = html; chatLog.appendChild(d); void d.offsetWidth; d.classList.add('on'); return d; }
 function answer(e){ return `<div class="ca">${SPARK}<div>${e.a}</div></div>`; }
 function cardHtml(e){ return `<div class="ccard"><h4>${esc(e.card[0])}</h4>${e.card[1].map(([n, m]) => `<div><b>${esc(n)}</b><small>${esc(m)}</small></div>`).join('')}</div>`; }
-function chatStill(){ chatRun++; chatChrome(); const e = CHAT[lang].ex[1]; chatLog.innerHTML = ''; chatIn.textContent = CHAT[lang].ph; chatIn.className = '';
+function chatStill(){ chatRun++; chatChrome(); const e = CHAT[lang].ex[0]; chatLog.innerHTML = ''; chatIn.textContent = CHAT[lang].ph; chatIn.className = '';
   bubble(esc(e.q), 'cu'); bubble(answer(e), 'ca-w'); bubble(cardHtml(e), 'cc-w'); }
 async function chatPlay(){
   const run = ++chatRun; chatChrome(); let k = 0;

@@ -81,7 +81,7 @@ h1 span:last-child{color:var(--mint)}
 .cap h2{font:900 min(8.35vw,118px)/.9 var(--f);letter-spacing:-.02em;margin-bottom:22px}
 .cap h2 i{font-style:normal;color:var(--mint)}
 .cap p{color:#aab6b3;max-width:24em;font-size:clamp(17px,1.4vw,21px)}
-.main{justify-self:center;height:min(100%,780px,70vw);z-index:3;will-change:transform}
+.demo-phone{justify-self:center;height:min(100%,780px,70vw);z-index:3;will-change:transform}
 .layer{position:absolute;inset:0;will-change:transform,opacity}
 .dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
 .tap{position:absolute;width:15%;aspect-ratio:1;border-radius:50%;border:2px solid var(--mint);background:rgba(79,227,193,.3);opacity:0;pointer-events:none;z-index:4}
@@ -235,7 +235,7 @@ html.rm .static{display:block}
   .cap{text-align:center}
   .cap h2{font-size:min(16.5vw,102px);margin-bottom:10px}
   .cap p{font-size:15px;margin:0 auto;max-width:22em}
-  .main{height:min(100%,600px,155vw);align-self:center}
+  .demo-phone{height:min(100%,600px,155vw);align-self:center}
   .feat,.demo,#coach .grid,.srow,.xgrid,.plans{grid-template-columns:minmax(0,1fr)}
   .fanrow{height:118vw}
   .fanrow .ph{width:44vw;--sp:62%}
@@ -256,7 +256,7 @@ html.rm .static{display:block}
 @media(min-width:821px){#fanrow .ph{width:clamp(170px,19vw,270px)}}
 /* Kinetic field behind the product */
 #field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.main,.back{translate:var(--dx,0) var(--dy,0);transition:translate .65s cubic-bezier(.17,.8,.2,1)}
+.demo-phone,.back{translate:var(--dx,0) var(--dy,0);transition:translate .65s cubic-bezier(.17,.8,.2,1)}
 .back{translate:calc(-.65 * var(--dx,0px)) calc(-.65 * var(--dy,0px))}
 .ph{outline:1px solid #acddd83d;outline-offset:1px}
 @media(prefers-reduced-motion:no-preference){
@@ -419,6 +419,7 @@ html.rm .static{display:block}
 </header>
 
 <main id="top">
+  <span id="main"></span><!-- old links to #main open at the start of the page (WEB-01) -->
   <section id="film">
     <div class="stage"><canvas aria-hidden="true" id="field"></canvas>
       <div class="hero" id="hero">
@@ -431,7 +432,7 @@ html.rm .static{display:block}
       </div>
       <div class="cols">
         <div class="caps" id="caps"></div>
-        <div class="ph main" id="main" aria-hidden="true"><div class="scr" id="scr"></div></div>
+        <div class="ph demo-phone" id="demoPhone" aria-hidden="true"><div class="scr" id="scr"></div></div>
       </div>
       <div class="dots" id="dots" aria-hidden="true"></div>
       <button class="cue" id="cue" type="button" aria-label="לגלול למטה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></button>
@@ -449,6 +450,26 @@ html.rm .static{display:block}
         <div class="ph"><div class="scr"><img data-shot="workout" alt="" width="500" height="900" loading="lazy"></div></div>
         <div class="ph"><div class="scr"><img data-shot="today" alt="" width="500" height="900" loading="lazy"></div></div>
       </div>
+    </div>
+  </section>
+
+  <section class="band" id="coach" data-sweep>
+    <div class="wrap">
+      <h2 data-t="coachH">מתאמן שנשאר הוא הכנסה שנשארת.</h2>
+      <p class="lede" data-t="coachP">מנוי שמתרחק לא תמיד אומר את זה. Thorvo מראה מי לא פתח את האפליקציה 14 יום, כדי שתפנו אליו בזמן.</p>
+      <div class="roles">
+        <div><h3 data-t="mgrH">למנהל המכון</h3><ul class="tools" id="mgr"></ul></div>
+        <div><h3 data-t="crH">למאמן</h3><ul class="tools" id="tools"></ul></div>
+      </div>
+      <figure class="shot rv" style="margin-inline:0"><div class="kpi" aria-label="" role="img" data-kpi>
+<div class="kring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#0e7a5a" stroke-width="12" stroke-dasharray="197.92 263.89" transform="rotate(-90 50 50)"/></svg><div><b>75%</b><small data-t="k0">התאמנו השבוע</small></div></div>
+<div class="kcell"><b class="g">3</b><strong data-t="k1">התאמנו השבוע</strong><span data-t="k1s">מתוך 4 רשומים · 1 יותר מהשבוע שעבר</span></div>
+<div class="kcell"><b class="w">1</b><strong data-t="k2">בסכנת נטישה</strong><span data-t="k2s">לא פתח את האפליקציה 14 יום</span></div>
+<div class="kcell"><b class="g">0</b><strong data-t="k3">חזרו לפעילות</strong><span data-t="k3s">חזרו ב־30 הימים האחרונים</span></div>
+</div><figcaption data-t="shotC">נתוני הדגמה. המספרים מגיעים מהשימוש באפליקציה, לא מכניסות למכון.</figcaption></figure>
+      <p class="lede" data-t="act">דוגמה: מתאמן לא פתח את האפליקציה 14 יום. הוא עולה לראש הרשימה של המאמן, והמאמן מתקשר אליו.</p>
+      <h2 id="plansH" data-t="plansH">שני מסלולים, פלטפורמה אחת.</h2>
+      <div class="plans" id="plans"></div>
     </div>
   </section>
 
@@ -486,29 +507,10 @@ html.rm .static{display:block}
     </div>
   </section>
 
-  <section class="band" id="coach" data-sweep>
-    <div class="wrap">
-      <h2 data-t="coachH">מתאמן שנשאר הוא הכנסה שנשארת.</h2>
-      <p class="lede" data-t="coachP">רוב המנויים לא עוזבים ביום אחד. הם מפסיקים להגיע, ואף אחד לא שם לב בזמן. Thorvo מראה לכם את זה מוקדם.</p>
-      <div class="roles">
-        <div><h3 data-t="mgrH">למנהל המכון</h3><ul class="tools" id="mgr"></ul></div>
-        <div><h3 data-t="crH">למאמן</h3><ul class="tools" id="tools"></ul></div>
-      </div>
-      <figure class="shot rv" style="margin-inline:0"><div class="kpi" aria-label="" role="img" data-kpi>
-<div class="kring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#0e7a5a" stroke-width="12"/></svg><div><b>75%</b><small data-t="k0">התאמנו השבוע</small></div></div>
-<div class="kcell"><b class="g">3</b><strong data-t="k1">התאמנו השבוע</strong><span data-t="k1s">מתוך 4 רשומים · 1 יותר מהשבוע שעבר</span></div>
-<div class="kcell"><b class="w">1</b><strong data-t="k2">בסכנת נטישה</strong><span data-t="k2s">שבועיים ויותר בלי לפתוח את האפליקציה</span></div>
-<div class="kcell"><b class="g">0</b><strong data-t="k3">חזרו לפעילות</strong><span data-t="k3s">חזרו ב־30 הימים האחרונים</span></div>
-</div><figcaption data-t="shotC">מסך הניהול: מי התאמן השבוע, מי בסכנת נטישה ומי חזר.</figcaption></figure>
-      <h2 id="plansH" data-t="plansH">שני מסלולים, פלטפורמה אחת.</h2>
-      <div class="plans" id="plans"></div>
-    </div>
-  </section>
-
   <section class="band" id="end">
     <div class="wrap">
       <h2 data-t="endH">רוצים את זה במכון שלכם?</h2>
-      <p class="lede" data-t="endP">שלחו הודעה, ונקבע שיחה קצרה.</p>
+      <p class="lede" data-t="endP">שלחו הודעה, ונקבע הדגמה קצרה: האפליקציה של המתאמן, המסך של המאמן ולוח הניהול.</p>
       <div class="stores" data-wa></div>
     </div>
     <div class="big" data-brand>Thorvo</div>
@@ -516,7 +518,7 @@ html.rm .static{display:block}
 </main>
 <footer>
   <span>© 2026 <span data-brand>Thorvo</span></span>
-  <span data-t="real">כל המסכים באתר צולמו מהאפליקציה.</span>
+  <span data-t="real">מסכי הטלפון בדף צולמו מהאפליקציה.</span>
   <nav class="legal" id="legal"></nav>
 </footer>
 
@@ -536,16 +538,16 @@ const T = {
     h1a:'אימון.', h1b:'תזונה.', h1c:'מאמן.', sub:'אפליקציה עם שם המכון שלכם בפנים: תוכניות אימון ותזונה למתאמנים.',
     soon:'בקרוב ב', assist:'העוזר', empty:'בחרו משפט.', undo:'ביטול', undone:'ביטלתי את השינוי.', lang:'English',
     smH:'הפרטים הקטנים.', smP:'דברים קטנים שחוסכים זמן בכל אימון ובכל ארוחה.',
-    sm:[['spoons','בכפות, בלי משקל','הכמות בתפריט מתורגמת לכפות ולכוסות מדידה, כך שלא צריך לשקול כל דבר.'],['soon','סריקה, צילום ורשימת קניות','סורקים ברקוד והמוצר עולה. מצלמים ארוחה ומקבלים קלוריות, חלבון ושומן. רשימת הקניות נבנית מהתפריט.']],
-    k0:'התאמנו השבוע', k1:'התאמנו השבוע', k1s:'מתוך 4 רשומים · 1 יותר מהשבוע שעבר', k2:'בסכנת נטישה', k2s:'שבועיים ויותר בלי לפתוח את האפליקציה', k3:'חזרו לפעילות', k3s:'חזרו ב־30 הימים האחרונים',
-    shotC:'מסך הניהול: מי התאמן השבוע, מי בסכנת נטישה ומי חזר. (נתוני הדגמה)', plansH:'שני מסלולים, פלטפורמה אחת.',
-    plans:[['מאמן אישי באפליקציה','במקום PDF, אקסל או הודעות בוואטסאפ: התוכנית והתפריט של המאמן במקום אחד, מסודר ונוח, מחובר לצעדים ולשינה מהטלפון.'],['עוזר שעובד לבד','העוזר משנה את התפריט ואת התרגילים מתוך המאגר, בלי עבודת מאמן. הכול נרשם אצלכם, ומי שבסכנת נטישה עדיין מופיע אצל המאמן.','פרימיום']],
+    sm:[['spoons','בכפות, בלי משקל','הכמות בתפריט מתורגמת לכפות ולכוסות מדידה, כך שלא צריך לשקול כל דבר.'],['soon','סריקה, צילום ורשימת קניות','עוד לא באפליקציה: סריקת ברקוד, הערכת קלוריות מתמונה של ארוחה ורשימת קניות מהתפריט.']],
+    k0:'התאמנו השבוע', k1:'התאמנו השבוע', k1s:'מתוך 4 רשומים · 1 יותר מהשבוע שעבר', k2:'בסכנת נטישה', k2s:'לא פתח את האפליקציה 14 יום', k3:'חזרו לפעילות', k3s:'חזרו ב־30 הימים האחרונים',
+    shotC:'נתוני הדגמה. המספרים מגיעים מהשימוש באפליקציה, לא מכניסות למכון.', act:'דוגמה: מתאמן לא פתח את האפליקציה 14 יום. הוא עולה לראש הרשימה של המאמן, והמאמן מתקשר אליו.', plansH:'שני מסלולים, פלטפורמה אחת.',
+    plans:[['מאמן אישי באפליקציה','במקום PDF, אקסל או הודעות בוואטסאפ: התוכנית והתפריט של המאמן במקום אחד, מסודר ונוח, יחד עם הצעדים והשינה שהמתאמן רושם.'],['עוזר שעובד לבד','העוזר משנה את התפריט ואת התרגילים מתוך המאגר, בלי עבודת מאמן. הכול נרשם אצלכם, ומי שבסכנת נטישה עדיין מופיע אצל המאמן.','פרימיום']],
     soonB:'בקרוב',
     fanH:'מה המתאמנים שלכם מקבלים.', fanP:'מסך הבית מראה מה מחכה היום. האימון אומר מה לעשות עכשיו. התזונה סופרת בשבילם.',
-    coachH:'מתאמן שנשאר הוא הכנסה שנשארת.', coachP:'רוב המנויים לא עוזבים ביום אחד. הם מפסיקים להגיע, ואף אחד לא שם לב בזמן. Thorvo מראה לכם את זה מוקדם.', mgrH:'למנהל המכון', crH:'למאמן', mgr:['מי בסכנת נטישה: שבועיים בלי לפתוח את האפליקציה','קישור הצטרפות למאמנים ולמתאמנים, שנשלח בוואטסאפ','שעות העומס במכון, לפי אימונים אמיתיים'],
+    coachH:'מתאמן שנשאר הוא הכנסה שנשארת.', coachP:'מנוי שמתרחק לא תמיד אומר את זה. Thorvo מראה מי לא פתח את האפליקציה 14 יום, כדי שתפנו אליו בזמן.', mgrH:'למנהל המכון', crH:'למאמן', mgr:['מי לא פתח את האפליקציה 14 יום','קישור הצטרפות למאמנים ולמתאמנים, שנשלח בוואטסאפ','שעות העומס, לפי אימונים שנרשמו באפליקציה'],
     tools:['מי צריך אותי היום, ברשימה אחת','בונים תוכנית ותפריט, והם מחליפים את מה שהיה למתאמן','מעקב שבועי: אימונים, תזונה ומגמת משקל','הודעה אישית במסך הבית של המתאמן'],
-    endH:'רוצים את זה במכון שלכם?', endP:'שלחו הודעה, ונקבע שיחה קצרה.', real:'כל המסכים באתר צולמו מהאפליקציה.',
-    cta:'דברו איתנו בוואטסאפ', ctaS:'למכוני כושר', ctaSub:'היי, אשמח לשמוע על Thorvo למכון שלי.',
+    endH:'רוצים את זה במכון שלכם?', endP:'שלחו הודעה, ונקבע הדגמה קצרה: האפליקציה של המתאמן, המסך של המאמן ולוח הניהול.', real:'מסכי הטלפון בדף צולמו מהאפליקציה.',
+    cta:'דברו איתנו בוואטסאפ', ctaS:'למכוני כושר', ctaSub:'היי, אשמח להדגמה של Thorvo למכון שלי: האפליקציה של המתאמן, המסך של המאמן ולוח הניהול.',
     legal:[['privacy','פרטיות'],['terms','תנאי שימוש'],['accessibility','נגישות']], contact:'צרו קשר',
     ch:[['היום','בבוקר רואים הכול: התוכנית של השבוע, האימון הבא והתזונה של היום.'],['תוכנית','שבוע אחרי שבוע, עם התקדמות. רואים מה כבר עשיתם ומה הבא.'],['סט','מסמנים סט בנגיעה. המשקל והחזרות של הסט הבא כבר מוכנים.'],['אוכל','מסמנים מה אכלתם, והקלוריות והחלבון מתעדכנים מיד.'],['התקדמות','משקל, היקפים ותמונות במקום אחד, עם המגמה של כל שבוע.']],
   },
@@ -554,16 +556,16 @@ const T = {
     h1a:'Train.', h1b:'Eat.', h1c:'Coached.', sub:'An app with your gym\u2019s name inside: workout and meal plans for your members.',
     soon:'Coming soon on', assist:'Assistant', empty:'Pick a sentence.', undo:'Undo', undone:'Change undone.', lang:'עברית',
     smH:'The small things.', smP:'Little things that save time at every workout and every meal.',
-    sm:[['spoons','In spoons, not grams','Amounts in your meal plan turn into tablespoons and measuring cups, so you don\u2019t have to weigh everything.'],['soon','Scan, snap and shop','Scan a barcode and the product comes up. Photograph a meal for its calories, protein and fat. The shopping list builds from the meal plan.']],
-    k0:'Trained', k1:'Trained this week', k1s:'Of 4 registered · 1 more than last week', k2:'At risk', k2s:'Two weeks or more without opening the app', k3:'Back to training', k3s:'Came back in the last 30 days',
-    shotC:'The admin: who trained this week, who is at risk and who came back. (Demo data)', plansH:'Two tracks, one platform.',
-    plans:[['A personal coach in the app','Instead of a PDF, a spreadsheet or WhatsApp messages: the coach\u2019s plan and menu in one tidy place, linked to steps and sleep from the phone.'],['An assistant that works alone','The assistant changes the menu and the exercises from the library, with no coach time. Everything is logged with you, and members at risk still show up for the coach.','Premium']],
+    sm:[['spoons','In spoons, not grams','Amounts in your meal plan turn into tablespoons and measuring cups, so you don\u2019t have to weigh everything.'],['soon','Scan, snap and shop','Not in the app yet: barcode scanning, a calorie estimate from a meal photo and a shopping list from the meal plan.']],
+    k0:'Trained', k1:'Trained this week', k1s:'Of 4 registered · 1 more than last week', k2:'At risk', k2s:'Has not opened the app for 14 days', k3:'Back to training', k3s:'Came back in the last 30 days',
+    shotC:'Demo data. The numbers come from use of the app, not from gym check-ins.', act:'Example: a member has not opened the app for 14 days. They move to the top of the coach\u2019s list, and the coach gives them a call.', plansH:'Two tracks, one platform.',
+    plans:[['A personal coach in the app','Instead of a PDF, a spreadsheet or WhatsApp messages: the coach\u2019s plan and menu in one tidy place, next to the steps and sleep the member logs.'],['An assistant that works alone','The assistant changes the menu and the exercises from the library, with no coach time. Everything is logged with you, and members at risk still show up for the coach.','Premium']],
     soonB:'Soon',
     fanH:'What your members get.', fanP:'Home shows what is waiting today. The workout tells them what to do now. Nutrition does the counting.',
-    coachH:'A member who stays is revenue that stays.', coachP:'Most members don\u2019t quit in a day. They stop showing up, and nobody notices in time. Thorvo shows you early.', mgrH:'For the gym manager', crH:'For the coach', mgr:['Who is at risk of leaving: two weeks without opening the app','Join links for coaches and members, sent on WhatsApp','Peak hours at the gym, from real workouts'],
+    coachH:'A member who stays is revenue that stays.', coachP:'A member who drifts away doesn\u2019t always say so. Thorvo shows who has not opened the app for 14 days, so you can reach out in time.', mgrH:'For the gym manager', crH:'For the coach', mgr:['Who has not opened the app for 14 days','Join links for coaches and members, sent on WhatsApp','Peak hours, from workouts logged in the app'],
     tools:['Who needs me today, in one list','Build a plan and a menu that replace what the member had','A weekly check: workouts, food and weight trend','A personal message on the member\u2019s home screen'],
-    endH:'Want this at your gym?', endP:'Send a message and we\u2019ll set up a short call.', real:'Every screen on this page is from the app.',
-    cta:'Talk to us on WhatsApp', ctaS:'For gyms', ctaSub:'Hi, I\u2019d like to hear about Thorvo for my gym.',
+    endH:'Want this at your gym?', endP:'Send a message and we\u2019ll set up a short demo: the member app, the coach\u2019s screen and the admin dashboard.', real:'The phone screens on this page are from the app.',
+    cta:'Talk to us on WhatsApp', ctaS:'For gyms', ctaSub:'Hi, I\u2019d like a demo of Thorvo for my gym: the member app, the coach\u2019s screen and the admin dashboard.',
     legal:[['privacy','Privacy'],['terms','Terms'],['accessibility','Accessibility']], contact:'Contact',
     ch:[['Today','In the morning you see it all: this week\u2019s plan, the next workout and today\u2019s food.'],['Plan','Week after week, with progress. See what you have done and what comes next.'],['Set','Tick a set with one tap. The weight and reps for the next set are ready.'],['Food','Tick off what you ate, and calories and protein update at once.'],['Progress','Weight, measurements and photos in one place, with each week\u2019s trend.']],
   }
@@ -643,7 +645,7 @@ function render() {
 
 
 // The main phone's hero pose: tilted at the bottom corner. Its story pose: its own place in the grid.
-const main = $('#main'), film = $('#film'), hero = $('#hero'), h1 = $('#h1'), sub = $('#sub'), back = $('#back');
+const main = $('#demoPhone'), film = $('#film'), hero = $('#hero'), h1 = $('#h1'), sub = $('#sub'), back = $('#back');
 let pose = {x:0,y:0,s:1,r:0};
 function measure() {
   main.style.transform = 'none';
@@ -762,7 +764,7 @@ function draw(now) {
 function drawFan() {
   const r = $('#fanrow').getBoundingClientRect();
   if (rm.matches || r.top < innerHeight * .87) $('#fanrow').classList.add('open');
-  const lite = $('#fan').getBoundingClientRect(), end = $('#small').getBoundingClientRect();
+  const lite = $('#fan').getBoundingClientRect(), end = $('#fan').nextElementSibling.getBoundingClientRect();
   $('#hdr').classList.toggle('lite', lite.top < 40 && end.top > 40);
   $('#hdr').classList.toggle('solid', lite.top < 40 || (rm.matches && scrollY > 10));
 }
