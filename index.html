@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Thorvo: אימון. תזונה. מאמן. | אפליקציה למכוני כושר</title>
+<title>Thorvo | אפליקציה למכוני כושר</title>
 <meta name="description" content="Thorvo: אפליקציה למכון הכושר - תוכנית אימונים, תפריט ומעקב התקדמות למתאמנים, ולוח ניהול שמראה מי בסכנת נטישה. Training, nutrition and a coach in one app for gyms.">
 <link rel="canonical" href="https://danielsharon1.github.io/thorvo/">
 <link rel="alternate" hreflang="he" href="https://danielsharon1.github.io/thorvo/">
 <link rel="alternate" hreflang="en" href="https://danielsharon1.github.io/thorvo/?lang=en">
 <link rel="alternate" hreflang="x-default" href="https://danielsharon1.github.io/thorvo/">
-<meta property="og:title" content="Thorvo: אימון. תזונה. מאמן.">
+<meta property="og:title" content="Thorvo | אפליקציה למכוני כושר">
 <meta property="og:description" content="אפליקציה למכון הכושר: תוכנית, תפריט ומעקב למתאמנים, ולוח ניהול למנהל.">
 <meta property="og:locale" content="he_IL">
 <meta property="og:locale:alternate" content="en_US">
@@ -22,7 +22,7 @@
 <meta property="og:image" content="https://danielsharon1.github.io/thorvo/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Thorvo: אימון. תזונה. מאמן.">
+<meta property="og:image:alt" content="Thorvo | אפליקציה למכוני כושר">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://danielsharon1.github.io/thorvo/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,13 +38,19 @@ button{font:inherit;color:inherit}
 header{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(16px,5vw,72px);pointer-events:none}
 header>*{pointer-events:auto}
 .mark{font:800 26px/1 var(--f);font-weight:900;color:var(--ink);text-decoration:none;transition:color .3s}
-.lang{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid #1d2e57;background:rgba(7,14,34,.6);backdrop-filter:blur(8px);cursor:pointer;font-size:15px;font-weight:400}
-.lang:hover{border-color:var(--mint)}
+/* One language button in every Thorvo product (spec: coach-daniel packages/core/src/i18n/language-switch.ts). Always EN | עב, left to right; the page's language is the bold one. */
+.lang{height:44px;padding:0 12px;gap:6px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border-radius:999px;border:1px solid #2c3f70;background:#0f1b3b;color:#b4c1e2;cursor:pointer;font-family:var(--f);font-size:14px;line-height:1;font-weight:400}
+:root[lang=en] .lang [data-l=en],:root[lang=he] .lang [data-l=he]{font-weight:700;color:#f3f6ff}
+.lang:hover{border-color:#8ab8ff}
+.lang:focus-visible{outline:2px solid #8ab8ff;outline-offset:2px}
 header{transition:background .3s}
 header.solid{background:rgb(7,14,34);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 header.solid.lite{background:rgb(242,245,253)}
 header.lite .mark{color:var(--blk)}
-header.lite .lang{background:rgba(242,245,253,.7);border-color:#c2cfeb;color:var(--blk)}
+header.lite .lang{background:#fff;border-color:#cdd8f0;color:#43507a}
+:root[lang=en] header.lite .lang [data-l=en],:root[lang=he] header.lite .lang [data-l=he]{color:#0a1533}
+header.lite .lang:hover{border-color:#1b4fd8}
+header.lite .lang:focus-visible{outline-color:#1b4fd8}
 
 .stores{display:flex;flex-wrap:wrap;gap:10px}
 .st{display:flex;flex-direction:column;justify-content:center;min-height:54px;padding:6px 20px;border-radius:14px;background:var(--card);line-height:1.15;cursor:default}
@@ -411,7 +417,7 @@ html.rm .static{display:block}
 <div class="ph-warn" id="phWarn" hidden></div>
 <header id="hdr">
   <a class="mark" href="#top" style="display:inline-flex;align-items:center;gap:10px"><svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="tG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6994f7"/><stop offset="1" stop-color="#1b4fd8"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#tG)"/><g transform="translate(50 50) skewX(-14) translate(-50 -50)" fill="#fff"><rect x="20" y="20" width="60" height="12"/><rect x="40" y="20" width="13" height="62"/><rect x="57" y="36" width="5" height="46"/></g></svg><span data-brand>Thorvo</span></a>
-  <button class="lang" id="lang" type="button" lang="en">English</button>
+  <button class="lang" id="lang" type="button" dir="ltr" lang="he" aria-label="החלפת שפה לאנגלית"><span lang="en" data-l="en">EN</span><span aria-hidden="true">|</span><span lang="he" data-l="he">עב</span></button>
 </header>
 
 <main id="top">
@@ -519,6 +525,7 @@ html.rm .static{display:block}
 </footer>
 
 <script>
+if (location.hash === '#main') history.replaceState(null, '', location.pathname + location.search);   // old links; the address stays clean
 {
 const BRAND = 'Thorvo';
 const LEGAL = 'https://thorvo.expo.app/legal/';
@@ -532,7 +539,7 @@ const T = {
   he: {
     barH:'מה שמים על המוט?', barP:'בחרו משקל כולל בק״ג ותראו איך לחלק אותו בין הצדדים. המוט עצמו שוקל 20 ק״ג.',
     h1a:'אימון.', h1b:'תזונה.', h1c:'מאמן.', sub:'אפליקציה עם שם המכון שלכם בפנים: תוכניות אימון ותזונה למתאמנים.',
-    soon:'בקרוב ב', assist:'העוזר', empty:'בחרו משפט.', undo:'ביטול', undone:'ביטלתי את השינוי.', lang:'English',
+    soon:'בקרוב ב', assist:'העוזר', empty:'בחרו משפט.', undo:'ביטול', undone:'ביטלתי את השינוי.',
     smH:'הפרטים הקטנים.', smP:'דברים קטנים שחוסכים זמן בכל אימון ובכל ארוחה.',
     sm:[['spoons','בכפות, בלי משקל','הכמות בתפריט מתורגמת לכפות ולכוסות מדידה, כך שלא צריך לשקול כל דבר.'],['graphs','משקל והיקפים בגרף','כל שקילה ומדידה נכנסת לגרף, כך שרואים את המגמה ולא רק את המספר של היום.']],
     k0:'התאמנו השבוע', k1:'התאמנו השבוע', k1s:'מתוך 4 רשומים · 1 יותר מהשבוע שעבר', k2:'בסכנת נטישה', k2s:'לא פתח את האפליקציה 14 יום', k3:'חזרו לפעילות', k3s:'חזרו ב־30 הימים האחרונים',
@@ -549,7 +556,7 @@ const T = {
   en: {
     barH:'What goes on the bar?', barP:'Pick a total weight in kg to see the plates on each side. The bar weighs 20 kg.',
     h1a:'Train.', h1b:'Eat.', h1c:'Coached.', sub:'An app with your gym\u2019s name inside: workout and meal plans for your members.',
-    soon:'Coming soon on', assist:'Assistant', empty:'Pick a sentence.', undo:'Undo', undone:'Change undone.', lang:'עברית',
+    soon:'Coming soon on', assist:'Assistant', empty:'Pick a sentence.', undo:'Undo', undone:'Change undone.',
     smH:'The small things.', smP:'Little things that save time at every workout and every meal.',
     sm:[['spoons','In spoons, not grams','Amounts in your meal plan turn into tablespoons and measuring cups, so you don\u2019t have to weigh everything.'],['graphs','Weight and size, graphed','Every weigh-in and measurement joins a graph, so you see the trend.']],
     k0:'Trained', k1:'Trained this week', k1s:'Of 4 registered · 1 more than last week', k2:'At risk', k2s:'Has not opened the app for 14 days', k3:'Back to training', k3s:'Came back in the last 30 days',
@@ -607,7 +614,7 @@ let caps = [];
 
 function render() {
   const t = T[lang];
-  document.title = lang === 'he' ? 'Thorvo | אפליקציה למכוני כושר' : 'Thorvo | An app for gyms';
+  document.title = lang === 'he' ? 'Thorvo | אפליקציה למכוני כושר' : 'Thorvo | App for gyms';
   root.lang = lang; root.dir = lang === 'he' ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-t]').forEach(el=>{ if (t[el.dataset.t]) el.textContent = t[el.dataset.t]; });
   const wa = `<a class="st cta" href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(t.ctaSub)}" target="_blank" rel="noopener"><small>${esc(t.ctaS)}</small><b class="wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>${esc(t.cta)}</b></a>`;
@@ -625,7 +632,7 @@ function render() {
   $('#tools').innerHTML = t.tools.map(li).join('');
   $('#mgr').innerHTML = t.mgr.map(li).join('');
   $('#cue').setAttribute('aria-label', lang === 'he' ? 'לגלול למטה' : 'Scroll down');
-  $('#lang').textContent = t.lang; $('#lang').lang = lang === 'he' ? 'en' : 'he';
+  $('#lang').lang = lang; $('#lang').setAttribute('aria-label', lang === 'he' ? 'החלפת שפה לאנגלית' : 'Switch the language to Hebrew');
   buildPhone();
   document.querySelectorAll('[data-brand]').forEach(el=>el.textContent = BRAND);
   caps = [...document.querySelectorAll('#caps .cap')];
