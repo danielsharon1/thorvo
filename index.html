@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thorvo | מכונים</title>
+<title>Thorvo | אפליקציה למכוני כושר</title>
 <link rel="canonical" href="https://thorvo.expo.app/gyms">
-<meta property="og:title" content="Thorvo | מכונים">
+<meta property="og:title" content="Thorvo | אפליקציה למכוני כושר">
 <meta property="og:url" content="https://thorvo.expo.app/gyms">
 <meta property="og:image" content="https://thorvo.expo.app/gyms/og.jpg">
 <!-- This page moved to https://thorvo.expo.app/gyms (2026-12-26). The language goes with the visitor: from the link, or the one kept here. -->
@@ -13,9 +13,10 @@
 (function () {
   var q = new URLSearchParams(location.search), kept = null;
   try { kept = localStorage.getItem('thorvo-lang'); } catch (e) {}
-  if (!q.has('lang') && kept === 'en') q.set('lang', 'en');
+  var en = q.get('lang') === 'en' || (!q.has('lang') && kept === 'en');
+  if (en) q.delete('lang');   // English has an address of its own
   var s = q.toString();
-  location.replace('https://thorvo.expo.app/gyms' + (s ? '?' + s : '') + (location.hash === '#main' ? '' : location.hash));
+  location.replace('https://thorvo.expo.app' + (en ? '/en' : '') + '/gyms' + (s ? '?' + s : '') + (location.hash === '#main' ? '' : location.hash));
 })();
 </script>
 <noscript><meta http-equiv="refresh" content="0; url=https://thorvo.expo.app/gyms"></noscript>
