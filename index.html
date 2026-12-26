@@ -340,6 +340,7 @@ html.rm .static{display:block}
 .sp{box-sizing:border-box;padding:0 20px}
 .sptrack{display:flex;transition:transform .6s cubic-bezier(.4,0,.2,1)}
 .sp{flex:0 0 100%;display:flex;flex-direction:column;gap:4px}
+.spsrc{display:block;text-align:center;color:var(--mute);font-size:12px;margin-top:8px}
 .spdots{display:flex;gap:6px;justify-content:center;margin-top:12px}
 .spdots{gap:0!important;align-items:center}
 .spdots button{width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
@@ -494,8 +495,8 @@ html.rm .static{display:block}
         <div><h3 data-t="crH">למאמן</h3><ul class="tools" id="tools"></ul></div>
       </div>
       <figure class="shot rv" style="margin-inline:0"><div class="kpi" aria-label="" role="img" data-kpi>
-<div class="kring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#0e7a5a" stroke-width="12"/></svg><div><b>100%</b><small data-t="k0">התאמנו השבוע</small></div></div>
-<div class="kcell"><b class="g">4</b><strong data-t="k1">התאמנו השבוע</strong><span data-t="k1s">מתוך 4 רשומים · 1 יותר מהשבוע שעבר</span></div>
+<div class="kring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#0e7a5a" stroke-width="12"/></svg><div><b>75%</b><small data-t="k0">התאמנו השבוע</small></div></div>
+<div class="kcell"><b class="g">3</b><strong data-t="k1">התאמנו השבוע</strong><span data-t="k1s">מתוך 4 רשומים · 1 יותר מהשבוע שעבר</span></div>
 <div class="kcell"><b class="w">1</b><strong data-t="k2">בסכנת נטישה</strong><span data-t="k2s">שבועיים ויותר בלי לפתוח את האפליקציה</span></div>
 <div class="kcell"><b class="g">0</b><strong data-t="k3">חזרו לפעילות</strong><span data-t="k3s">חזרו ב־30 הימים האחרונים</span></div>
 </div><figcaption data-t="shotC">מסך הניהול: מי התאמן השבוע, מי בסכנת נטישה ומי חזר.</figcaption></figure>
@@ -848,10 +849,10 @@ addEventListener('resize',()=>fitPlates());
 
 // The household-measures card, drawn as the app draws it, in the page's language (2026-12-25).
 function spoonsCard(){const he=lang==='he';
-  const X=he?[['שיבולת שועל','30 ג׳','כ־1/2 כוס','כוס: 240 מ״ל'],['אורז מבושל','150 ג׳','כ־1 כוס','כוס: 240 מ״ל'],['חמאת בוטנים','16 ג׳','כ־1 כף','כף: 15 מ״ל'],['שמן זית','10 ג׳','כ־2 כפיות','כפית: 5 מ״ל'],['גרנולה','60 ג׳','כ־1/2 כוס','כוס: 240 מ״ל']]
-              :[['Oats','30 g','≈ ½ cup','Cup: 240 ml'],['Cooked rice','150 g','≈ 1 cup','Cup: 240 ml'],['Peanut butter','16 g','≈ 1 tablespoon','Tablespoon: 15 ml'],['Olive oil','10 g','≈ 2 teaspoons','Teaspoon: 5 ml'],['Granola','60 g','≈ ½ cup','Cup: 240 ml']];
+  const X=he?[['שיבולת שועל','30 ג׳','כ־⅓ כוס','כוס: 240 מ״ל'],['אורז מבושל','150 ג׳','כ־1 כוס','כוס: 240 מ״ל'],['חמאת בוטנים','16 ג׳','כ־1 כף','כף: 15 מ״ל'],['שמן זית','9 ג׳','כ־2 כפיות','כפית: 5 מ״ל'],['טחינה גולמית','30 ג׳','כ־2 כפות','כף: 15 מ״ל']]
+              :[['Oats','30 g','≈ ⅓ cup','Cup: 240 ml'],['Cooked rice','150 g','≈ 1 cup','Cup: 240 ml'],['Peanut butter','16 g','≈ 1 tablespoon','Tablespoon: 15 ml'],['Olive oil','9 g','≈ 2 teaspoons','Teaspoon: 5 ml'],['Raw tahini','30 g','≈ 2 tablespoons','Tablespoon: 15 ml']];
   const slides=X.map((x,i)=>`<div class="sp" aria-hidden="${i?'true':'false'}"><strong>${x[0]}</strong><span>${he?'לכמות בתוכנית: ':'For the planned amount: '}${x[1]}</span><b>${he?x[2].replace('1/2','½'):x[2]}</b><span>${x[3]}</span></div>`).join('');
-  return `<div class="spoons" dir="${he?'rtl':'ltr'}"><div class="sptrack">${slides}</div><div class="spdots">${X.map((_,i)=>`<button class="spdot" aria-label="${i+1}"${i?'':' aria-current="true"'}></button>`).join('')}<button class="sppause" aria-pressed="false" aria-label="${he?'עצירה':'Pause'}"><svg viewBox="0 0 14 14"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg></button></div></div>`;}
+  return `<div class="spoons" dir="${he?'rtl':'ltr'}"><div class="sptrack">${slides}</div><div class="spdots">${X.map((_,i)=>`<button class="spdot" aria-label="${i+1}"${i?'':' aria-current="true"'}></button>`).join('')}<button class="sppause" aria-pressed="false" aria-label="${he?'עצירה':'Pause'}"><svg viewBox="0 0 14 14"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg></button></div><small class="spsrc">${he?'לפי USDA FoodData Central, כף וכוס מדידה שטוחות':'Source: USDA FoodData Central, level measures'}</small></div>`;}
 // Rotates the measures card every 3.2 s; swipe or tap a dot to move it; stops under reduced motion.
 function spoonsRun(){const box=document.querySelector('.spoons'); if(!box) return; const tr=box.querySelector('.sptrack'), dots=[...box.querySelectorAll('.spdots .spdot')], n=dots.length; let k=0, held=0, paused=false;
   const pb=box.querySelector('.sppause'), heP=box.dir==='rtl'; if(pb) pb.onclick=()=>{paused=!paused; pb.setAttribute('aria-pressed',paused); pb.setAttribute('aria-label',paused?(heP?'הפעלה':'Play'):(heP?'עצירה':'Pause')); pb.innerHTML=paused?'<svg viewBox="0 0 14 14"><path d="M3 1l9 6-9 6z"/></svg>':'<svg viewBox="0 0 14 14"><rect x="2" y="1" width="3.5" height="12"/><rect x="8.5" y="1" width="3.5" height="12"/></svg>';};
@@ -895,11 +896,11 @@ new IntersectionObserver(es=>{massSeen=es[0].isIntersecting}).observe(rack);
 setInterval(()=>{if(!massSeen||rm.matches||document.hidden||!inTurn(rack)||Date.now()-massHeld<10000)return;
   const bs=[...document.querySelectorAll('.mass button')]; const i=bs.findIndex(b=>Number(b.textContent)===mass); bs[(i+1)%bs.length].click();},3400);
 // The dashboard fills like the real admin when it comes into view: the ring draws, the numbers count up.
-(function(){const k=document.querySelector('[data-kpi]'); if(!k) return; const ring=k.querySelector('.kring circle'); const C=2*Math.PI*42;
+(function(){const k=document.querySelector('[data-kpi]'); if(!k) return; const ring=k.querySelector('.kring circle'); const C=2*Math.PI*42; const share=parseInt(k.querySelector('.kring b').textContent,10)/100;
   ring.style.strokeDasharray=C; ring.setAttribute('transform','rotate(-90 50 50)');
   const nums=[...k.querySelectorAll('.kcell b'), k.querySelector('.kring b')];
   const finals=nums.map(b=>b.textContent);
-  const set=t=>{ring.style.strokeDashoffset=C*(1-t); nums.forEach((b,i)=>{const f=finals[i]; const v=parseInt(f,10); b.textContent=Math.round(v*t)+(f.endsWith('%')?'%':'');});};
+  const set=t=>{ring.style.strokeDashoffset=C*(1-share*t); nums.forEach((b,i)=>{const f=finals[i]; const v=parseInt(f,10); b.textContent=Math.round(v*t)+(f.endsWith('%')?'%':'');});};
   if(rm.matches){set(1);return;} set(0);
   new IntersectionObserver((es,o)=>{if(!es[0].isIntersecting)return; o.disconnect(); const t0=performance.now();
     const step=n=>{const t=Math.min(1,(n-t0)/1400), e=1-Math.pow(1-t,3); set(e); if(t<1) requestAnimationFrame(step);}; requestAnimationFrame(step);},{threshold:.5}).observe(k);})();
