@@ -139,7 +139,6 @@ html.rm .cue{display:none}
 .xcard .pic img{width:100%;height:auto;display:block}
 .xcard h3{font:700 clamp(21px,1.8vw,26px)/1.15 var(--f)}
 .xcard p{color:var(--mute);font-size:17px;margin-top:6px}
-.badge{display:inline-block;font:600 13px/1 var(--f);letter-spacing:.04em;color:#061233;background:var(--mint);border-radius:99px;padding:7px 12px;margin-inline-start:8px;vertical-align:4px}
 .feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px);text-align:start;padding:clamp(48px,7vw,90px) 0 clamp(80px,10vw,130px);border-top:1px solid #ced8ef;margin-top:-1px;position:relative;z-index:2;background:var(--paper)}
 .feat h3{font:700 22px/1.2 var(--f);margin-bottom:8px}
 .feat p{color:#485471;font-size:17px}
@@ -408,7 +407,7 @@ html.rm .static{display:block}
 
 
 /* Buttons and chosen options as in the app: royal blue with white text; the light blue is for words and lines (2026-12-26). */
-.st.cta,.mass button[aria-pressed=true],.badge,.b.me{background:#2a63f0;color:#fff}
+.st.cta,.mass button[aria-pressed=true],.b.me{background:#2a63f0;color:#fff}
 .st.cta small{color:rgba(255,255,255,.88)}
 .st.cta:before{background:#1f5bf2}
 .xcard .pic,.xcard .pcard{background:#0a1430}
@@ -428,7 +427,7 @@ html.rm .static{display:block}
       <div class="hero" id="hero">
         <h1 id="h1"><span data-t="h1a">אימון.</span><span data-t="h1b">תזונה.</span><span data-t="h1c">מאמן.</span></h1>
         <div class="sub" id="sub">
-          <p data-t="sub">אפליקציה עם שם המכון שלכם בפנים: תוכניות אימון ותזונה למתאמנים.</p>
+          <p data-t="sub">תוכניות אימון ותזונה למתאמנים, ולוח ניהול למנהל המכון.</p>
           <div class="stores" data-wa></div>
         </div>
         <div class="ph back" id="back" aria-hidden="true"><div class="scr"><img data-shot="nutrition" alt="" width="500" height="900"></div></div>
@@ -539,35 +538,35 @@ const rm = matchMedia('(prefers-reduced-motion: reduce), (max-height: 539px)');
 const T = {
   he: {
     barH:'מה שמים על המוט?', barP:'בחרו משקל כולל בק״ג ותראו איך לחלק אותו בין הצדדים. המוט עצמו שוקל 20 ק״ג.',
-    h1a:'אימון.', h1b:'תזונה.', h1c:'מאמן.', sub:'אפליקציה עם שם המכון שלכם בפנים: תוכניות אימון ותזונה למתאמנים.',
+    h1a:'אימון.', h1b:'תזונה.', h1c:'מאמן.', sub:'תוכניות אימון ותזונה למתאמנים, ולוח ניהול למנהל המכון.',
     soon:'בקרוב ב', assist:'העוזר', empty:'בחרו משפט.', undo:'ביטול', undone:'ביטלתי את השינוי.',
     smH:'הפרטים הקטנים.', smP:'דברים קטנים שחוסכים זמן בכל אימון ובכל ארוחה.',
     sm:[['spoons','בכפות, בלי משקל','הכמות בתפריט מתורגמת לכפות ולכוסות מדידה, כך שלא צריך לשקול כל דבר.'],['graphs','משקל והיקפים בגרף','כל שקילה ומדידה נכנסת לגרף, כך שרואים את המגמה ולא רק את המספר של היום.']],
     k0:'התאמנו השבוע', k1:'התאמנו השבוע', k1s:'מתוך 4 רשומים · 1 יותר מהשבוע שעבר', k2:'בסכנת נטישה', k2s:'לא פתח את האפליקציה 14 יום', k3:'חזרו לפעילות', k3s:'חזרו ב־30 הימים האחרונים',
-    shotC:'נתוני הדגמה. המספרים מגיעים מהשימוש באפליקציה, לא מכניסות למכון.', act:'דוגמה: מתאמן לא פתח את האפליקציה 14 יום. הוא עולה לראש הרשימה של המאמן, והמאמן מתקשר אליו.', plansH:'שני מסלולים, פלטפורמה אחת.',
-    plans:[['מאמן אישי באפליקציה','במקום PDF, אקסל או הודעות בוואטסאפ: התוכנית והתפריט של המאמן במקום אחד, מסודר ונוח, יחד עם הצעדים והשינה שהמתאמן רושם.'],['עוזר שעובד לבד','העוזר משנה את התפריט ואת התרגילים מתוך המאגר, בלי עבודת מאמן. הכול נרשם אצלכם, ומי שבסכנת נטישה עדיין מופיע אצל המאמן.','פרימיום']],
+    shotC:'נתוני הדגמה. המספרים מגיעים מהשימוש באפליקציה, לא מכניסות למכון.', act:'דוגמה: מתאמן לא פתח את האפליקציה 14 יום. הוא עולה לראש הרשימה של המאמן, והמאמן מתקשר אליו.', plansH:'מאמן ועוזר, באפליקציה אחת.',
+    plans:[['מאמן אישי באפליקציה','במקום PDF, אקסל או הודעות בוואטסאפ: התוכנית והתפריט של המאמן במקום אחד, מסודר ונוח, יחד עם הצעדים והשינה שהמתאמן רושם.'],['עוזר אישי למתאמן','המתאמן כותב לו מה אכל, והעוזר רושם ביומן ועונה על שאלות על אימון ותזונה. כשצריך תוכנית או תפריט אחרים, הוא מפנה למאמן.']],
     fanH:'מה המתאמנים שלכם מקבלים.', fanP:'מסך הבית מראה מה מחכה היום. האימון אומר מה לעשות עכשיו. התזונה סופרת בשבילם.',
     coachH:'מתאמן שנשאר הוא הכנסה שנשארת.', coachP:'מנוי שמתרחק לא תמיד אומר את זה. Thorvo מראה מי לא פתח את האפליקציה 14 יום, כדי שתפנו אליו בזמן.', mgrH:'למנהל המכון', crH:'למאמן', mgr:['מי לא פתח את האפליקציה 14 יום','קישור הצטרפות למאמנים ולמתאמנים, שנשלח בוואטסאפ','שעות העומס, לפי אימונים שנרשמו באפליקציה'],
     tools:['מי צריך אותי היום, ברשימה אחת','בונים תוכנית ותפריט, והם מחליפים את מה שהיה למתאמן','מעקב שבועי: אימונים, תזונה ומגמת משקל','הודעה אישית במסך הבית של המתאמן'],
     endH:'רוצים את זה במכון שלכם?', endP:'שלחו הודעה, ונקבע הדגמה קצרה: האפליקציה של המתאמן, המסך של המאמן ולוח הניהול.', real:'מסכי הטלפון בדף צולמו מהאפליקציה.',
-    cta:'דברו איתנו בוואטסאפ', ctaS:'למכוני כושר', ctaSub:'היי, אשמח להדגמה של Thorvo למכון שלי: האפליקציה של המתאמן, המסך של המאמן ולוח הניהול.',
+    cta:'דברו איתנו בוואטסאפ', ctaS:'למכוני כושר', ctaSub:'היי,\nאשמח להדגמה של Thorvo למכון שלי:\nהאפליקציה של:\n* המתאמן,\n* המאמן\n* לוח הניהול\n* https://thorvo.expo.app/',
     legal:[['privacy','פרטיות'],['terms','תנאי שימוש'],['accessibility','נגישות']], contact:'צרו קשר',
     ch:[['היום','בבוקר רואים הכול: התוכנית של השבוע, האימון הבא והתזונה של היום.'],['תוכנית','שבוע אחרי שבוע, עם התקדמות. רואים מה כבר עשיתם ומה הבא.'],['סט','מסמנים סט בנגיעה. המשקל והחזרות של הסט הבא כבר מוכנים.'],['אוכל','מסמנים מה אכלתם, והקלוריות והחלבון מתעדכנים מיד.'],['התקדמות','משקל, היקפים ותמונות במקום אחד, עם המגמה של כל שבוע.']],
   },
   en: {
     barH:'What goes on the bar?', barP:'Pick a total weight in kg to see the plates on each side. The bar weighs 20 kg.',
-    h1a:'Train.', h1b:'Eat.', h1c:'Coached.', sub:'An app with your gym\u2019s name inside: workout and meal plans for your members.',
+    h1a:'Train.', h1b:'Eat.', h1c:'Coached.', sub:'Workout and meal plans for your members, and a dashboard for the gym manager.',
     soon:'Coming soon on', assist:'Assistant', empty:'Pick a sentence.', undo:'Undo', undone:'Change undone.',
     smH:'The small things.', smP:'Little things that save time at every workout and every meal.',
     sm:[['spoons','In spoons, not grams','Amounts in your meal plan turn into tablespoons and measuring cups, so you don\u2019t have to weigh everything.'],['graphs','Weight and size, graphed','Every weigh-in and measurement joins a graph, so you see the trend.']],
     k0:'Trained', k1:'Trained this week', k1s:'Of 4 registered · 1 more than last week', k2:'At risk', k2s:'Has not opened the app for 14 days', k3:'Back to training', k3s:'Came back in the last 30 days',
-    shotC:'Demo data. The numbers come from use of the app, not from gym check-ins.', act:'Example: a member has not opened the app for 14 days. They move to the top of the coach\u2019s list, and the coach gives them a call.', plansH:'Two tracks, one platform.',
-    plans:[['A personal coach in the app','Instead of a PDF, a spreadsheet or WhatsApp messages: the coach\u2019s plan and menu in one tidy place, next to the steps and sleep the member logs.'],['An assistant that works alone','The assistant changes the menu and the exercises from the library, with no coach time. Everything is logged with you, and members at risk still show up for the coach.','Premium']],
+    shotC:'Demo data. The numbers come from use of the app, not from gym check-ins.', act:'Example: a member has not opened the app for 14 days. They move to the top of the coach\u2019s list, and the coach gives them a call.', plansH:'A coach and an assistant, in one app.',
+    plans:[['A personal coach in the app','Instead of a PDF, a spreadsheet or WhatsApp messages: the coach\u2019s plan and menu in one tidy place, next to the steps and sleep the member logs.'],['A personal assistant for members','Members write what they ate, and it logs the food and answers questions about training and nutrition. For a different plan or menu, it sends them to the coach.']],
     fanH:'What your members get.', fanP:'Home shows what is waiting today. The workout tells them what to do now. Nutrition does the counting.',
     coachH:'A member who stays is revenue that stays.', coachP:'A member who drifts away doesn\u2019t always say so. Thorvo shows who has not opened the app for 14 days, so you can reach out in time.', mgrH:'For the gym manager', crH:'For the coach', mgr:['Who has not opened the app for 14 days','Join links for coaches and members, sent on WhatsApp','Peak hours, from workouts logged in the app'],
     tools:['Who needs me today, in one list','Build a plan and a menu that replace what the member had','A weekly check: workouts, food and weight trend','A personal message on the member\u2019s home screen'],
     endH:'Want this at your gym?', endP:'Send a message and we\u2019ll set up a short demo: the member app, the coach\u2019s screen and the admin dashboard.', real:'The phone screens on this page are from the app.',
-    cta:'Talk to us on WhatsApp', ctaS:'For gyms', ctaSub:'Hi, I\u2019d like a demo of Thorvo for my gym: the member app, the coach\u2019s screen and the admin dashboard.',
+    cta:'Talk to us on WhatsApp', ctaS:'For gyms', ctaSub:'Hi,\nI\u2019d like a demo of Thorvo for my gym:\nThe app for:\n* The member,\n* The coach\n* The admin dashboard\n* https://thorvo.expo.app/',
     legal:[['privacy','Privacy'],['terms','Terms'],['accessibility','Accessibility']], contact:'Contact',
     ch:[['Today','In the morning you see it all: this week\u2019s plan, the next workout and today\u2019s food.'],['Plan','Week after week, with progress. See what you have done and what comes next.'],['Set','Tick a set with one tap. The weight and reps for the next set are ready.'],['Food','Tick off what you ate, and calories and protein update at once.'],['Progress','Weight, measurements and photos in one place, with each week\u2019s trend.']],
   }
@@ -627,7 +626,7 @@ function render() {
   const rk=document.getElementById('rack'); if(rk) rk.remove();
   $('#xgrid').innerHTML = t.sm.map(c=>`<div class="xcard"><div class="pic">${c[0]==='graphs'?graphsCard():c[0]==='spoons'?spoonsCard():`<img src="img/${lang}/${c[0]}.webp" alt="${esc(c[1])}" width="736" height="${c[0]==='plates'?384:374}" loading="lazy" decoding="async">`}</div><div><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p></div></div>`).join('');
   if(rk) $('#xgrid').prepend(rk); spoonsRun(); loadBar && setTimeout(()=>{fitPlates();layStack()},0);
-  $('#plans').innerHTML = t.plans.map(p=>`<div class="plan rv"><h3>${esc(p[0])}${p[2]?`<span class="badge">${esc(p[2])}</span>`:''}</h3><p>${esc(p[1])}</p></div>`).join('');
+  $('#plans').innerHTML = t.plans.map(p=>`<div class="plan rv"><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div>`).join('');
   watchReveal();
   const li = x=>`<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${esc(x)}</li>`;
   $('#tools').innerHTML = t.tools.map(li).join('');
