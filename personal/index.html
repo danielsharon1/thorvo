@@ -65,7 +65,7 @@ header.lite .lang{background:rgba(238,241,239,.7);border-color:#c9d0cd;color:var
 .scr img{display:block;width:100%;height:100%;object-fit:contain}
 
 /* film */
-#film{position:relative;height:500vh}
+#film{position:relative;height:400vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .hero{position:absolute;inset:0;padding:96px clamp(16px,5vw,72px) 0;z-index:2;pointer-events:none}
 .hero>*{pointer-events:auto}
@@ -204,7 +204,7 @@ footer{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;p
 
 /* reduced motion: no pinning */
 html.rm #film{height:auto}
-html:not(.rm) #fan{margin-top:-100svh;position:relative;z-index:6;border-radius:28px 28px 0 0;box-shadow:0 -18px 40px rgba(0,0,0,.28)}
+
 html.rm .stage{position:relative;height:auto;overflow:hidden}
 html.rm .hero{position:relative;padding-bottom:42px;min-height:0;visibility:visible!important}
 html.rm .back{display:none}
@@ -300,7 +300,7 @@ html.rm .static{display:block}
 #rack:not(.apart) #wheels>g{transform:translateX(var(--in))}
 #rack:not(.apart) .number{opacity:0;transition-delay:0s}
 @media(max-width:820px){
-  #fanrow{height:124vw}
+  #fanrow{height:98vw}
   #fanrow .ph{width:51vw;--sp:68%}
   .loadout{grid-template-columns:1fr;gap:10px;padding:26px 18px 12px}
   .loadout p{margin:12px 0 18px}
@@ -388,16 +388,6 @@ html.rm .static{display:block}
 .lang.theme{width:44px;padding:0;display:grid;place-items:center}
 .lang.theme svg{width:20px;height:20px}
 [data-theme=dark] .theme .sun,[data-theme=light] .theme .moon{display:none}
-/* The fan as a carousel of every screen: the centre one and one on each side show (2026-12-25). */
-#fanrow .ph[data-far]{opacity:0!important;pointer-events:none}
-#fanrow .ph{visibility:visible}
-.switcher{max-width:760px}
-.switcher button{color:inherit}
-.fanarrows{display:flex;justify-content:center;gap:12px;margin-top:clamp(24px,4vw,48px);position:relative;z-index:5}
-.fanarrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid #c9d0cd;background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center}
-.fanarrows button:hover{border-color:var(--blk)}
-.fanarrows svg{width:22px;height:22px}
-#fanPlay .pl{display:none}#fanPlay[aria-pressed=true] .pl{display:block}#fanPlay[aria-pressed=true] .pa{display:none}
 /* The assistant's two screens side by side */
 .duo{display:flex;justify-content:center;gap:clamp(14px,3vw,40px);margin:clamp(36px,5vw,60px) 0 0}
 .duo .ph{width:min(42vw,280px);flex:none}
@@ -406,8 +396,6 @@ html.rm .static{display:block}
 .st.cta b{white-space:nowrap}
 
 @media(min-width:821px){.xgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.xgrid .pl-card{grid-column:auto}}
-/* carousel: room under the arrows */
-#fan.band{padding-bottom:clamp(48px,7vw,96px)}
 /* the assistant, playing by itself */
 .chatwrap{display:flex;justify-content:center;margin:clamp(36px,5vw,64px) 0 0}
 .chat{--cb:#14191a;--ci:#f2f5f4;--cm:#93a09c;--cu:#16302a;--cub:#2f6b58;--cc:#141819;--ccb:#2a4a40;--cl:#25302d;--ca:#4fe3c1;--cin:#1a1f20;
@@ -502,9 +490,13 @@ html.rm .static{display:block}
   <section class="band lite" id="fan" data-sweep>
     <div class="wrap">
       <h2 data-t="fanH">מה יש באפליקציה.</h2>
-      <p class="lede" data-t="fanP">כל המסכים, כמו שהם באפליקציה. מתחלפים לבד, ואפשר גם להחליק.</p>
-      <div class="fanrow" id="fanrow" role="group" aria-roledescription="carousel" aria-label="מסכי האפליקציה"></div>
-      <div class="fanarrows"><button type="button" id="fanNext" aria-label="המסך הבא"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button><button type="button" id="fanPrev" aria-label="המסך הקודם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button><button type="button" id="fanPlay" aria-pressed="false" aria-label="לעצור את ההחלפה"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect class="pa" x="7" y="6" width="3.4" height="12" rx="1"/><rect class="pa" x="13.6" y="6" width="3.4" height="12" rx="1"/><path class="pl" d="M8 5.5v13l10.5-6.5z"/></svg></button></div>
+      <p class="lede" data-t="fanP">מסך הבית מראה מה מחכה היום. האימון אומר מה לעשות עכשיו. התזונה סופרת בשבילך.</p>
+      <div class="switcher"></div>
+      <div class="fanrow" id="fanrow" aria-hidden="true">
+        <div class="ph"><div class="scr"><img data-shot="nutrition" alt="" width="500" height="900" loading="lazy"></div></div>
+        <div class="ph"><div class="scr"><img data-shot="workout" alt="" width="500" height="900" loading="lazy"></div></div>
+        <div class="ph"><div class="scr"><img data-shot="today" alt="" width="500" height="900" loading="lazy"></div></div>
+      </div>
     </div>
   </section>
 
@@ -592,7 +584,7 @@ const T = {
     a11y:{cue:'לגלול למטה', mark:'Thorvo, לראש העמוד', screens:'מסכי האפליקציה', next:'המסך הבא', prev:'המסך הקודם', card:"העוזר באפליקציה: 'אכלתי 2 ביצים, פרוסת לחם מלא וסלט ירקות', ומתחת מה שנשמר ביומן", duo:["העוזר: נכתב לו 'אכלתי 2 ביצים, פרוסת לחם מלא וסלט ירקות', והוא שמר ביומן ביצה, לחם מלא וסלט עם הקלוריות והחלבון","העוזר עונה לשאלה 'כמה חלבון צריך ביום?' עם היעד האישי וההמלצה הכללית לפי משקל הגוף"]},
     plansH:'בלי חמש אפליקציות שונות.',
     plans:[['יעדים ותוכנית לפי השאלון','עונים על כמה שאלות, ומקבלים יעד קלוריות וחלבון ותוכנית אימונים לפי המטרה, הניסיון וכמה ימים בשבוע נוח לך להתאמן.'],['הכול במקום אחד','אימונים, תזונה, מים, משקל, היקפים, תמונות התקדמות, צעדים ושינה. באייפון אפשר לחבר את אפליקציית "בריאות".']],
-    fanH:'מה יש באפליקציה.', fanP:'כל המסכים, כמו שהם באפליקציה. מתחלפים לבד, ואפשר גם להחליק.',
+    fanH:'מה יש באפליקציה.', fanP:'מסך הבית מראה מה מחכה היום. האימון אומר מה לעשות עכשיו. התזונה סופרת בשבילך.',
     coachH:'עוזר אישי, בלי לחכות למאמן.', coachP:'הכפתור עם הניצוצות נמצא בכל מסך. כותבים לו בעברית רגילה, או מדברים דרך המיקרופון שבמקלדת, והוא מבין.', mgrH:'רושם בשבילך', crH:'עונה ומסביר',
     mgr:['אוכל, מים, משקל, צעדים ושינה, ממשפט אחד','מראה מה הבין, ואפשר לתקן לפני השמירה','ביטול בלחיצה אם משהו לא נכון'],
     tools:['שאלות על תזונה, אימונים ואורח חיים, לפי היעדים שלך','פותח את המסך הנכון ומסביר איך עושים דברים באפליקציה','פרטי: מה שכותבים לו מובן בטלפון עצמו ולא נשלח לשירות בינה מלאכותית'],
@@ -600,8 +592,7 @@ const T = {
     endH:'מתחילים היום?', endP:'עובד בדפדפן באייפון ובאנדרואיד, ואפשר להוסיף למסך הבית. יוצרים חשבון, עונים על שאלון קצר, ומתחילים. לגילאי 18 ומעלה.', real:'כל המסכים באתר צולמו מהאפליקציה.',
     cta:'להתחיל עכשיו', ctaS:'באייפון ובאנדרואיד',
     legal:[['privacy','פרטיות'],['terms','תנאי שימוש'],['accessibility','נגישות']],
-    ch:[['היום','בבוקר רואים הכול: התוכנית של השבוע, האימון הבא והתזונה של היום.'],['תוכנית','שבוע אחרי שבוע, עם התקדמות. רואים מה כבר עשית ומה הבא.'],['סט','מסמנים סט בנגיעה. המשקל והחזרות של הסט הבא כבר מוכנים.'],['אוכל','מסמנים מה אכלת, והקלוריות והחלבון מתעדכנים מיד.'],['התקדמות','משקל, היקפים ותמונות במקום אחד, עם המגמה של כל שבוע.'],['עוזר','כותבים לו מה אכלת, והוא רושם ביומן. שואלים, והוא עונה.']],
-    shots:[['today','היום'],['workouts','אימונים'],['workout','אימון'],['nutrition','תזונה'],['metrics','משקל'],['circ','היקפים'],['food','העוזר רושם'],['answer','העוזר עונה']],
+    ch:[['היום','בבוקר רואים הכול: התוכנית של השבוע, האימון הבא והתזונה של היום.'],['תוכנית','שבוע אחרי שבוע, עם התקדמות. רואים מה כבר עשית ומה הבא.'],['סט','מסמנים סט בנגיעה. המשקל והחזרות של הסט הבא כבר מוכנים.'],['אוכל','מסמנים מה אכלת, והקלוריות והחלבון מתעדכנים מיד.'],['התקדמות','משקל, היקפים ותמונות במקום אחד, עם המגמה של כל שבוע.']],
   },
   en: {
     barH:'What goes on the bar?', barP:'Pick a total weight in kg to see the plates on each side. The bar weighs 20 kg.',
@@ -610,7 +601,7 @@ const T = {
     sm:[['spoons','In spoons, not grams','Amounts in your meal plan turn into tablespoons and measuring cups, so you don\u2019t have to weigh everything.'],['foodcard','Write it, it\u2019s logged','Tell the assistant what you ate, how much you drank or what you weighed, and it goes into your log. You can correct it before saving.'],['soon','Scan, snap and shop','Scan a barcode and the product comes up. Photograph a meal for its calories, protein and fat. The shopping list builds from the meal plan.']], soonB:'Soon', lang:'עברית',
     plansH:'Not five different apps.',
     plans:[['Targets and a plan from a short quiz','Answer a few questions and get calorie and protein targets and a workout plan built on your goal, your experience and how many days a week suit you.'],['Everything in one place','Workouts, food, water, weight, measurements, progress photos, steps and sleep. On iPhone you can connect Apple Health.']],
-    fanH:'What\u2019s in the app.', fanP:'Every screen, as it is in the app. They change by themselves, and you can swipe too.',
+    fanH:'What\u2019s in the app.', fanP:'Home shows what is waiting today. The workout tells you what to do now. Nutrition does the counting.',
     coachH:'A personal assistant, no waiting for a coach.', coachP:'The sparkle button is on every screen. Write to it in plain words, or speak with your keyboard\u2019s microphone, and it understands.', mgrH:'Logs for you', crH:'Answers and explains',
     mgr:['Food, water, weight, steps and sleep, from one sentence','Shows what it understood, so you can correct it before saving','Undo with one tap if something is wrong'],
     tools:['Questions about food, training and a healthy life, based on your targets','Opens the right screen and explains how things work in the app','Private: what you write is understood on the phone itself and is not sent to an AI service'],
@@ -618,8 +609,7 @@ const T = {
     endH:'Start today?', endP:'Works in the browser on iPhone and Android, and you can add it to your home screen. Create an account, answer a short quiz, and start. Ages 18 and over.', real:'Every screen on this page is from the app.',
     cta:'Start now', ctaS:'On iPhone and Android',
     legal:[['privacy','Privacy'],['terms','Terms'],['accessibility','Accessibility']],
-    ch:[['Today','In the morning you see it all: this week\u2019s plan, the next workout and today\u2019s food.'],['Plan','Week after week, with progress. See what you have done and what comes next.'],['Set','Tick a set with one tap. The weight and reps for the next set are ready.'],['Food','Tick off what you ate, and calories and protein update at once.'],['Progress','Weight, measurements and photos in one place, with each week\u2019s trend.'],['Assistant','Tell it what you ate, and it goes into your log. Ask, and it answers.']],
-    shots:[['today','Today'],['workouts','Workouts'],['workout','Workout'],['nutrition','Nutrition'],['metrics','Weight'],['circ','Measurements'],['food','Assistant logs'],['answer','Assistant answers']],
+    ch:[['Today','In the morning you see it all: this week\u2019s plan, the next workout and today\u2019s food.'],['Plan','Week after week, with progress. See what you have done and what comes next.'],['Set','Tick a set with one tap. The weight and reps for the next set are ready.'],['Food','Tick off what you ate, and calories and protein update at once.'],['Progress','Weight, measurements and photos in one place, with each week\u2019s trend.']],
     a11y:{cue:'Scroll down', mark:'Thorvo, back to top', screens:'App screens', next:'Next screen', prev:'Previous screen', card:'The assistant in the app: "I ate 2 eggs, a slice of whole wheat bread and a vegetable salad", and below it what was saved to the log', duo:['The assistant: told "I ate 2 eggs, a slice of whole wheat bread and a vegetable salad", it saved egg, bread and salad to the log with their calories and protein','The assistant answers "How much protein do I need a day?" with the personal target and the general advice per kg of body weight']},
   }
 };
@@ -631,8 +621,7 @@ const CH = [
   {img:'workouts', go:'jump', tap:{he:[225,243], en:[275,243]}},
   {img:'workout', go:'jump', tick:{he:{x:40,y:528}, en:{x:460,y:528}, s:39, r:'33%'}},
   {img:'nutrition', go:'push', tick:{he:{x:443,y:713}, en:{x:57,y:713}, s:34, r:'50%'}, tap:{he:[69,856], en:[432,856]}},
-  {img:'metrics', go:'jump'},
-  {img:'assistant'}
+  {img:'metrics'}
 ];
 // The app's dark appearance, one set per language.
 // The story phone shows the app's dark screens (as on the gym page); the assistant is a real screen too.
@@ -674,7 +663,7 @@ let caps = [];
 function render() {
   const t = T[lang];
   document.title = lang === 'he' ? 'Thorvo: אימון. תזונה. התקדמות. | אפליקציה לאורח חיים בריא' : 'Thorvo: Train. Eat. Progress. | An app for a healthy life';
-  const A = t.a11y; $('#cue').setAttribute('aria-label', A.cue); $('.mark').setAttribute('aria-label', A.mark); $('#fanrow').setAttribute('aria-label', A.screens); $('#fanNext').setAttribute('aria-label', A.next); $('#fanPrev').setAttribute('aria-label', A.prev); playLabel();
+  const A = t.a11y; $('#cue').setAttribute('aria-label', A.cue); $('.mark').setAttribute('aria-label', A.mark); 
   $('#lang').textContent = t.lang; $('#lang').lang = lang === 'he' ? 'en' : 'he';
   root.lang = lang; root.dir = lang === 'he' ? 'rtl' : 'ltr';
   document.querySelectorAll('[data-t]').forEach(el=>{ if (t[el.dataset.t]) el.textContent = t[el.dataset.t]; });
@@ -733,7 +722,7 @@ const spring = (x, v, t, k, c, dt) => { const a = -k*(x - t) - c*v; v += a*dt; r
 
 function readTarget() {
   const r = film.getBoundingClientRect();
-  const span = $('#fan').offsetTop - film.offsetTop - innerHeight;   // the story ends as the next section starts to cover it
+  const span = film.offsetHeight - innerHeight;
   const p = span > 0 ? cl(-r.top / span) : 0;
   fp = p;
   want = p < ZONE0 ? 0 : 1 + Math.min(CH.length - 1, Math.floor((p - ZONE0) / ZW));
@@ -782,7 +771,7 @@ function draw(now) {
   if (root.classList.contains('rm')) return;
   now = now || performance.now();
   const a = cl(ia), ac = a, sgn = root.dir === 'rtl' ? 1 : -1;
-  h1.style.transform = `translateY(${-a*10}vh)`; h1.style.opacity = 1 - cl(a*2.2);
+  h1.style.transform = `translateY(${-a*22}vh)`; h1.style.opacity = 1 - cl(a*1.6);
   sub.style.opacity = 1 - cl(a*2.2); sub.style.transform = `translateY(${-a*8}vh)`;
   back.style.transform = `translate(${-sgn*a*30}vw, ${a*30}vh) rotate(${sgn*-5 + sgn*-10*a}deg)`; back.style.opacity = .85*(1-ac);
   hero.style.visibility = ac >= 1 ? 'hidden' : 'visible';
@@ -825,9 +814,9 @@ function drawFan() {
   const r = $('#fanrow').getBoundingClientRect();
   if (rm.matches || r.top < innerHeight * .87) $('#fanrow').classList.add('open');
   const lite = $('#fan').getBoundingClientRect(), end = $('#small').getBoundingClientRect();
-  if (!root.classList.contains('rm')) $('.stage').style.opacity = lite.top <= 0 ? '0' : '';   // once the sheet covers it, the pinned phone must not show below a short sheet
   $('#hdr').classList.toggle('lite', lite.top < 40 && end.top > 40);
-  $('#hdr').classList.add('solid');
+  // on a phone the bar is always solid, so nothing shows under the logo (Daniel, 2026-12-25); wider, as on the gym page
+  $('#hdr').classList.toggle('solid', innerWidth <= 820 || lite.top < 40 || (rm.matches && scrollY > 10));
 }
 
 function sweep(){ if(rm.matches)return; document.querySelectorAll('[data-sweep]').forEach(s=>{const top=s.getBoundingClientRect().top; s.style.setProperty('--p',cl((innerHeight-top)/(innerHeight*.75)).toFixed(3));}); }
@@ -863,13 +852,11 @@ function watchReveal(){
     if(el.classList.contains('in')) return; el.classList.add('fx');
     const i=[...el.parentElement.children].indexOf(el); el.style.transitionDelay=Math.min(i,6)*70+'ms'; rvObs.observe(el);});
 }
-// On a phone the story is not pinned: real iPhone Safari (its toolbar changes the screen height while you scroll) broke the pinned film twice (Daniel, 2026-12-25).
-const flat = matchMedia('(pointer: coarse) and (max-width: 820px)');
 function mode() {
-  root.classList.toggle('rm', rm.matches || flat.matches);
+  root.classList.toggle('rm', rm.matches);
   [h1, sub, back, main].forEach(el=>{ el.style.transform = ''; el.style.opacity = ''; });
 }
-if (rm.addEventListener) { rm.addEventListener('change', ()=>{ mode(); render(); kick(); }); flat.addEventListener('change', ()=>{ mode(); render(); kick(); }); }
+if (rm.addEventListener) rm.addEventListener('change', ()=>{ mode(); render(); kick(); });
 // The app's own calculator (packages/core workout/plates.ts): 20 kg bar, plates 25/20/15/10/5/2.5/1.25, heaviest first.
 const PLATES=[25,20,15,10,5,2.5,1.25];
 const sideOf=t=>{let s=Math.round((t-20)*1000/2);const out=[];for(const p of PLATES){const g=Math.round(p*1000);while(s>=g){out.push(p);s-=g;}}return out;};
@@ -879,7 +866,7 @@ const plateSvg=(kg,i)=>{const [d,c,ink,g]=LOOK[kg];const n=String(kg);const fs=n
 const loads = {};
 // Plates read by size and tone, all in the app's mint: heavier is taller and fuller.
 const plate = {1.25:{h:70,w:12,a:.12},2.5:{h:82,w:13,a:.14},5:{h:96,w:15,a:.16},10:{h:120,w:18,a:.22},15:{h:146,w:20,a:.4},20:{h:170,w:22,a:.62},25:{h:190,w:24,a:.85}};
-let mass=100, focused=0;
+let mass=100, focused=1;
 const rack=$('#rack'), gallery=$('#fanrow');
 function splitLabel(){
   const open=rack.classList.contains('apart');
@@ -960,45 +947,32 @@ const reveal=new IntersectionObserver(entries=>{
 },{threshold:.25});
 reveal.observe(rack);
 
-// The carousel: every screen of the app; the centre one and one on each side show (2026-12-25).
-const SHOTS = T.he.shots, N = SHOTS.length;
-gallery.innerHTML = SHOTS.map(([n])=>`<div class="ph"><div class="scr"><img data-pic="${n}" alt="" width="500" height="900" loading="lazy" decoding="async"></div></div>`).join('');
-pics();
 function present(i){
-  focused=(i+N)%N;
+  focused=(i+3)%3;
   [...gallery.children].forEach((el,j)=>{
-    let d=(j-focused+N)%N; if(d>N/2) d-=N;      // signed distance from the centre
-    el.style.setProperty('--slot', -d);           // RTL: the next screen waits on the left
-    el.toggleAttribute('data-center',d===0);
-    el.toggleAttribute('data-far',Math.abs(d)>1);
+    el.style.setProperty('--slot',((j-focused+4)%3)-1);
+    el.toggleAttribute('data-center',j===focused);
   });
-  [...gallery.children].forEach((el,j)=>{ const im=el.querySelector('img'); const c=j===focused; el.setAttribute('aria-hidden', c?'false':'true'); im.alt = c ? T[lang].shots[j][1] : ''; });
+  document.querySelectorAll('.switcher button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.screen)===focused));
 }
 function renderMotion(){
+  const labels=lang==='he'?['תזונה','אימון','היום']:['Nutrition','Workout','Today'];
+  $('.switcher').innerHTML=[2,1,0].map(i=>`<button data-screen="${i}">${labels[i]}</button>`).join('');
   present(focused);loadBar();
 }
-// it moves by itself every few seconds while in view; a touch, swipe or arrow rests it a while; pause stops it
-var paused=false, restUntil=0, inView=false;   // var: the first render reads them before this line
-const rest=()=>{restUntil=performance.now()+9000};
-function playLabel(){const b=$('#fanPlay'); if(!b)return; b.setAttribute('aria-pressed',paused); b.setAttribute('aria-label', lang==='he' ? (paused?'להפעיל את ההחלפה':'לעצור את ההחלפה') : (paused?'Play the screens':'Pause the screens'));}
-setInterval(()=>{ if(!paused && inView && !rm.matches && !document.hidden && performance.now()>restUntil && $('#fanrow').classList.contains('open')) present(focused+1); }, 3200);
-new IntersectionObserver(es=>es.forEach(e=>inView=e.isIntersecting),{threshold:.35}).observe(gallery);
-$('#fanNext').onclick=()=>{rest();present(focused+1)};
-$('#fanPrev').onclick=()=>{rest();present(focused-1)};
-$('#fanPlay').onclick=()=>{paused=!paused;playLabel()};
-gallery.addEventListener('focusin',()=>rest());
+$('.switcher').onclick=e=>{if(e.target.matches('button'))present(+e.target.dataset.screen)};
 let startX=null, lastSwipe=-1000;
-gallery.onpointerdown=e=>{if(e.isPrimary){startX=e.clientX;rest()}};
+gallery.onpointerdown=e=>{if(e.isPrimary)startX=e.clientX};
 gallery.onpointercancel=()=>startX=null;
 gallery.onpointerup=e=>{
   if(startX!==null && Math.abs(e.clientX-startX)>36){
-    present(focused+Math.sign(e.clientX-startX));lastSwipe=performance.now();   // swipe right brings the next (RTL)
+    present(focused+Math.sign(startX-e.clientX));lastSwipe=performance.now();
   }
   startX=null;
 };
 gallery.onclick=e=>{
   const phone=e.target.closest('.ph');
-  if(phone && performance.now()-lastSwipe>400){rest();present([...gallery.children].indexOf(phone))}
+  if(phone && performance.now()-lastSwipe>400)present([...gallery.children].indexOf(phone));
 };
 
 // The assistant plays by itself: a question is typed, send is tapped, the real answer comes. Then the next one.
