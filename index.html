@@ -34,7 +34,7 @@
 // Theme before paint: the visitor's own choice, else the device's (2026-12-25).
 (function(){var t=null;try{t=localStorage.getItem('thorvo-theme');}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();
 </script>
-<link rel="stylesheet" href="site.css?v=5">
+<link rel="stylesheet" href="site.css?v=6">
 </head>
 <body>
 <div class="ph-warn" id="phWarn" hidden></div>
@@ -132,7 +132,7 @@
     </div>
   </section>
 
-  <section class="band" id="end">
+  <section class="band" id="end" data-sweep>
     <div class="wrap">
       <h2 data-t="endH">רוצים את זה במכון שלכם?</h2>
       <p class="lede" data-t="endP">שלחו הודעה, ונקבע הדגמה קצרה: האפליקציה של המתאמן, המסך של המאמן ולוח הניהול.</p>
@@ -268,6 +268,7 @@ function render() {
 const main = $('#demoPhone'), film = $('#film'), hero = $('#hero'), h1 = $('#h1'), sub = $('#sub'), back = $('#back');
 let pose = {x:0,y:0,s:1,r:0};
 function measure() {
+  $('.stage').style.setProperty('--out',0);   // sizes are taken at full size; the next scroll puts the step back
   main.style.transform = 'none';
   const r = main.getBoundingClientRect();
   if (root.classList.contains('rm') || !r.width) return;
@@ -390,9 +391,13 @@ function drawFan() {
   $('#hdr').classList.toggle('solid', lite.top < 40 || (rm.matches && scrollY > 10));
 }
 
-function sweep(){ if(rm.matches)return; const all=[...document.querySelectorAll('[data-sweep]')], tops=all.map(s=>s.getBoundingClientRect().top), H=innerHeight;
-  all.forEach((s,i)=>{ s.style.setProperty('--p',cl((H-tops[i])/(H*.75)).toFixed(3));
-    s.style.setProperty('--out',(i+1<all.length?cl((H*.6-tops[i+1])/(H*.6-72)):0).toFixed(3)); }); }
+// One change between all the parts of the page: the next card rises a little faster than the scroll and lands under the
+// part before it, which steps back. It never lies on what is shown there, so tall parts and the three phones are seen whole.
+const sweeps=[...document.querySelectorAll('[data-sweep]')];
+function sweep(){ if(rm.matches)return; const tops=sweeps.map(s=>s.getBoundingClientRect().top), H=innerHeight, back=t=>cl((H*.6-t)/(H*.6-72)).toFixed(3);
+  $('.stage').style.setProperty('--out',back(tops[0]));
+  const left=document.documentElement.scrollHeight-H-scrollY, land=t=>Math.min(H*.9,Math.max(H*.25,t-left));   // the last card lands where the page ends
+  sweeps.forEach((s,i)=>{ s.style.setProperty('--p',cl((H-tops[i])/(H-land(tops[i]))).toFixed(3)); s.style.setProperty('--out',i+1<tops.length?back(tops[i+1]):0); }); }
 // The small things, one after another: sizes once per layout, then --in/--out follow the scroll.
 const inTurn=el=>{const g=el&&el.closest('.xgrid.stack'); return !g||el.closest('.xgrid>*').classList.contains('on');};
 function layStack(){
