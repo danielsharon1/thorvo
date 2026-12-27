@@ -254,6 +254,7 @@ html.rm .static{display:block}
 [data-theme=light] .band{--face:var(--paper)}[data-theme=light] .band.lite{--face:#ffffff}[data-theme=light] #small{--face:var(--l-hero)}
 section[data-sweep].band{--p:1;--out:0;--rise:calc((1 - var(--p))*14vh);position:relative;z-index:1;isolation:isolate;background:none}
 /* the ground goes on under the next card, so its round corners show */
+main{overflow:clip}  /* that ground stops where the page does: on a tall screen it ran on under the footer as an empty strip */
 [data-sweep]::before{content:"";position:absolute;z-index:-1;inset:0 0 -75vh;translate:0 var(--rise);scale:calc(.9 + var(--p)*.1) 1;will-change:translate,scale;background:var(--face);border-radius:36px 36px 0 0;border-top:1px solid color-mix(in srgb,var(--d-accent) 16%,transparent)}
 [data-sweep]::after{content:"";position:absolute;z-index:-2;inset:0 0 auto;height:120px;translate:0 var(--rise);scale:calc(.9 + var(--p)*.1) 1;border-radius:36px 36px 0 0;pointer-events:none;box-shadow:0 -24px 60px -34px rgba(var(--shade,0,0,0),.6)}  /* the soft shadow, on a short strip: on the whole tall card it slows the scroll */
 #end::before{bottom:0}
