@@ -166,7 +166,7 @@ const T = {
     fanH:'מה יש באפליקציה.', fanP:'מסך הבית מראה מה מחכה היום. האימון אומר מה לעשות עכשיו. התזונה סופרת בשבילך.',
     coachH:'עוזר אישי, בלי לחכות למאמן.', coachP:'הכפתור עם הניצוצות נמצא במסכים הראשיים וגם באמצע אימון. כותבים לו במילים רגילות, או מדברים דרך המיקרופון שבמסך או שבמקלדת.', mgrH:'רושם בשבילך', crH:'עונה ומסביר',
     mgr:['אוכל, מים, משקל, צעדים ושינה, ממשפט אחד','מראה מה הבין, ואפשר לתקן לפני השמירה','משנה את תוכנית האימונים, התפריט והיעדים כשמבקשים ממנו','ביטול בלחיצה אם משהו לא נכון'],
-    tools:['שאלות על תזונה, אימונים ואורח חיים, לפי היעדים שלך','פותח את המסך הנכון ומסביר איך עושים דברים באפליקציה','פרטי: מה שכותבים לו מובן בטלפון עצמו ולא נשלח לשירות בינה מלאכותית'],
+    tools:['שאלות על תזונה, אימונים ואורח חיים, לפי היעדים שלך','פותח את המסך הנכון ומסביר איך עושים דברים באפליקציה','פרטי: מה שכותבים לו מובן בטלפון עצמו ולא נשלח לשירות בינה מלאכותית. שאלה שהוא לא הבין נשמרת אצלנו 3 ימים, בלי השם שלך, ואפשר לכבות את זה בהגדרות'],
     duoC:'העוזר נותן מידע כללי, לא ייעוץ רפואי.',
     endH:'מתחילים היום?', endP:'עובד בדפדפן באייפון ובאנדרואיד, ואפשר להוסיף למסך הבית. יוצרים חשבון, עונים על שאלון קצר, ומתחילים. לגילאי 18 ומעלה.', real:'מסכי הטלפון בדף צולמו מהאפליקציה, עם נתוני דוגמה.',
     price:'30 ימים ראשונים חינם, בלי כרטיס. אחר כך 29.90 ₪ לחודש או 179 ₪ לשנה.', cta:'להתחיל עכשיו', ctaS:'בדפדפן, באייפון ובאנדרואיד',
@@ -183,7 +183,7 @@ const T = {
     fanH:'What\u2019s in the app.', fanP:'Home shows what is waiting today. The workout tells you what to do now. Nutrition does the counting.',
     coachH:'A personal assistant, no waiting for a coach.', coachP:'The sparkle button is on the main screens, and in the middle of a workout too. Write to it in plain words, or speak with the microphone on the screen or on your keyboard.', mgrH:'Logs for you', crH:'Answers and explains',
     mgr:['Food, water, weight, steps and sleep, from one sentence','Shows what it understood, so you can correct it before saving','Changes your workout plan, menu and targets when you ask','Undo with one tap if something is wrong'],
-    tools:['Questions about food, training and a healthy life, based on your targets','Opens the right screen and explains how things work in the app','Private: what you write is understood on the phone itself and is not sent to an AI service'],
+    tools:['Questions about food, training and a healthy life, based on your targets','Opens the right screen and explains how things work in the app','Private: what you write is understood on the phone itself and is not sent to an AI service. A question it did not understand is kept with us for 3 days, without your name, and you can turn that off in Settings'],
     duoC:'The assistant gives general information, not medical advice.',
     endH:'Start today?', endP:'Works in the browser on iPhone and Android, and you can add it to your home screen. Create an account, answer a short quiz, and start. Ages 18 and over.', real:'The phone screens on this page are from the app, with example data.',
     price:'First 30 days free, no card. Then ₪29.90 a month or ₪179 a year.', cta:'Start now', ctaS:'In the browser, on iPhone and Android',
@@ -204,7 +204,7 @@ const CH = [
 ];
 // The app's dark appearance, one set per language.
 // The story phone shows the app's dark screens (as on the gym page); the assistant is a real screen too.
-const shot = n => n === 'assistant' ? `img/v2/${lang==='en'?'en-':''}dark-food.webp` : `../img/${lang}/${n}.webp?v=4`;
+const shot = n => n === 'assistant' ? `img/v2/${lang==='en'?'en-':''}dark-food.webp` : `../img/${lang}/${n}.webp?v=5`;
 // Carousel and cards follow the page's theme where the app screen exists in both.
 const BOTH = ['today','nutrition','metrics','circ','food','answer','foodcard'];
 const theme = () => root.dataset.theme === 'light' ? 'light' : 'dark';
