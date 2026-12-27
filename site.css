@@ -6,7 +6,7 @@
 :root{
   --d-bg:#0f1830; --d-surface:#192645; --d-line:#384a75; --d-text1:#f3f6ff; --d-text2:#b4c1e2; --d-accent:#aecaf5; --d-fill:#4e74c1; --d-hero:#2b3d69; --d-glow:#4169ac; --d-onaccent:#061233;
   --l-bg:#f6f9fe; --l-line:#d5def1; --l-text1:#0a1533; --l-text2:#43507a; --l-accent:#3c62ae; --l-fill:#4e74c1; --l-hero:#eff4fe; --l-glow:#e4edfb;
-  --shot:#070e22; /* around the app screens in the phones: the ground of the screens as they were taken. With new screens: var(--d-bg). */
+  --shot:var(--d-bg); /* the ground around the app screens in the phones */
 }
 :root{color-scheme:dark;--accent:var(--d-accent);--blk:var(--d-bg);--ink:var(--d-text1);--mute:color-mix(in srgb,var(--d-line),var(--d-text2) 88%);--mint:var(--d-accent);--card:var(--d-surface);--paper:var(--l-bg);--pink:var(--d-bg);--f:'Rubik',system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -21,7 +21,7 @@ header>*{pointer-events:auto}
    The master copy: coach-daniel tools/theme/top-bar.css. 32px shapes, 44px to touch; the areas meet and never overlap. */
 .top-row{--tb-line:var(--d-line);--tb-on:var(--d-text1);--tb-off:var(--d-text2);--tb-accent:var(--d-accent);display:inline-flex;align-items:center;gap:8px;margin-block:6px}
 .top-row button{position:relative;box-sizing:border-box;display:inline-flex;flex:none;align-items:center;justify-content:center;width:32px;height:32px;margin:0;padding:0;border:1px solid var(--tb-line);border-radius:999px;background:var(--d-surface);color:var(--tb-on);font-family:var(--f);line-height:1;cursor:pointer;transition:border-color 150ms,opacity 100ms}
-.top-row svg{display:block;width:20px;height:20px;fill:currentColor}
+.top-row svg{display:block;width:16px;height:16px;fill:currentColor}
 /* the insets count from inside the 1px border */
 .top-row button::after{content:'';position:absolute;inset-block:-7px;inset-inline:-9px -5px}
 .top-row .lang{width:auto;gap:4px;padding:0 8px;color:var(--tb-off);font-size:12px;font-weight:400;white-space:nowrap}
@@ -86,7 +86,7 @@ h1 span:last-child{color:var(--accent)}
 .tap,.tick{translate:-50% -50%}
 .tick{transition:transform .5s cubic-bezier(.34,1.7,.5,1)}
 .tick.on{transform:scale(1)}
-.tick{position:absolute;display:grid;place-items:center;background:var(--mint);transform:scale(0);z-index:2}
+.tick{position:absolute;display:grid;place-items:center;background:var(--d-fill);transform:scale(0);z-index:2}
 .tick svg{width:62%;height:62%}
 .dots{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:3}
 .cue{position:absolute;left:50%;bottom:58px;z-index:5;width:52px;height:52px;margin-left:-26px;display:grid;place-items:center;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--d-accent) 55%,transparent);background:color-mix(in srgb,var(--d-bg) 55%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--mint);cursor:pointer;transition:opacity .35s,visibility .35s;animation:cue 1.8s ease-in-out infinite}
@@ -246,7 +246,7 @@ html.rm .static{display:block}
 .ph{aspect-ratio:716/1476;border-radius:17%/8.2%;background:color-mix(in srgb,var(--d-bg),var(--d-line) 41%)}
 .ph::before{content:"";position:absolute;inset:1.4%;border-radius:15.5%/7.5%;background:var(--shot)}
 .ph::after{content:"";position:absolute;top:2.9%;left:50%;width:30%;height:2.5%;translate:-50% 0;background:#000;border-radius:99px;z-index:6}
-.scr{inset:auto 4.6%;top:50%;translate:0 -50%;aspect-ratio:500/900;border-radius:6%/3.3%}
+.scr{inset:1.4%;border-radius:15.5%/7.5%}
 /* Each section arrives as a whole card that slides over the one before it, which steps back, smaller and paler
    (Daniel, 2026-12-26: like the cards of the small things). Only the card's face changes shape: the words are never cut. */
 .band{--face:var(--blk)}.band.lite{--face:var(--paper)}
@@ -399,6 +399,7 @@ section[data-sweep].band{--p:1;--out:0;position:relative;z-index:1;isolation:iso
 html:not(.rm) .graphs .ln{stroke-dasharray:1 1;opacity:0}
 html:not(.rm) .graphs.draw .ln{animation:draw 3.2s cubic-bezier(.45,.05,.4,1) .2s both}
 @keyframes draw{from{stroke-dashoffset:1;opacity:0}2%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
+.graphs .spsrc{grid-column:1/-1;margin:-8px 0 0}
 .graphs text{fill:var(--mute);font:400 17px var(--f)}
 .xgrid.stack .graphs strong{font-size:19px}.xgrid.stack .graphs b{font-size:26px}
 .xgrid.stack .spoons strong{font-size:26px}.xgrid.stack .spoons b{font-size:28px}.xgrid.stack .spoons{font-size:16px}
@@ -422,7 +423,7 @@ html:not(.rm) .graphs.draw .ln{animation:draw 3.2s cubic-bezier(.45,.05,.4,1) .2
 .st.cta b{white-space:nowrap}
 
 /* the assistant, playing by itself */
-.chatwrap{display:flex;justify-content:center;margin:clamp(36px,5vw,64px) 0 0}
+.chatwrap{display:flex;flex-direction:column;align-items:center;justify-content:center;margin:clamp(36px,5vw,64px) 0 0}
 .chat{--cb:var(--d-bg);--ci:var(--d-text1);--cm:color-mix(in srgb,var(--d-bg),var(--d-text2) 79%);--cu:color-mix(in srgb,var(--d-surface),var(--d-line) 39%);--cub:var(--d-fill);--cc:color-mix(in srgb,var(--d-bg),var(--d-text2) 5%);--ccb:var(--d-line);--cl:color-mix(in srgb,var(--d-surface),var(--d-line) 46%);--ca:var(--d-accent);--cin:color-mix(in srgb,var(--d-bg),var(--d-line) 28%);
   position:relative;width:min(100%,400px);height:340px;background:var(--cb);color:var(--ci);display:flex;flex-direction:column;padding:16px 18px 12px;font-size:13px;line-height:1.4;text-align:start;border:1px solid var(--cl);border-radius:22px;box-shadow:0 24px 50px -30px rgba(0,0,0,.45)}
 [data-theme=light] .chat{--cb:color-mix(in srgb,var(--l-bg),var(--l-accent) 0%);--ci:#111;--cm:color-mix(in srgb,var(--l-line),var(--l-text2) 87%);--cu:color-mix(in srgb,var(--l-bg),var(--l-accent) 9%);--cub:color-mix(in srgb,var(--l-line),var(--l-accent) 11%);--cc:#fff;--ccb:var(--l-line);--cl:color-mix(in srgb,var(--l-bg),var(--l-accent) 9%);--ca:var(--l-accent);--cin:#fff}
@@ -437,6 +438,9 @@ html:not(.rm) .graphs.draw .ln{animation:draw 3.2s cubic-bezier(.45,.05,.4,1) .2
 .ccard{background:var(--cc);border:1px solid var(--ccb);border-radius:1.3em;padding:.6em 1.1em}
 .ccard h4{font:800 1.05em/1.3 var(--f);margin:.3em 0 .5em;padding-bottom:.5em;border-bottom:1px solid var(--cl)}
 .ccard div{padding:.3em 0;border-bottom:1px solid var(--cl)}.ccard div:last-child{border:0}
+.ccard div i{float:inline-end;font-style:normal;font-size:1.35em;line-height:1.7}
+.cundo{display:flex;gap:.5em;align-items:center;justify-content:center;font-weight:700;margin:.2em 0}.cundo svg{width:1em;height:1em}[dir=rtl] .cundo svg{transform:scaleX(-1)}
+.chat-d{text-align:center;color:var(--soft,inherit);opacity:.75;font-size:14px;margin:14px 0 0}
 .ccard b{display:block;font-weight:700}.ccard small{color:var(--cm);font-size:.9em}
 .dotsx{display:inline-flex;gap:.3em;padding:.4em 0}.dotsx span{width:.45em;height:.45em;border-radius:50%;background:var(--cm);animation:dx 1s infinite}
 .dotsx span:nth-child(2){animation-delay:.15s}.dotsx span:nth-child(3){animation-delay:.3s}
@@ -447,7 +451,7 @@ html:not(.rm) .graphs.draw .ln{animation:draw 3.2s cubic-bezier(.45,.05,.4,1) .2
 .chat-box span{flex:1;color:var(--cm);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chat-box span.typed{color:var(--ci)}
 .chat-send{position:relative;width:2.5em;height:2.5em;border-radius:50%;background:var(--ca);color:var(--cb);display:grid;place-items:center;flex:none;transition:transform .15s}
 .chat-send.press{transform:scale(.84)}
-.chat-send svg{width:1.1em;height:1.1em}[dir=rtl] .chat-send svg{transform:scaleX(-1)}
+.chat-send svg{width:1.25em;height:1.25em}.chat-send .go,.typed~.chat-send .mic{display:none}.typed~.chat-send .go{display:block}[dir=rtl] .chat-send svg{transform:scaleX(-1)}
 .chat-send::after{content:"";position:absolute;inset:-.5em;border-radius:50%;border:2px solid var(--ca);opacity:0}
 .chat-send.press::after{animation:ring .5s ease-out}
 @keyframes ring{from{opacity:.8;transform:scale(.7)}to{opacity:0;transform:scale(1.5)}}

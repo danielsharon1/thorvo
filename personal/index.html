@@ -33,7 +33,7 @@
 // Theme before paint: the visitor's own choice, else the device's (2026-12-25).
 (function(){var t=null;try{t=localStorage.getItem('thorvo-theme');}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();
 </script>
-<link rel="stylesheet" href="../site.css?v=3">
+<link rel="stylesheet" href="../site.css?v=5">
 </head>
 <body>
 <header id="hdr">
@@ -52,7 +52,7 @@
           <div class="stores" data-wa></div>
           <p class="price" data-t="price">30 ימים ראשונים חינם, בלי כרטיס. אחר כך 29.90 ₪ לחודש או 179 ₪ לשנה.</p>
         </div>
-        <div class="ph back" id="back" aria-hidden="true"><div class="scr"><img data-shot="nutrition" alt="" width="500" height="900"></div></div>
+        <div class="ph back" id="back" aria-hidden="true"><div class="scr"><img data-shot="nutrition" alt="" width="500" height="1031"></div></div>
       </div>
       <div class="cols">
         <div class="caps" id="caps"></div>
@@ -70,9 +70,9 @@
       <p class="lede" data-t="fanP">מסך הבית מראה מה מחכה היום. האימון אומר מה לעשות עכשיו. התזונה סופרת בשבילך.</p>
       <div class="switcher"></div>
       <div class="fanrow" id="fanrow" aria-hidden="true">
-        <div class="ph"><div class="scr"><img data-shot="nutrition" alt="" width="500" height="900" loading="lazy"></div></div>
-        <div class="ph"><div class="scr"><img data-shot="workout" alt="" width="500" height="900" loading="lazy"></div></div>
-        <div class="ph"><div class="scr"><img data-shot="today" alt="" width="500" height="900" loading="lazy"></div></div>
+        <div class="ph"><div class="scr"><img data-shot="nutrition" alt="" width="500" height="1031" loading="lazy"></div></div>
+        <div class="ph"><div class="scr"><img data-shot="workout" alt="" width="500" height="1031" loading="lazy"></div></div>
+        <div class="ph"><div class="scr"><img data-shot="today" alt="" width="500" height="1031" loading="lazy"></div></div>
       </div>
     </div>
   </section>
@@ -80,7 +80,7 @@
   <section class="band" id="coach" data-sweep>
     <div class="wrap">
       <h2 data-t="coachH">עוזר אישי, בלי לחכות למאמן.</h2>
-      <p class="lede" data-t="coachP">הכפתור עם הניצוצות נמצא בכל מסך. כותבים לו בעברית רגילה, או מדברים דרך המיקרופון שבמקלדת, והוא מבין.</p>
+      <p class="lede" data-t="coachP">הכפתור עם הניצוצות נמצא במסכים הראשיים וגם באמצע אימון. כותבים לו במילים רגילות, או מדברים דרך המיקרופון שבמסך או שבמקלדת.</p>
       <div class="roles">
         <div><h3 data-t="mgrH">רושם בשבילך</h3><ul class="tools" id="mgr"></ul></div>
         <div><h3 data-t="crH">עונה ומסביר</h3><ul class="tools" id="tools"></ul></div>
@@ -88,8 +88,8 @@
       <div class="chatwrap"><div class="chat" id="chat" role="img">
         <div class="chat-h"><b data-c="title"></b><i aria-hidden="true">&#x2715;</i></div>
         <div class="chat-log" id="chatLog" aria-hidden="true"></div>
-        <div class="chat-f" aria-hidden="true"><div class="chat-box"><span id="chatIn"></span><div class="chat-send" id="chatSend"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5V3.5L22 12z"/></svg></div></div><p class="chat-n" data-c="note"></p></div>
-      </div></div>
+        <div class="chat-f" aria-hidden="true"><div class="chat-box"><span id="chatIn"></span><div class="chat-send" id="chatSend"><svg class="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 19.5v-15L21 12z"/></svg></div></div><p class="chat-n" data-c="note"></p></div>
+      </div><p class="chat-d" data-c="demo"></p></div>
       <h2 id="plansH" data-t="plansH">בלי חמש אפליקציות שונות.</h2>
       <div class="plans" id="plans"></div>
     </div>
@@ -141,7 +141,7 @@
 </main>
 <footer>
   <span>© 2026 <span data-brand>Thorvo</span></span>
-  <span data-t="real">מסכי הטלפון בדף צולמו מהאפליקציה.</span>
+  <span data-t="real">מסכי הטלפון בדף צולמו מהאפליקציה, עם נתוני דוגמה.</span>
   <nav class="legal" id="legal"></nav>
 </footer>
 
@@ -164,14 +164,14 @@ const T = {
     plansH:'בלי חמש אפליקציות שונות.',
     plans:[['יעדים ותוכנית לפי השאלון','עונים על כמה שאלות, ומקבלים יעד קלוריות וחלבון ותוכנית אימונים לפי המטרה, הניסיון וכמה ימים בשבוע נוח לך להתאמן.'],['הכול במקום אחד','אימונים, תזונה, מים, משקל, היקפים, תמונות התקדמות, צעדים ושינה. באייפון אפשר להביא צעדים ומשקל מאפליקציית "בריאות" דרך קיצור דרך.']],
     fanH:'מה יש באפליקציה.', fanP:'מסך הבית מראה מה מחכה היום. האימון אומר מה לעשות עכשיו. התזונה סופרת בשבילך.',
-    coachH:'עוזר אישי, בלי לחכות למאמן.', coachP:'הכפתור עם הניצוצות נמצא בכל מסך. כותבים לו בעברית רגילה, או מדברים דרך המיקרופון שבמקלדת, והוא מבין.', mgrH:'רושם בשבילך', crH:'עונה ומסביר',
-    mgr:['אוכל, מים, משקל, צעדים ושינה, ממשפט אחד','מראה מה הבין, ואפשר לתקן לפני השמירה','ביטול בלחיצה אם משהו לא נכון'],
+    coachH:'עוזר אישי, בלי לחכות למאמן.', coachP:'הכפתור עם הניצוצות נמצא במסכים הראשיים וגם באמצע אימון. כותבים לו במילים רגילות, או מדברים דרך המיקרופון שבמסך או שבמקלדת.', mgrH:'רושם בשבילך', crH:'עונה ומסביר',
+    mgr:['אוכל, מים, משקל, צעדים ושינה, ממשפט אחד','מראה מה הבין, ואפשר לתקן לפני השמירה','משנה את תוכנית האימונים, התפריט והיעדים כשמבקשים ממנו','ביטול בלחיצה אם משהו לא נכון'],
     tools:['שאלות על תזונה, אימונים ואורח חיים, לפי היעדים שלך','פותח את המסך הנכון ומסביר איך עושים דברים באפליקציה','פרטי: מה שכותבים לו מובן בטלפון עצמו ולא נשלח לשירות בינה מלאכותית'],
     duoC:'העוזר נותן מידע כללי, לא ייעוץ רפואי.',
-    endH:'מתחילים היום?', endP:'עובד בדפדפן באייפון ובאנדרואיד, ואפשר להוסיף למסך הבית. יוצרים חשבון, עונים על שאלון קצר, ומתחילים. לגילאי 18 ומעלה.', real:'מסכי הטלפון בדף צולמו מהאפליקציה.',
+    endH:'מתחילים היום?', endP:'עובד בדפדפן באייפון ובאנדרואיד, ואפשר להוסיף למסך הבית. יוצרים חשבון, עונים על שאלון קצר, ומתחילים. לגילאי 18 ומעלה.', real:'מסכי הטלפון בדף צולמו מהאפליקציה, עם נתוני דוגמה.',
     price:'30 ימים ראשונים חינם, בלי כרטיס. אחר כך 29.90 ₪ לחודש או 179 ₪ לשנה.', cta:'להתחיל עכשיו', ctaS:'בדפדפן, באייפון ובאנדרואיד',
     legal:[['privacy','פרטיות'],['terms','תנאי שימוש'],['accessibility','נגישות']],
-    ch:[['היום','בבוקר רואים הכול: התוכנית של השבוע, האימון הבא והתזונה של היום.'],['תוכנית','שבוע אחרי שבוע, עם התקדמות. רואים מה כבר עשית ומה הבא.'],['סט','מסמנים סט בנגיעה. המשקל והחזרות של הסט הבא כבר מוכנים.'],['אוכל','מסמנים מה אכלת, והקלוריות והחלבון מתעדכנים מיד.'],['התקדמות','משקל, היקפים ותמונות במקום אחד, עם המגמה של כל שבוע.']],
+    ch:[['היום','במסך אחד רואים הכול: התוכנית של השבוע, האימון הבא והתזונה של היום.'],['תוכנית','שבוע אחרי שבוע, עם התקדמות. רואים מה כבר עשית ומה הבא.'],['סט','מסמנים סט בנגיעה. המשקל והחזרות של הסט הבא כבר מוכנים.'],['אוכל','מסמנים מה אכלת, והקלוריות והחלבון מתעדכנים מיד.'],['התקדמות','משקל, היקפים ותמונות במקום אחד, עם המגמה של כל שבוע.']],
   },
   en: {
     barH:'What goes on the bar?', barP:'Pick a total weight in kg to see the plates on each side. The bar weighs 20 kg.',
@@ -181,30 +181,30 @@ const T = {
     plansH:'Not five different apps.',
     plans:[['Targets and a plan from a short quiz','Answer a few questions and get calorie and protein targets and a workout plan built on your goal, your experience and how many days a week suit you.'],['Everything in one place','Workouts, food, water, weight, measurements, progress photos, steps and sleep. On iPhone, a Shortcut can bring in steps and weight from Apple Health.']],
     fanH:'What\u2019s in the app.', fanP:'Home shows what is waiting today. The workout tells you what to do now. Nutrition does the counting.',
-    coachH:'A personal assistant, no waiting for a coach.', coachP:'The sparkle button is on every screen. Write to it in plain words, or speak with your keyboard\u2019s microphone, and it understands.', mgrH:'Logs for you', crH:'Answers and explains',
-    mgr:['Food, water, weight, steps and sleep, from one sentence','Shows what it understood, so you can correct it before saving','Undo with one tap if something is wrong'],
+    coachH:'A personal assistant, no waiting for a coach.', coachP:'The sparkle button is on the main screens, and in the middle of a workout too. Write to it in plain words, or speak with the microphone on the screen or on your keyboard.', mgrH:'Logs for you', crH:'Answers and explains',
+    mgr:['Food, water, weight, steps and sleep, from one sentence','Shows what it understood, so you can correct it before saving','Changes your workout plan, menu and targets when you ask','Undo with one tap if something is wrong'],
     tools:['Questions about food, training and a healthy life, based on your targets','Opens the right screen and explains how things work in the app','Private: what you write is understood on the phone itself and is not sent to an AI service'],
     duoC:'The assistant gives general information, not medical advice.',
-    endH:'Start today?', endP:'Works in the browser on iPhone and Android, and you can add it to your home screen. Create an account, answer a short quiz, and start. Ages 18 and over.', real:'The phone screens on this page are from the app.',
+    endH:'Start today?', endP:'Works in the browser on iPhone and Android, and you can add it to your home screen. Create an account, answer a short quiz, and start. Ages 18 and over.', real:'The phone screens on this page are from the app, with example data.',
     price:'First 30 days free, no card. Then ₪29.90 a month or ₪179 a year.', cta:'Start now', ctaS:'In the browser, on iPhone and Android',
     legal:[['privacy','Privacy'],['terms','Terms'],['accessibility','Accessibility']],
-    ch:[['Today','In the morning you see it all: this week\u2019s plan, the next workout and today\u2019s food.'],['Plan','Week after week, with progress. See what you have done and what comes next.'],['Set','Tick a set with one tap. The weight and reps for the next set are ready.'],['Food','Tick off what you ate, and calories and protein update at once.'],['Progress','Weight, measurements and photos in one place, with each week\u2019s trend.']],
+    ch:[['Today','One screen shows it all: this week\u2019s plan, the next workout and today\u2019s food.'],['Plan','Week after week, with progress. See what you have done and what comes next.'],['Set','Tick a set with one tap. The weight and reps for the next set are ready.'],['Food','Tick off what you ate, and calories and protein update at once.'],['Progress','Weight, measurements and photos in one place, with each week\u2019s trend.']],
     a11y:{cue:'Scroll down', mark:'Thorvo, back to top', screens:'App screens', next:'Next screen', prev:'Previous screen', card:'The assistant in the app: "I ate 2 eggs, a slice of whole wheat bread and a vegetable salad", and below it what was saved to the log', duo:['The assistant: told "I ate 2 eggs, a slice of whole wheat bread and a vegetable salad", it saved egg, bread and salad to the log with their calories and protein','The assistant answers "How much protein do I need a day?" with the personal target and the general advice per kg of body weight']},
   }
 };
-// Screens in the story: image, how it moves to the next one, tap point and tick (in 500x900 screen pixels).
+// Screens in the story: image, how it moves to the next one, tap point and tick (in 500x1031 screen pixels).
 // Real screens from the app (its own demo data), one set per language and appearance:
-// img/<he|en>/<name>.webp. Points are in 500x900 screen units, per language.
+// img/<he|en>/<name>.webp. Points are in 500x1031 screen units, per language.
 const CH = [
-  {img:'today', go:'push', tap:{he:[346,858], en:[154,858]}},
-  {img:'workouts', go:'jump', tap:{he:[225,280], en:[275,280]}},
-  {img:'workout', go:'jump', tick:{he:{x:46,y:610}, en:{x:454,y:610}, s:37, r:'33%'}},
-  {img:'nutrition', go:'push', tick:{he:{x:434,y:737}, en:{x:66,y:737}, s:33, r:'50%'}, tap:{he:[57,858], en:[443,858]}},
+  {img:'today', go:'push', tap:{he:[346,954], en:[154,954]}},
+  {img:'workouts', go:'jump', tap:{he:[225,375], en:[275,375]}},
+  {img:'workout', go:'jump', tick:{he:{x:51,y:764}, en:{x:449,y:764}, s:41, r:'33%'}},
+  {img:'nutrition', go:'push', tick:{he:{x:437,y:786}, en:{x:63,y:786}, s:36, r:'33%'}, tap:{he:[58,954], en:[442,954]}},
   {img:'metrics'}
 ];
 // The app's dark appearance, one set per language.
 // The story phone shows the app's dark screens (as on the gym page); the assistant is a real screen too.
-const shot = n => n === 'assistant' ? `img/v2/${lang==='en'?'en-':''}dark-food.webp` : `../img/${lang}/${n}.webp`;
+const shot = n => n === 'assistant' ? `img/v2/${lang==='en'?'en-':''}dark-food.webp` : `../img/${lang}/${n}.webp?v=4`;
 // Carousel and cards follow the page's theme where the app screen exists in both.
 const BOTH = ['today','nutrition','metrics','circ','food','answer','foodcard'];
 const theme = () => root.dataset.theme === 'light' ? 'light' : 'dark';
@@ -217,7 +217,7 @@ const cl = (v,a=0,b=1) => Math.min(b,Math.max(a,v));
 const ease = x => x<.5 ? 4*x*x*x : 1-((-2*x+2)**3)/2;
 const lerp = (a,b,u) => a+(b-a)*u;
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const check = '<svg viewBox="0 0 24 24" fill="none" style="stroke:var(--d-onaccent)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const check = '<svg viewBox="0 0 24 24" fill="none" style="stroke:#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 let lang = 'he';
 try { lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('thorvo-lang') || 'he'; if (lang!=='en') lang='he'; } catch (e) {}
 if (!T[lang]) lang = 'he';
@@ -227,7 +227,7 @@ const scr = $('#scr');
 let layers = [], ticks = [], dims = [], tap = null;
 function buildPhone() {
   scr.innerHTML = CH.map((c,i)=>{ const t = tickOf(c);
-    return `<div class="layer"><img src="${shot(c.img)}" alt="" width="500" height="900" ${i<2?'':'loading="lazy"'} decoding="async">${t?`<span class="tick" style="left:${t.x/5}%;top:${t.y/9}%;width:${t.s/5}%;aspect-ratio:1;border-radius:${t.r}">${check}</span>`:''}<div class="dim"></div></div>`; }).join('') + '<span class="tap" id="tap"></span>';
+    return `<div class="layer"><img src="${shot(c.img)}" alt="" width="500" height="1031" ${i<2?'':'loading="lazy"'} decoding="async">${t?`<span class="tick" style="left:${t.x/5}%;top:${t.y/10.31}%;width:${t.s/5}%;aspect-ratio:1;border-radius:${t.r}">${check}</span>`:''}<div class="dim"></div></div>`; }).join('') + '<span class="tap" id="tap"></span>';
   layers = [...scr.querySelectorAll('.layer')];
   ticks = layers.map(l=>l.querySelector('.tick'));
   dims = layers.map(l=>l.querySelector('.dim'));
@@ -250,7 +250,7 @@ function render() {
   $('#legal').innerHTML = t.legal.map(([k,v])=>`<a href="${LEGAL}${lang==='en'?'en/':''}${k}?from=personal">${esc(v)}</a>`).join('');
   document.querySelectorAll('[data-wa]').forEach(el=>el.innerHTML = wa);
   $('#caps').innerHTML = t.ch.map(c=>`<div class="cap"><h2>${esc(c[0])}<i>.</i></h2><p>${esc(c[1])}</p></div>`).join('');
-  $('#static').innerHTML = t.ch.map((c,i)=>`<div class="srow"><div><h2>${esc(c[0])}<i>.</i></h2><p>${esc(c[1])}</p></div><div class="ph"><div class="scr"><img src="${shot(CH[i].img)}" alt="" width="500" height="900" loading="lazy"></div></div></div>`).join('');
+  $('#static').innerHTML = t.ch.map((c,i)=>`<div class="srow"><div><h2>${esc(c[0])}<i>.</i></h2><p>${esc(c[1])}</p></div><div class="ph"><div class="scr"><img src="${shot(CH[i].img)}" alt="" width="500" height="1031" loading="lazy"></div></div></div>`).join('');
   const cart='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.5a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/><path d="M10 11h7"/></svg>';
   const rk=document.getElementById('rack'); if(rk) rk.remove();
   $('#xgrid').innerHTML = t.sm.map(c=>`<div class="xcard"><div class="pic">${c[0]==='graphs'?graphsCard():c[0]==='spoons'?spoonsCard():`<img data-pic="${c[0]}" src="${pic(c[0])}" alt="${esc(t.a11y.card)}" width="736" height="384" loading="lazy" decoding="async">`}</div><div><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p></div></div>`).join('');
@@ -304,7 +304,7 @@ function readTarget() {
   want = p < ZONE0 ? 0 : 1 + Math.min(CH.length - 1, Math.floor((p - ZONE0) / ZW));
 }
 function ping(x, y) {
-  tap.style.left = x/5 + '%'; tap.style.top = y/9 + '%';
+  tap.style.left = x/5 + '%'; tap.style.top = y/10.31 + '%';
   tap.classList.remove('ping'); void tap.offsetWidth; tap.classList.add('ping');
 }
 
@@ -487,13 +487,13 @@ function fitPlates(){
 addEventListener('resize',()=>fitPlates());
 
 // The household-measures card, drawn as the app draws it, in the page's language (2026-12-25).
-// Weight and waist over three months: the same demo numbers the app's own screens show on this page.
+// Weight and waist of the example account that the phone screens on this page show.
 function graphsCard(){const he=lang==='he';
-  const G=[[he?'משקל':'Weight',he?'84.0 ק״ג':'84.0 kg',[82.9,82.8,83.0,83.1,83.3,83.4,83.6,83.8,84.0],85,82],
-           [he?'מותניים':'Waist',he?'87.2 ס״מ':'87.2 cm',[89.1,88.9,88.8,88.5,88.3,88.2,87.9,87.5,87.2],90,87]];
-  const one=([n,v,L,hi,lo])=>{const X=i=>26+i*20.5, Y=q=>10+(hi-q)/(hi-lo)*84;
-    return `<div><strong>${n}</strong><b>${v}</b><svg viewBox="0 0 200 122" aria-hidden="true">${[hi,lo].map(q=>`<path class="ax" d="M26 ${Y(q).toFixed(1)}H194"/><text x="0" y="${(Y(q)+6).toFixed(1)}">${q}</text>`).join('')}<path class="ln" pathLength="1" d="M${L.map((q,i)=>`${X(i)} ${Y(q).toFixed(1)}`).join('L')}"/><text x="26" y="118">25.9</text><text x="190" y="118" text-anchor="end">25.12</text></svg></div>`;};
-  return `<div class="graphs" dir="${he?'rtl':'ltr'}">${G.map(one).join('')}</div>`;}
+  const G=[[he?'משקל':'Weight',he?'84.4 ק״ג':'84.4 kg',[86.4,86.2,85.9,85.7,85.4,85.1,84.9,84.6,84.4],87,84,'26.10','25.12'],
+           [he?'מותניים':'Waist',he?'87.2 ס״מ':'87.2 cm',[88.5,87.9,87.2],89,87,'21.11','19.12']];
+  const one=([n,v,L,hi,lo,d0,d1])=>{const X=i=>26+i*164/(L.length-1), Y=q=>10+(hi-q)/(hi-lo)*84;
+    return `<div><strong>${n}</strong><b>${v}</b><svg viewBox="0 0 200 122" aria-hidden="true">${[hi,lo].map(q=>`<path class="ax" d="M26 ${Y(q).toFixed(1)}H194"/><text x="0" y="${(Y(q)+6).toFixed(1)}">${q}</text>`).join('')}<path class="ln" pathLength="1" d="M${L.map((q,i)=>`${X(i)} ${Y(q).toFixed(1)}`).join('L')}"/><text x="26" y="118">${d0}</text><text x="190" y="118" text-anchor="end">${d1}</text></svg></div>`;};
+  return `<div class="graphs" dir="${he?'rtl':'ltr'}">${G.map(one).join('')}<small class="spsrc">${he?'נתוני דוגמה':'Example data'}</small></div>`;}
 // The graph draws itself each time its card comes into view.
 let graphEye=null;
 function graphsRun(){const box=document.querySelector('.graphs'); graphEye?.disconnect(); if(!box) return;
@@ -591,22 +591,23 @@ gallery.onclick=e=>{
 // The assistant plays by itself: a question is typed, send is tapped, the real answer comes. Then the next one.
 const SPARK = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 3l1.9 5.1L17 10l-5.1 1.9L10 17l-1.9-5.1L3 10l5.1-1.9zM18 2l.9 2.1L21 5l-2.1.9L18 8l-.9-2.1L15 5l2.1-.9zM18 15l.9 2.1L21 18l-2.1.9L18 21l-.9-2.1L15 18l2.1-.9z"/></svg>';
 const CHAT = {
-  he: { title:'העוזר', ph:'מה עשית, או במה לעזור?', note:'אפשר לתקן לפני השמירה • מידע כללי, לא ייעוץ רפואי',
+  he: { title:'העוזר', ph:'מה עשית, או במה לעזור?', undo:'ביטול', demo:'הדגמה, עם נתוני דוגמה', note:'אפשר לתקן לפני השמירה • מידע כללי, לא ייעוץ רפואי',
     label:'הדגמה מהאפליקציה: שואלים את העוזר כמה חלבון צריך ביום והוא עונה עם היעד האישי; כותבים לו מה אכלת והוא רושם ביומן ביצה שלמה, לחם מלא וסלט ירקות.',
-    ex:[ {q:'אכלתי 2 ביצים, פרוסת לחם מלא וסלט ירקות', a:'זה מה שהבנתי, אפשר לתקן ולשמור', card:['נשמר ביומן',[['ביצה שלמה','110 ג׳ • 157 קק״ל • ח 14 ג׳ • פ 1 ג׳ • ש 10 ג׳'],['לחם מלא','30 ג׳ • 76 קק״ל • ח 4 ג׳ • פ 13 ג׳ • ש 1 ג׳'],['סלט ירקות קצוץ (ללא שמן)','100 ג׳ • 20 קק״ל • ח 1 ג׳ • פ 4 ג׳ • ש 0 ג׳']]]},
+    ex:[ {q:'אכלתי 2 ביצים, פרוסת לחם מלא וסלט ירקות', a:'זה מה שהבנתי, אפשר לתקן ולשמור', card:['נשמר ביומן',[['ביצה שלמה','110 ג׳ • 157 קק״ל • ח 14 ג׳ • פ 1 ג׳ • ש 10 ג׳','🥚'],['לחם מלא','30 ג׳ • 76 קק״ל • ח 4 ג׳ • פ 13 ג׳ • ש 1 ג׳','🍞'],['סלט ירקות קצוץ (ללא שמן)','100 ג׳ • 20 קק״ל • ח 1 ג׳ • פ 4 ג׳ • ש 0 ג׳','🥗']]]},
          {q:'כמה חלבון צריך ביום?', a:'היעד שלך: 199 ג׳ חלבון ביום<br>באופן כללי, למתאמנים מומלץ 1.4 עד 2.0 גרם חלבון לכל ק״ג משקל גוף ביום'} ] },
-  en: { title:'Assistant', ph:'What did you do, or how can I help?', note:'You can correct it before saving • General information, not medical advice',
+  en: { title:'Assistant', ph:'What did you do, or need?', undo:'Undo', demo:'A demo, with example data', note:'You can correct it before saving • General information, not medical advice',
     label:'A demo from the app: ask the assistant how much protein you need a day and it answers with your target; tell it what you ate and it logs a whole egg, whole-wheat bread and a vegetable salad.',
-    ex:[ {q:'I ate 2 eggs, a slice of whole wheat bread and a vegetable salad', a:'Here is what I understood, you can correct it and save', card:['Saved to your log',[['Whole egg','110 g • 157 kcal • P 14 g • C 1 g • F 10 g'],['Whole-wheat bread','30 g • 76 kcal • P 4 g • C 13 g • F 1 g'],['Chopped vegetable salad (no oil)','100 g • 20 kcal • P 1 g • C 4 g • F 0 g']]]},
+    ex:[ {q:'I ate 2 eggs, a slice of whole wheat bread and a vegetable salad', a:'Here is what I understood, you can correct it and save', card:['Saved to your log',[['Whole egg','110 g • 157 kcal • P 14 g • C 1 g • F 10 g','🥚'],['Whole-wheat bread','30 g • 76 kcal • P 4 g • C 13 g • F 1 g','🍞'],['Chopped vegetable salad (no oil)','100 g • 20 kcal • P 1 g • C 4 g • F 0 g','🥗']]]},
          {q:'How much protein do I need a day?', a:'Your target: 199 g of protein a day<br>In general, 1.4 to 2.0 grams of protein per kg of body weight a day are advised for people who train'} ] }
 };
 const chatLog = $('#chatLog'), chatIn = $('#chatIn'), chatSend = $('#chatSend');
 let chatRun = 0, chatVisible = false;
 const wait = (ms, run) => new Promise((ok, no) => setTimeout(() => run === chatRun ? ok() : no('stop'), ms));
-function chatChrome(){ const c = CHAT[lang]; document.querySelectorAll('#chat [data-c]').forEach(e => e.textContent = c[e.dataset.c]); $('#chat').setAttribute('aria-label', c.label); }
+function chatChrome(){ const c = CHAT[lang]; document.querySelectorAll('.chatwrap [data-c]').forEach(e => e.textContent = c[e.dataset.c]); $('#chat').setAttribute('aria-label', c.label); }
 function bubble(html, cls){ const d = document.createElement('div'); d.className = cls + ' in'; d.innerHTML = html; chatLog.appendChild(d); void d.offsetWidth; d.classList.add('on'); return d; }
 function answer(e){ return `<div class="ca">${SPARK}<div>${e.a}</div></div>`; }
-function cardHtml(e){ return `<div class="ccard"><h4>${esc(e.card[0])}</h4>${e.card[1].map(([n, m]) => `<div><b>${esc(n)}</b><small>${esc(m)}</small></div>`).join('')}</div>`; }
+function cardHtml(e){ return `<div class="ccard"><h4>${esc(e.card[0])}</h4>${e.card[1].map(([n, m, i]) => `<div><i>${i}</i><b>${esc(n)}</b><small>${esc(m)}</small></div>`).join('')}</div>${undoHtml()}`; }
+function undoHtml(){ return `<p class="cundo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10H9"/></svg>${esc(CHAT[lang].undo)}</p>`; }
 function chatStill(){ chatRun++; chatChrome(); const e = CHAT[lang].ex[0]; chatLog.innerHTML = ''; chatIn.textContent = CHAT[lang].ph; chatIn.className = '';
   bubble(esc(e.q), 'cu'); bubble(answer(e), 'ca-w'); bubble(cardHtml(e), 'cc-w'); }
 async function chatPlay(){
@@ -627,7 +628,8 @@ async function chatPlay(){
     await wait(1100, run); th.remove();
     bubble(answer(e), 'ca-w');
     if (e.card) { await wait(600, run); const cd = bubble(`<div class="ccard"><h4>${esc(e.card[0])}</h4></div>`, 'cc-w');
-      for (const [n, m] of e.card[1]) { await wait(380, run); const r = document.createElement('div'); r.className = 'in'; r.innerHTML = `<b>${esc(n)}</b><small>${esc(m)}</small>`; cd.querySelector('.ccard').appendChild(r); void r.offsetWidth; r.classList.add('on'); } }
+      for (const [n, m, i] of e.card[1]) { await wait(380, run); const r = document.createElement('div'); r.className = 'in'; r.innerHTML = `<i>${i}</i><b>${esc(n)}</b><small>${esc(m)}</small>`; cd.querySelector('.ccard').appendChild(r); void r.offsetWidth; r.classList.add('on'); }
+      await wait(380, run); bubble(undoHtml(), 'cc-w'); }
     await wait(e.card ? 4200 : 3600, run);
     while (!chatVisible || document.hidden) await wait(400, run);
   } } catch (x) { /* stopped: a newer run took over */ }
