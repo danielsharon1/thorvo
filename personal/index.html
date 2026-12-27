@@ -384,13 +384,12 @@ function draw(now) {
   $('#cue').classList.toggle('gone', scrollY > 40);
 }
 
-// Fan of phones opens once, as it comes into view; the header follows the section colours.
+// Fan of phones opens once, as it comes into view; the bar on top gets its ground here too.
 function drawFan() {
   const r = $('#fanrow').getBoundingClientRect();
   if (rm.matches || r.top < innerHeight * .87) $('#fanrow').classList.add('open');
-  const lite = $('#fan').getBoundingClientRect();
-  // on a phone the bar is always solid, so nothing shows under the logo (Daniel, 2026-12-25); wider, as on the gym page
-  $('#hdr').classList.toggle('solid', innerWidth <= 820 || lite.top < 40 || (rm.matches && scrollY > 10));
+  // The bar has its own ground: always on a phone, and on a wider screen as soon as the page moves, so no words pass over the logo.
+  $('#hdr').classList.toggle('solid', innerWidth <= 820 || scrollY > 40);
 }
 
 // One change between all the parts of the page: the next card rises a little faster than the scroll and lands under the
