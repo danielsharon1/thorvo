@@ -33,7 +33,7 @@
 // Theme before paint: the visitor's own choice, else the device's (2026-12-25).
 (function(){var t=null;try{t=localStorage.getItem('thorvo-theme');}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;})();
 </script>
-<link rel="stylesheet" href="../site.css?v=7">
+<link rel="stylesheet" href="../site.css?v=8">
 </head>
 <body>
 <header id="hdr">
@@ -203,12 +203,11 @@ const CH = [
   {img:'metrics'}
 ];
 // The app's dark appearance, one set per language.
-// The story phone shows the app's dark screens (as on the gym page); the assistant is a real screen too.
-const shot = n => n === 'assistant' ? `img/v2/${lang==='en'?'en-':''}dark-food.webp` : `../img/${lang}/${n}.webp?v=5`;
-// Carousel and cards follow the page's theme where the app screen exists in both.
-const BOTH = ['today','nutrition','metrics','circ','food','answer','foodcard'];
+// The app's screens follow the page's language and its light or dark look, also when either is switched on the page
+// (Daniel, 2026-12-27). Only the set that shows is loaded.
 const theme = () => root.dataset.theme === 'light' ? 'light' : 'dark';
-const pic = n => BOTH.includes(n) ? `img/v2/${lang==='en'?'en-':''}${theme()}-${n}.webp` : `../img/${lang}/${n}.webp`;
+const shot = n => `../img/${lang}/${theme()==='light'?'light/':''}${n}.webp?v=6`;
+function shots() { document.querySelectorAll('img[data-shot]').forEach(im=>{ const s = shot(im.dataset.shot); if (im.getAttribute('src') !== s) im.setAttribute('src', s); }); }
 const tapOf = c => c.tap && c.tap[lang];
 const tickOf = c => c.tick && Object.assign({s:c.tick.s, r:c.tick.r}, c.tick[lang]);
 
@@ -227,13 +226,12 @@ const scr = $('#scr');
 let layers = [], ticks = [], dims = [], tap = null;
 function buildPhone() {
   scr.innerHTML = CH.map((c,i)=>{ const t = tickOf(c);
-    return `<div class="layer"><img src="${shot(c.img)}" alt="" width="500" height="1031" ${i<2?'':'loading="lazy"'} decoding="async">${t?`<span class="tick" style="left:${t.x/5}%;top:${t.y/10.31}%;width:${t.s/5}%;aspect-ratio:1;border-radius:${t.r}">${check}</span>`:''}<div class="dim"></div></div>`; }).join('') + '<span class="tap" id="tap"></span>';
+    return `<div class="layer"><img data-shot="${c.img}" src="${shot(c.img)}" alt="" width="500" height="1031" ${i<2?'':'loading="lazy"'} decoding="async">${t?`<span class="tick" style="left:${t.x/5}%;top:${t.y/10.31}%;width:${t.s/5}%;aspect-ratio:1;border-radius:${t.r}">${check}</span>`:''}<div class="dim"></div></div>`; }).join('') + '<span class="tap" id="tap"></span>';
   layers = [...scr.querySelectorAll('.layer')];
   ticks = layers.map(l=>l.querySelector('.tick'));
   dims = layers.map(l=>l.querySelector('.dim'));
   tap = $('#tap');
-  document.querySelectorAll('img[data-shot]').forEach(im=>im.src = shot(im.dataset.shot));
-  pics();
+  themeButton();
 }
 $('#dots').innerHTML = CH.map(()=>'<i></i>').join('');
 const dots = [...document.querySelectorAll('#dots i')];
@@ -250,10 +248,10 @@ function render() {
   $('#legal').innerHTML = t.legal.map(([k,v])=>`<a href="${LEGAL}${lang==='en'?'en/':''}${k}?from=personal">${esc(v)}</a>`).join('');
   document.querySelectorAll('[data-wa]').forEach(el=>el.innerHTML = wa);
   $('#caps').innerHTML = t.ch.map(c=>`<div class="cap"><h2>${esc(c[0])}<i>.</i></h2><p>${esc(c[1])}</p></div>`).join('');
-  $('#static').innerHTML = t.ch.map((c,i)=>`<div class="srow"><div><h2>${esc(c[0])}<i>.</i></h2><p>${esc(c[1])}</p></div><div class="ph"><div class="scr"><img src="${shot(CH[i].img)}" alt="" width="500" height="1031" loading="lazy"></div></div></div>`).join('');
+  $('#static').innerHTML = t.ch.map((c,i)=>`<div class="srow"><div><h2>${esc(c[0])}<i>.</i></h2><p>${esc(c[1])}</p></div><div class="ph"><div class="scr"><img data-shot="${CH[i].img}" src="${shot(CH[i].img)}" alt="" width="500" height="1031" loading="lazy"></div></div></div>`).join('');
   const cart='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 10.5a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/><path d="M10 11h7"/></svg>';
   const rk=document.getElementById('rack'); if(rk) rk.remove();
-  $('#xgrid').innerHTML = t.sm.map(c=>`<div class="xcard"><div class="pic">${c[0]==='graphs'?graphsCard():c[0]==='spoons'?spoonsCard():`<img data-pic="${c[0]}" src="${pic(c[0])}" alt="${esc(t.a11y.card)}" width="736" height="384" loading="lazy" decoding="async">`}</div><div><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p></div></div>`).join('');
+  $('#xgrid').innerHTML = t.sm.map(c=>`<div class="xcard"><div class="pic">${c[0]==='graphs'?graphsCard():c[0]==='spoons'?spoonsCard():''}</div><div><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p></div></div>`).join('');
   if(rk) $('#xgrid').prepend(rk); spoonsRun(); graphsRun(); loadBar && setTimeout(()=>{fitPlates();layStack()},0);
   $('#plans').innerHTML = t.plans.map(p=>`<div class="plan rv"><h3>${esc(p[0])}${p[2]?`<span class="badge">${esc(p[2])}</span>`:''}</h3><p>${esc(p[1])}</p></div>`).join('');
   watchReveal();
@@ -390,8 +388,7 @@ function draw(now) {
 function drawFan() {
   const r = $('#fanrow').getBoundingClientRect();
   if (rm.matches || r.top < innerHeight * .87) $('#fanrow').classList.add('open');
-  const lite = $('#fan').getBoundingClientRect(), end = $('#fan').nextElementSibling.getBoundingClientRect();
-  $('#hdr').classList.toggle('lite', lite.top < 40 && end.top > 40);
+  const lite = $('#fan').getBoundingClientRect();
   // on a phone the bar is always solid, so nothing shows under the logo (Daniel, 2026-12-25); wider, as on the gym page
   $('#hdr').classList.toggle('solid', innerWidth <= 820 || lite.top < 40 || (rm.matches && scrollY > 10));
 }
@@ -433,8 +430,10 @@ new ResizeObserver(reflow).observe(sub);
 document.fonts.ready.then(reflow);
 
 $('#cue').addEventListener('click', ()=>scrollBy({top:innerHeight*.85, behavior:rm.matches?'instant':'smooth'}));
-function pics(){ document.querySelectorAll('img[data-pic]').forEach(im=>{ const p = pic(im.dataset.pic); if (im.getAttribute('src') !== p) im.setAttribute('src', p); });
-  const b = $('#theme'), dark = theme() === 'dark'; b.title = lang === 'he' ? (dark ? 'מעבר למצב בהיר' : 'מעבר למצב כהה') : (dark ? 'Switch to light mode' : 'Switch to dark mode'); b.setAttribute('aria-label', b.title); }
+function themeButton(){
+  const b = $('#theme'), dark = theme() === 'dark'; b.title = lang === 'he' ? (dark ? 'מעבר למצב בהיר' : 'מעבר למצב כהה') : (dark ? 'Switch to light mode' : 'Switch to dark mode'); b.setAttribute('aria-label', b.title);
+  const bar = getComputedStyle(root).getPropertyValue(dark ? '--d-bg' : '--l-bg').trim(); document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content = bar);
+  shots(); }
 $('#lang').addEventListener('click', ()=>{
   lang = lang === 'he' ? 'en' : 'he';
   try { localStorage.setItem('thorvo-lang', lang); } catch (e) {}
@@ -444,10 +443,10 @@ $('#lang').addEventListener('click', ()=>{
 $('#theme').addEventListener('click', ()=>{
   root.dataset.theme = theme() === 'dark' ? 'light' : 'dark';
   try { localStorage.setItem('thorvo-theme', root.dataset.theme); } catch (e) {}
-  pics(); entry = performance.now() - 2000; scheduleField();
+  themeButton(); entry = performance.now() - 2000; scheduleField();
 });
-try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', e=>{ try { if (localStorage.getItem('thorvo-theme')) return; } catch (x) {} root.dataset.theme = e.matches ? 'light' : 'dark'; pics(); scheduleField(); }); } catch (e) {}
-addEventListener('pageshow', e=>{ if (!e.persisted) return; try { const t = localStorage.getItem('thorvo-theme'); if (t && t !== theme()) { root.dataset.theme = t; pics(); scheduleField(); } } catch (x) {} });   // back from the other page, where the choice may have changed
+try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', e=>{ try { if (localStorage.getItem('thorvo-theme')) return; } catch (x) {} root.dataset.theme = e.matches ? 'light' : 'dark'; themeButton(); scheduleField(); }); } catch (e) {}
+addEventListener('pageshow', e=>{ if (!e.persisted) return; try { const t = localStorage.getItem('thorvo-theme'); if (t && t !== theme()) { root.dataset.theme = t; themeButton(); scheduleField(); } } catch (x) {} });   // back from the other page, where the choice may have changed
 
 let rvObs=null;
 function watchReveal(){
@@ -468,7 +467,7 @@ const PLATES=[25,20,15,10,5,2.5,1.25];
 const sideOf=t=>{let s=Math.round((t-20)*1000/2);const out=[];for(const p of PLATES){const g=Math.round(p*1000);while(s>=g){out.push(p);s-=g;}}return out;};
 const LOOK={25:[88,'#D63A3A','#fff',1],20:[82,'#2F6FD6','#fff',1],15:[76,'#E0B000','#15191C',1],10:[68,'#2E9E5B','#15191C',1],5:[60,'#E8ECEF','#15191C',1],2.5:[46,'#9AA3A9','#15191C',0],1.25:[42,'#9AA3A9','#15191C',0]};
 const plateSvg=(kg,i)=>{const [d,c,ink,g]=LOOK[kg];const n=String(kg);const fs=n.length>3?13:n.length>2?15:18;
-  return `<svg class="pl" style="animation-delay:${i*70}ms" width="${d}" height="${d}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49.2" fill="${c}" stroke="#000" stroke-opacity=".28" stroke-width="1.6"/><circle cx="50" cy="50" r="43" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2"/>${g?`<rect x="33" y="15" width="34" height="12" rx="6" style="fill:var(--d-surface)" transform="rotate(90 50 50)"/><rect x="33" y="15" width="34" height="12" rx="6" style="fill:var(--d-surface)" transform="rotate(270 50 50)"/><circle cx="50" cy="50" r="15" fill="#C3C9CE"/><circle cx="50" cy="50" r="7.5" style="fill:var(--d-surface)"/>`:''}<text x="50" y="${g?84:50}" dominant-baseline="middle" text-anchor="middle" fill="${ink}" font-weight="900" font-size="${fs*100/d*1.25}" font-family="Rubik,sans-serif">${n}</text></svg>`;};
+  return `<svg class="pl" style="animation-delay:${i*70}ms" width="${d}" height="${d}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49.2" fill="${c}" stroke="#000" stroke-opacity=".28" stroke-width="1.6"/><circle cx="50" cy="50" r="43" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2"/>${g?`<rect x="33" y="15" width="34" height="12" rx="6" style="fill:var(--hole)" transform="rotate(90 50 50)"/><rect x="33" y="15" width="34" height="12" rx="6" style="fill:var(--hole)" transform="rotate(270 50 50)"/><circle cx="50" cy="50" r="15" fill="#C3C9CE"/><circle cx="50" cy="50" r="7.5" style="fill:var(--hole)"/>`:''}<text x="50" y="${g?84:50}" dominant-baseline="middle" text-anchor="middle" fill="${ink}" font-weight="900" font-size="${fs*100/d*1.25}" font-family="Rubik,sans-serif">${n}</text></svg>`;};
 const loads = {};
 // Plates read by size and tone, all in the app's mint: heavier is taller and fuller.
 const plate = {1.25:{h:70,w:12,a:.12},2.5:{h:82,w:13,a:.14},5:{h:96,w:15,a:.16},10:{h:120,w:18,a:.22},15:{h:146,w:20,a:.4},20:{h:170,w:22,a:.62},25:{h:190,w:24,a:.85}};

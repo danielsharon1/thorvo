@@ -36,8 +36,6 @@ header>*{pointer-events:auto}
 [data-theme=dark] #theme .sun,[data-theme=light] #theme .moon{display:none}
 header{transition:background .3s}
 header.solid{background:var(--d-bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-header.solid.lite{background:var(--l-bg)}
-header.lite .mark{color:var(--blk)}
 
 .stores{display:flex;flex-wrap:wrap;gap:10px}
 .st{display:flex;flex-direction:column;justify-content:center;min-height:54px;padding:6px 20px;border-radius:14px;background:var(--card);line-height:1.15;cursor:default}
@@ -102,12 +100,10 @@ html.rm .cue{display:none}
 .dots i.on{width:22px;background:var(--accent)}
 
 /* light */
-.lite{background:var(--paper);color:var(--blk)}
 .band{--gap:clamp(40px,4.2vw,60px);padding:var(--gap) clamp(16px,5vw,72px)}
 .wrap{max-width:1240px;margin:0 auto}
 .band h2{font:900 clamp(38px,7vw,112px)/.92 var(--f);letter-spacing:-.02em;text-wrap:balance}
 .lede{font-size:clamp(17px,1.4vw,21px);max-width:32em;margin-top:22px}
-.lite .lede{color:color-mix(in srgb,var(--d-bg),var(--d-text2) 39%)}
 #fan{text-align:center;overflow:hidden;overflow:clip visible}
 #fan .lede{margin-inline:auto}
 .fanrow{position:relative;height:clamp(420px,52vw,700px);margin-top:clamp(40px,6vw,80px)}
@@ -250,7 +246,7 @@ html.rm .static{display:block}
 /* One change between all the parts of the page (Daniel, 2026-12-27): each part is a card that rises over the ground of the
    one before it, a little faster than the scroll, and the part before steps back, smaller and paler. A card never lies on
    what is written or shown before it. Neighbours have different grounds, so every change is seen. */
-.band{--face:var(--blk)}.band.lite{--face:var(--paper)}#small{--face:color-mix(in srgb,var(--d-bg),var(--d-surface) 42%)}
+.band{--face:var(--blk)}.band.lite,#small{--face:color-mix(in srgb,var(--d-bg),var(--d-surface) 42%)}
 [data-theme=light] .band{--face:var(--paper)}[data-theme=light] .band.lite{--face:#ffffff}[data-theme=light] #small{--face:var(--l-hero)}
 section[data-sweep].band{--p:1;--out:0;--rise:calc((1 - var(--p))*14vh);position:relative;z-index:1;isolation:isolate;background:none}
 /* the ground goes on under the next card, so its round corners show */
@@ -285,7 +281,7 @@ main{overflow:clip}  /* that ground stops where the page does: on a tall screen 
 .switcher{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin:32px auto 0}
 .switcher button,.mass button{border:0;border-radius:40px;background:transparent;cursor:pointer;min-height:46px;font-size:16px;font-weight:500;padding:0 clamp(14px,2vw,24px)}
 /* The carousel's titles: words in blue, no fill (Daniel, 2026-12-26). The chosen one is heavy; the hidden heavy copy keeps the width. */
-.switcher button{display:inline-grid;align-items:center;justify-items:center;color:var(--l-accent);font-size:18px}
+.switcher button{display:inline-grid;align-items:center;justify-items:center;color:var(--accent);font-size:18px}
 .switcher button>*{grid-area:1/1}
 .switcher button::after{content:attr(data-label);grid-area:1/1;height:0;overflow:hidden;visibility:hidden;font-weight:900}
 .switcher button[aria-pressed=true]{font-weight:900}
@@ -298,7 +294,7 @@ main{overflow:clip}  /* that ground stops where the page does: on a tall screen 
 #fan #fanrow .ph{width:var(--w);--sp:86%}
 @media(max-width:820px){#fan #fanrow{--w:42vw}#fan #fanrow .ph{--sp:56%}}
 #fan{padding-bottom:calc(var(--gap) + 16px)}
-#fanrow.open .ph{z-index:1;transform:translateX(-50%) translateX(calc(var(--sp) * var(--slot))) translateY(12%) rotate(calc(var(--slot) * 9deg)) scale(.88);filter:brightness(.72)}
+#fanrow.open .ph{z-index:1;transform:translateX(-50%) translateX(calc(var(--sp) * var(--slot))) translateY(12%) rotate(calc(var(--slot) * 9deg)) scale(.88);filter:brightness(.9)}
 #fanrow.open .ph[data-center]{z-index:2;transform:translateX(-50%);filter:none}
 #fanrow.open .ph:hover{filter:none}
 .loadout{display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:2vw;margin-top:52px;padding:clamp(24px,4vw,60px);border-radius:32px;background:radial-gradient(ellipse at 28% 50%,color-mix(in srgb,var(--d-surface),var(--d-line) 57%),transparent 62%),color-mix(in srgb,var(--d-bg),var(--d-text2) 4%);border:1px solid color-mix(in srgb,var(--d-surface),var(--d-line) 59%)}
@@ -339,13 +335,14 @@ main{overflow:clip}  /* that ground stops where the page does: on a tall screen 
 .loadout .prow svg{width:auto;max-width:none;display:block}
 @media(min-width:821px){#fanrow{height:clamp(355px,42vw,570px)}}
 /* The manager's dashboard, drawn as live text so it reads in both languages and on phones. */
-.kpi{display:grid;grid-template-columns:auto repeat(3,1fr);gap:18px;align-items:center;background:#fff;color:color-mix(in srgb,var(--d-bg),var(--d-text2) 5%);border:1px solid color-mix(in srgb,var(--l-bg),var(--l-accent) 14%);border-radius:18px;padding:20px 22px}
+.kpi{--kw:#ffc04d;--ks:var(--d-text2);display:grid;grid-template-columns:auto repeat(3,1fr);gap:18px;align-items:center;background:var(--d-surface);color:var(--d-text1);border:1px solid var(--d-line);border-radius:18px;padding:20px 22px}
+[data-theme=light] .kpi{--kw:#7a4f00;--ks:var(--l-text2);background:#fff;color:var(--l-text1);border-color:var(--l-line)}
 .kring{position:relative;width:110px;height:110px}.kring svg{width:100%;height:100%}
 .kring>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 22px}
-.kring b{font-size:24px;font-weight:800;line-height:1}.kring small{font-size:11px;color:color-mix(in srgb,var(--d-bg),var(--d-text2) 45%);line-height:1.2;margin-top:3px}
+.kring b{font-size:24px;font-weight:800;line-height:1}.kring small{font-size:11px;color:var(--ks);line-height:1.2;margin-top:3px}
 .kcell{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px}
-.kcell b{font-size:30px;font-weight:800;line-height:1}.kcell b.g{color:var(--l-accent)}.kcell b.w{color:#8a6100}
-.kcell strong{font-size:16px}.kcell span{font-size:13px;color:color-mix(in srgb,var(--d-bg),var(--d-text2) 45%)}
+.kcell b{font-size:30px;font-weight:800;line-height:1}.kcell b.g{color:var(--accent)}.kcell b.w{color:var(--kw)}
+.kcell strong{font-size:16px}.kcell span{font-size:13px;color:var(--ks)}
 @media(max-width:700px){.kpi{grid-template-columns:1fr 1fr;padding:16px}.kring{grid-column:1/-1;justify-self:center}}
 .pcard{width:fit-content;max-width:100%;box-sizing:border-box}
 .prow{flex-wrap:nowrap!important}
@@ -472,7 +469,8 @@ html:not(.rm) .graphs.draw .ln{animation:draw 3.2s cubic-bezier(.45,.05,.4,1) .2
 .legal a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
 .mark{min-height:44px}
 [data-theme=light] .shot{box-shadow:0 0 0 1px color-mix(in srgb,var(--l-bg),var(--l-accent) 18%),0 24px 50px -34px rgba(21,34,64,.35)}
-/* Light: the same page on paper (2026-12-25). Phones keep their dark glass. */
+/* Light: the same page on paper (2026-12-25). The phones show the app's own light screens (Daniel, 2026-12-27). */
+[data-theme=light]{--shot:var(--l-bg)}
 [data-theme=light]{color-scheme:light;--ink:var(--d-bg);--mute:color-mix(in srgb,var(--d-bg),var(--d-text2) 42%);--card:#ffffff;--accent:var(--l-accent)}
 [data-theme=light] body{background:var(--paper);color:var(--ink)}
 [data-theme=light] .sub p,[data-theme=light] .cap p,[data-theme=light] .srow p{color:color-mix(in srgb,var(--d-bg),var(--d-text2) 42%)}
@@ -481,7 +479,6 @@ html:not(.rm) .graphs.draw .ln{animation:draw 3.2s cubic-bezier(.45,.05,.4,1) .2
 [data-theme=light] .dots i{background:color-mix(in srgb,var(--l-line),var(--l-accent) 7%)}
 [data-theme=light] .dots i.on{background:var(--accent)}
 [data-theme=light] .tap{border-color:var(--l-accent)}
-[data-theme=light] .lite{background:#ffffff}
 [data-theme=light] .st.cta{background:var(--l-fill);color:#fff}
 [data-theme=light] .st.cta small{color:#fff}
 [data-theme=light] .st.cta:before{background:var(--l-accent)}
@@ -504,6 +501,7 @@ html:not(.rm) .graphs.draw .ln{animation:draw 3.2s cubic-bezier(.45,.05,.4,1) .2
 .st.cta,.mass button[aria-pressed=true],.badge,.b.me{background:var(--d-fill);color:#fff}
 .st.cta small{color:#fff}
 .st.cta:before{background:var(--d-glow)}
-.xcard .pic,.xcard .pcard{background:color-mix(in srgb,var(--d-bg),var(--d-surface) 53%)}
+.xcard .pic,.xcard .pcard{background:var(--hole)}
+.pcard,.pic{--hole:color-mix(in srgb,var(--d-bg),var(--d-surface) 53%)}  /* also seen through the holes of the plates, as in the app */
 [data-theme=light] .mass button[aria-pressed=true],[data-theme=light] .badge{background:var(--l-fill)}
-[data-theme=light] .xcard .pic,[data-theme=light] .xcard .pcard{background:color-mix(in srgb,var(--l-bg),var(--l-line) 26%)}
+[data-theme=light] .pcard,[data-theme=light] .pic{--hole:color-mix(in srgb,var(--l-bg),var(--l-line) 26%)}
